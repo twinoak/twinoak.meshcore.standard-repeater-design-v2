@@ -115,6 +115,25 @@ stop it at 4.2 V, and phase 6's LTE runs would take the modem's 1.5 A bursts fro
 
 ## 3. The last part: an update over LTE (Thomas, on meshmaster.dk)
 
+> **6 November, the first try, and what it changed.** With the Walter at v0.1.0 none of this worked
+> as written:
+>
+> - `walterctl.py push` stalled at chunk 9;
+> - `rak update --first-install` was reset by the Walter's watchdog part-way, and left the radio's
+>   application half-written (recovered over the radio's USB-C with the release's `.uf2`, key kept);
+> - the second HTTPS request of every wake failed, which lost a claimed job;
+> - with no golden image the unit's state had no band, so *Mark canary* could not pick an image.
+>
+> The fixes are the Walter firmware's pile 8 (v0.1.1), the repeater firmware's pile 3.8 (link 1.1:
+> the band in `HELLO`) and meshmaster.dk's pile 4.25. Until they are in:
+>
+> - **the first install goes over the cable**: flash the Walter's v0.1.1 release build, then
+>   `walterctl.py push --as candidate` and `rak update --first-install` on its console. Its pile 8
+>   README, *In the morning*, has the steps;
+> - **read the unit's state before** *Mark canary* (step 4 before step 3 below);
+> - a unit reads its own repeater over the box link, so **never pair a unit with its own repeater**
+>   (pile 4.25 removes the offer).
+
 1. **The repeater**: the exit node's page shows the radio's key and **Register this unit's repeater**
    (pile 4.16, task 132). Click it, keep stage *built*, save: the two are linked at once.
 2. **Real releases**: tag the repeater firmware `v0.1.0` and the Walter firmware `v0.1.0` (each

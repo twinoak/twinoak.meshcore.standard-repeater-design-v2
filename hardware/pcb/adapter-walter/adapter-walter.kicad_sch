@@ -3132,7 +3132,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 91.44) (xy 152.4 92.71)
+			(xy 152.4 91.44) (xy 152.4 95.25)
 		)
 		(stroke
 			(width 0)
@@ -3357,6 +3357,39 @@
 				(justify right)
 			)
 		)
+	)
+	(global_label "WALTER_VIN"
+		(shape passive)
+		(at 152.4 95.25 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "29911eee-9296-4e20-adfe-c2f8a58db98c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(text "v1.1 (2026-11-05): ~{CE} tied to VOUT (WALTER_VIN), not GND.\nIdeal-diode mode: USB 5 V on the Walter can no longer\nback-feed the battery rail (bench 2026-10-22, INTERCONNECT.md)."
+		(exclude_from_sim no)
+		(at 154.94 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "74f3dbbf-c2b5-419c-9058-2e15e206050d")
 	)
 	(global_label "WALTER_VIN"
 		(shape passive)
@@ -4380,84 +4413,6 @@
 			(project "adapter-walter"
 				(path "/409f4243-cded-4129-876d-3856260d53a3"
 					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 152.4 92.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "75817fe9-b395-413c-9637-64b577ea02be")
-		(property "Reference" "#PWR0130"
-			(at 152.4 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 152.4 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 152.4 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "82f97776-3783-444c-b73c-e62f4a2a9861")
-		)
-		(instances
-			(project "adapter-walter"
-				(path "/409f4243-cded-4129-876d-3856260d53a3"
-					(reference "#PWR0130")
 					(unit 1)
 				)
 			)

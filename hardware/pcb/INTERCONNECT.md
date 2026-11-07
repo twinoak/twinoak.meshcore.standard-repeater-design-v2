@@ -120,7 +120,8 @@ therefore now has:
 
 * **U3 LM66100 ideal diode** (SC-70-6, LCSC C2869734) between the platform battery rail (`VCC`) and the Walter's
   VIN (`WALTER_VIN`), C3 100 nF on the input, **CE tied to VOUT (`WALTER_VIN`)** (*the boards of 2026-10-10 have
-  it on GND and back-feed: see the 2026-10-22 correction below*). Bulk C1 (470 µF) + C2 (10 nF) sit on the Walter side
+  it on GND and back-feed: see the 2026-10-22 correction below; fixed in the design files as
+  **Walter adapter v1.1**, 2026-11-05*). Bulk C1 (470 µF) + C2 (10 nF) sit on the Walter side
   of the diode. Result (CE on VOUT): a PC on the onboard USB-C (5 V) simply wins the rail and **cannot back-charge the LiPo**
   through RS4 — hot-plug is safe with the system live. Drop ≈ 20–90 mV; INA ch3 still reads battery-sourced Walter
   current. (Boards built before this change, and the boards of 2026-10-10 until U3 is reworked: flip SW1 OFF before connecting USB — 5 V would otherwise force-charge

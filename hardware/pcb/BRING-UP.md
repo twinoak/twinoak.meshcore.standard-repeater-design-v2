@@ -184,6 +184,14 @@ the rail or with SW1 OFF — never with a cell and SW1 ON. The rework, everythin
 - 0.1–0.2 mm enamelled wire from the lifted lead to pin 6 (VOUT: the other column's pin nearest C1) or to C1's +
   lead. Insulated past pin 5 (ST, an open-drain output) and pin 4. Never power up with CE floating.
 - Then steps 1–3 below; step 3 is the proof.
+- **If the rework cannot be done (SC-70-6, 0.65 mm pitch — 2026-11-06):** keep the board and never let 5 V into
+  the Walter's USB-C or J1 pin 1. Use the USB port only through a cable that carries data and not VBUS: a USB-A
+  extension with VBUS cut (red wire, or Kapton over the plug's outer VBUS contact), or an inline "power switch"
+  extension that switches VBUS only. Label it. The Walter then runs from the rail, as in the field, and the console
+  and esptool still work: the firmware decides that a person is there from USB SOF packets, not from VBUS
+  (`components/platform/sleeper.cpp`, `usb_serial_jtag_is_connected`). Prove the cable once with step 3: the rail
+  must not rise. A dongle on J1 likewise without its pin 1 (VIN). The fix proper is the next Walter adapter
+  (`INTERCONNECT.md`, *2026-10-22 correction*).
 
 1. **Without the Walter in the socket:** supply **3.7 V, limit 100 mA** on row C pin 1 GND / pin 2 VCC.
    WALTER_VIN at the socket's VIN pin should read 3.7 V minus 20–90 mV (the LM66100).

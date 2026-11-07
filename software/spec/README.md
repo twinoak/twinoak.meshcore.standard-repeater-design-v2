@@ -5,9 +5,10 @@ What the two firmwares of a repeater-v2 unit must agree on. Start with [`SYSTEM.
 | File | What |
 |---|---|
 | [`SYSTEM.md`](SYSTEM.md) | the plan: the repositories, the unit, the decisions (`S-1`…), the order of work, what is open |
-| [`LINK-PROTOCOL.md`](LINK-PROTOCOL.md) | the UART between the LoRa box and the LTE box, version 1.0 |
+| [`LINK-PROTOCOL.md`](LINK-PROTOCOL.md) | the UART between the LoRa box and the LTE box, version 1.1 |
 | [`FIRMWARE-MANIFEST.md`](FIRMWARE-MANIFEST.md) | what a release says about itself, how it is signed, and the descriptor inside an image |
-| [`fixtures/link/link-v1.json`](fixtures/link/link-v1.json) | every message of the link as bytes; both firmwares test against it |
+| [`fixtures/link/link-v1.1.json`](fixtures/link/link-v1.1.json) | every message of the link as bytes, 1.1; both firmwares test against it |
+| [`fixtures/link/link-v1.json`](fixtures/link/link-v1.json) | the same for 1.0, which keeps its bytes: released firmware speaks it |
 | [`fixtures/manifest/`](fixtures/manifest/) | signed manifests, images with descriptors, and the ones that must be refused |
 | [`tools/linkref.py`](tools/linkref.py) | the link as code; generates and checks its fixtures |
 | [`tools/manifestref.py`](tools/manifestref.py) | the manifest, signature and descriptor as code; generates and checks its fixtures; makes a key |
@@ -19,7 +20,7 @@ What the two firmwares of a repeater-v2 unit must agree on. Start with [`SYSTEM.
 This directory is the only place the specification is edited. Then:
 
 ```
-python3 tools/linkref.py gen fixtures/link/link-v1.json      # when a message changed
+python3 tools/linkref.py gen fixtures/link/link-v1.1.json    # when a message changed (a new version: see below)
 python3 tools/manifestref.py gen fixtures/manifest           # when the manifest or descriptor changed
 python3 tools/specsync.py copy ../../../twinoak.meshcore.repeater-firmware
 python3 tools/specsync.py copy ../../../twinoak.meshcore.walter-firmware

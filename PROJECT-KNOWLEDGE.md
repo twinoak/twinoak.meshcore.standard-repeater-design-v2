@@ -1,7 +1,7 @@
 # TwinOak Standard Repeater v2 — Project Knowledge
 
 *Map and memory of this repo for whoever (or whatever) picks it up next. Authoritative detail lives
-in the files it points to; keep this one short and current. Last updated 2026-10-22 — first bench session through the Walter; the Walter adapter's U3 needs a rework.*
+in the files it points to; keep this one short and current. Last updated 2026-11-06 — the first update attempt on the unit (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
 
 ## 1. Status (2026-10-10)
 
@@ -49,6 +49,31 @@ in the files it points to; keep this one short and current. Last updated 2026-10
   current, because the bench supply on J7 cannot sink (needs resistor/e-load/real cell). RAK adapter boots
   (3–5 mA burst, then ~1 mA) and enumerates on USB, but the stamps ship with **RUI3**, not the Arduino/UF2
   bootloader. The first flash must be done over SWD (bootloader + S140 6.1.1), see `BRING-UP.md` step 5.
+- **The first unit online, 2026-10-23** (lab supply, no battery, LoRa on a dummy load): the Walter
+  firmware flashed over USB and provisioned by hand, `lte up` on TDC (band 20, LTE-M, ~8 s), `agent
+  probe` and `agent wake` answered 200 by meshmaster.dk (agent 5, "LTE test node", `native`); the
+  radio's key went up with the heartbeat and the repeater was registered from it, linked. The radio
+  runs the repeater firmware's `main` at MeshCore 1.18.0 (phase 3.5, merged in the night). Six
+  Walter firmware fixes came out of the morning, none visible to a host test, uncommitted in one
+  working tree for one PR (the Walter firmware's `tasks/phase-6/FOLLOWUPS.md` lists them): the main
+  task's stack (16 KB), the agent runner taken before the stack, `AT+CPIN?` polled, no
+  `AT+CGATT=1`, one TLS root per request, `+CME ERROR: 4` to `AT+SQNSRECV` read as "not yet". Heap
+  after boot: 29 KB free, 27.8 KB the least ever. Still open: root 1 (USERTrust ECC, github.com)
+  refused by the modem; the U3 rework; phase 6 with `"radio": "keep"` so this radio keeps its key.
+- **The first update attempt, 2026-11-06** (Walter v0.1.0 and repeater v0.1.0 released 5 November; Walter's USB through
+  a lab supply, U3 not reworked):
+  - Five Walter faults, none visible to a host test:
+    - `rak update` starves the task watchdog, so no image can be flashed;
+    - `walterctl push` frames are LF→CRLF-converted;
+    - a late `+SQNSH` URC ends the next HTTPS connection;
+    - a console `agent wake` without `rak hello` cannot tell a local job;
+    - with no golden image the state has no band.
+  - Link protocol **1.1** (`HELLO`/`EV_BOOT` end with `band`) written the same evening; the 1.0 fixtures keep their bytes.
+  - The radio, left half-written by the watchdog loop, recovered over its own USB-C with the `.uf2`, key kept.
+  - meshmaster.dk: *Read now* on a unit's repeater wanted a guest pair with itself, a lost claim answer killed a
+    one-attempt job, and the unit cannot read its own repeater's status through the box link yet (Thomas's decision,
+    repeater pile 3.8 FOLLOWUPS).
+  - Piles: Walter 8 (v0.1.1), repeater 3.8 (v0.1.1), meshmaster.dk 4.25. The order of `FIRST-UNIT.md` §3 is corrected there.
 - **Bench 2026-10-22** (unit assembled, lab supply 3.7 V on J7, the Walter running `walter-swd-bench`):
   - **The Walter adapter's U3 back-feeds — rework it before a cell and the Walter's USB ever meet.** With the USB-C
     in, the battery rail rose to 5.0 V and the supply's current fell to 0: U3's CE is on GND, which per TI makes the
@@ -188,6 +213,13 @@ sets RV-3028 TCE=1 and BSM=LSM (factory default OFF)**.
 
 Energy: always-listening MeshCore node ≈ 8–15 mA at 3.3 V; 10 Ah → ~35–40 days no-sun autonomy for
 a single-RAK unit.
+
+**Grid (2026-11-06, considerations only):** a fixed 24 V supply on J2 in place of the panel works as the board
+stands — window 19–25 V at J2 (below ≈ 18.5 V the MPPT point stops charging; above 26 V U2's INA3221 inputs pass
+their absolute maximum, and D5 does not protect them). Floating (Class II) output, never a float charger. The pack
+stays (no power path) and sits at 4.15–4.20 V; the NTC window still stops charging below 0.5 °C. Options (4.10 V
+via R3 → 475k, 12 V via R2 → 64.9k, panel + supply diode-OR) and what an awake Walter opens up:
+`hardware/pcb/GRID-POWER.md`.
 
 ## 6. Design decisions and the reasons (lore worth keeping)
 
