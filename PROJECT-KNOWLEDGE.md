@@ -1,7 +1,7 @@
 # TwinOak Standard Repeater v2 — Project Knowledge
 
 *Map and memory of this repo for whoever (or whatever) picks it up next. Authoritative detail lives
-in the files it points to; keep this one short and current. Last updated 2026-11-06 — the first update attempt on the unit (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
+in the files it points to; keep this one short and current. Last updated 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
 
 ## 1. Status (2026-10-10)
 
@@ -60,6 +60,20 @@ in the files it points to; keep this one short and current. Last updated 2026-11
   `AT+CGATT=1`, one TLS root per request, `+CME ERROR: 4` to `AT+SQNSRECV` read as "not yet". Heap
   after boot: 29 KB free, 27.8 KB the least ever. Still open: root 1 (USERTrust ECC, github.com)
   refused by the modem; the U3 rework; phase 6 with `"radio": "keep"` so this radio keeps its key.
+- **The unit at v0.1.1, 2026-11-07** (Walter v0.1.1; repeater v0.1.1 its golden image, installed by the Walter over
+  SWD in about 15 minutes):
+  - Works: four HTTPS connections in a row, telemetry of its own repeater through the local door, a result kept and
+    resent after a lost answer; sleep at about 8 mA and a timer wake every 5 minutes (`wake.interval 5`).
+  - Faults: a `config.read` of its own repeater resets the Walter (a busy wait in agent-core starves the task
+    watchdog); a stall or refused dial after several connections; an admin job of its own repeater wants a stored
+    admin password nobody reads; a console `agent wake` keeps the Walter awake 20 minutes from boot after the
+    cable is pulled.
+  - The repeater stays *stale* on meshmaster.dk and has only telemetry graphs: the link had no request for its
+    status or neighbours. **Link protocol 1.2** (`LOCAL_REQUEST`, §5.9) answers status, neighbours, the access
+    list and owner info with MeshCore's own bytes (Thomas's decision: exact bytes, not parsed CLI text); 1.0 and
+    1.1 fixtures keep their bytes.
+  - Piles: Walter 9 (v0.1.2), repeater 3.9 (the lost key, link 1.2, v0.1.2), meshmaster.dk 4.27, the exit-node
+    firmware's 1.10 tasks 40/41 (agent-core: a local job needs no airtime and no password).
 - **The first update attempt, 2026-11-06** (Walter v0.1.0 and repeater v0.1.0 released 5 November; Walter's USB through
   a lab supply, U3 not reworked):
   - Five Walter faults, none visible to a host test:
@@ -69,7 +83,8 @@ in the files it points to; keep this one short and current. Last updated 2026-11
     - a console `agent wake` without `rak hello` cannot tell a local job;
     - with no golden image the state has no band.
   - Link protocol **1.1** (`HELLO`/`EV_BOOT` end with `band`) written the same evening; the 1.0 fixtures keep their bytes.
-  - The radio, left half-written by the watchdog loop, recovered over its own USB-C with the `.uf2`, key kept.
+  - The radio, left half-written by the watchdog loop, recovered over its own USB-C with the `.uf2`. Its key was
+    **not** kept (found 7 November): it came back as a new node, re-registered on meshmaster.dk as repeater 41.
   - meshmaster.dk: *Read now* on a unit's repeater wanted a guest pair with itself, a lost claim answer killed a
     one-attempt job, and the unit cannot read its own repeater's status through the box link yet (Thomas's decision,
     repeater pile 3.8 FOLLOWUPS).
@@ -311,6 +326,20 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
 19. RTC hold-up through a kill cycle; "dead-battery dawn" recovery (precharge 200 mA vs. a booting
     Walter); ch1 common mode at cold-dawn Voc (~25 V vs. INA3221 26 V abs-max).
 
+**For a next revision of connector board B:**
+20. **The panel input never reads 0 V** (Thomas, 2026-11-15; seen on the first unit). With the panel dark or
+    taken off, the pack feeds VIN backwards through L1 and the body diode of Q1, and VIN sits a diode drop
+    under the pack: 3.72 V with the panel off and the pack at 4.14 V, 3.66 V in the dark at 4.12 V
+    (telemetry, 14 November; ch1's bus voltage is read at VIN). D4 blocks it at J2, where a meter still
+    reads nearly the same through D4's reverse leakage and nothing can be drawn. Harmless as built: the
+    charger sleeps with VIN under the pack, and the night's cost through that node is estimated at well
+    under 0.1 mA. But *panel voltage* on this board bottoms at *pack minus a diode* where other builds
+    read 0 V in the dark. **To consider: how to get the panel input to 0 V during dark.** A bleed across
+    J2 changes only what a meter shows at the terminal. ch1 cannot simply move to the J2 side of D4: D4 is
+    there so that a reversed panel never reaches the INA3221's inputs (preflight 2026-08-11, F5). So it
+    takes something that blocks between ch1's node and the charger's input, or between the charger and
+    the pack.
+
 ## 8. Software map
 
 | Item | Path | State |
@@ -318,7 +347,7 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
 | NoiseScope (RAK4630 SX1262 scanner, RX-only, NDJSON over Serial1@115200, UF2/SWD flashable, 8 s WDT, reports INA3221 + RTC) | `software/firmware/noisescope-rak4630` | v0.1.0, PlatformIO, pinned to MeshCore's Adafruit core fork + RadioLib commit. Per-channel shunts since 2026-10-10. |
 | Walter SWD bench tool (provisions a factory RAK4630 with bootloader + S140 over the production chain; console) | `software/firmware/walter-swd-bench` | 2026-10-20. Host test passes; untried on hardware. A bench tool, not the Walter firmware. |
 | software-goals.md | `software/` | Must-haves: A/B OTA with health-gated rollback, autonomous watchdog/power-cycle, power telemetry + alerts, remote console tunnel to MeshCore CLI, continuous RF health + NoiseScope on demand. Should: boot-loop detection, store-and-forward, LTE self-monitoring, enclosure environment. |
-| System specification: the plan and decisions (`SYSTEM.md`), the UART link between the boxes (`LINK-PROTOCOL.md` 1.0), the signed release manifest and image descriptor (`FIRMWARE-MANIFEST.md`), reference code and fixtures, MeshMaster proposals | `software/spec/` | Written 2026-10-11. **Edited only here**; each firmware repo carries a hash-checked copy (`tools/specsync.py`). |
+| System specification: the plan and decisions (`SYSTEM.md`), the UART link between the boxes (`LINK-PROTOCOL.md` 1.2), the signed release manifest and image descriptor (`FIRMWARE-MANIFEST.md`), reference code and fixtures, MeshMaster proposals | `software/spec/` | Written 2026-10-11. **Edited only here**; each firmware repo carries a hash-checked copy (`tools/specsync.py`). |
 | Repeater firmware (MeshCore-based; roles repeater / scanner / later bridge) | repo `twinoak.meshcore.repeater-firmware` | Phases 0–3.3 merged 2026-10-18 (host-tested, both images build, never on a board; `tools/bench/` for sessions); pile 3.4 written 2026-10-20. NoiseScope lives there as the `scanner` role; the copy here stays as the original. No release key yet. |
 | Walter firmware (ESP-IDF) | repo `twinoak.meshcore.walter-firmware` | Phases 0–3 merged 2026-10-15 (SWD, nRF52, flasher with the settings page, image store, updates, supervisor, modem, HTTPS, wake cycle — host-tested only); phase 4 (agent) stopped at 01; phases 5–6 written 2026-10-20. |
 | Exit-node firmware + `agent-core` | repo `twinoak.meshmaster.exitnode-firmware` | `agent-core` v0.2.0 tagged; v0.3.0 closes with pile 1.6 task 24. |
