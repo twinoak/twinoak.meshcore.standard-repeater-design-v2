@@ -3391,6 +3391,17 @@
 		)
 		(uuid "74f3dbbf-c2b5-419c-9058-2e15e206050d")
 	)
+	(text "v1.2 (2026-11-16): C1 and C2 are SMD parts on the top side, placed by JLCPCB.\nC1 8x10.5 polymer can (+ towards header B), C2 0603 under the Walter next to VIN/GND."
+		(exclude_from_sim no)
+		(at 154.94 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9d2b8841-c1ee-50fd-ac9f-c8619bc76eb1")
+	)
 	(global_label "WALTER_VIN"
 		(shape passive)
 		(at 114.3 86.36 90)
@@ -4424,9 +4435,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "7caa4a1b-d05b-40f7-a316-3b07d37c4147")
 		(property "Reference" "C1"
@@ -4451,7 +4462,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
 			(at 194.0052 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4484,7 +4495,7 @@
 				)
 			)
 		)
-		(property "MPN" "Honor Elec RYHT16V470UF8*11 (alt. Panasonic 16SEPG470M)"
+		(property "MPN" "Honor Elec HV1C477M0810PZ (alt. HV1E477M0810PZ 25 V, C5246546)"
 			(at 193.04 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -4495,7 +4506,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C48970577"
+		(property "LCSC Part #" "C5246530"
+			(at 193.04 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
 			(at 193.04 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -5049,9 +5071,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "c9f3f23c-5705-4031-84e2-ee7daebf5b73")
 		(property "Reference" "C2"
@@ -5076,7 +5098,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 183.8452 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5109,7 +5131,18 @@
 				)
 			)
 		)
-		(property "MPN" "SR Passives CCT-10N/100V-S"
+		(property "MPN" "FH 0603B103K500NT"
+			(at 182.88 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C57112"
 			(at 182.88 85.09 0)
 			(hide yes)
 			(show_name no)

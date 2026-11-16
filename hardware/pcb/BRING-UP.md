@@ -60,7 +60,8 @@ and `BENCH-BREADBOARD.md` §6 — this file is the order of operations.*
 - Visual check: rotations and polarities that the JLC preview flagged: RAK U3 (USBLC6), conn-B U1 (BQ24650),
   conn-A U4 (TPS63001), conn-A U5 BME280, diodes D1–D5 on B and the LEDs. Check that J3 USB-C is populated;
   if JLC left it off, hand-fit C720628 and clip the pegs if needed.
-- **Hand-fit parts, polarity first:** Walter **C1 470 µF polymer, + to VIN side**, C2, the socket
+- **Hand-fit parts, polarity first:** Walter **C1 470 µF polymer, + to VIN side**, C2 (both come fitted on
+  v1.2 boards: check there that C1's black mark points to U3 and its chamfered base corners to header B), the socket
   (USB-C THIS END silk), the RAK **J4/J5 jumpers on 1-2** (Serial1; without them the UART link is dead),
   and the conn-B connectors and switch.
 - Ohmmeter on each rail to GND. Each should read high and climb as its caps charge, never a few ohms:
@@ -174,7 +175,10 @@ shell on the filtered bulkheads.
 
 ## Step 6 — Walter adapter
 
-**Boards of 2026-10-10: rework U3 first** (`INTERCONNECT.md`, *2026-10-22 correction*). Its CE (pin 3) is on GND,
+**Boards with "Walter adapter v1.2" on the silk** have U3's CE on VOUT in the copper: no rework, go to steps 1–3.
+Step 3 is the proof on those too; none has been built yet (2026-11-16).
+
+**Boards of 2026-10-10 (silk "v1.0"): rework U3 first** (`INTERCONNECT.md`, *2026-10-22 correction*). Its CE (pin 3) is on GND,
 which makes the LM66100 an always-on switch: with the Walter's USB-C in, 5 V reaches the battery rail and would
 charge a cell with nothing to stop it at 4.2 V. Until reworked, plug the Walter's USB-C in only with the lab supply on
 the rail or with SW1 OFF — never with a cell and SW1 ON. The rework, everything off and unplugged:
@@ -191,7 +195,7 @@ the rail or with SW1 OFF — never with a cell and SW1 ON. The rework, everythin
   and esptool still work: the firmware decides that a person is there from USB SOF packets, not from VBUS
   (`components/platform/sleeper.cpp`, `usb_serial_jtag_is_connected`). Prove the cable once with step 3: the rail
   must not rise. A dongle on J1 likewise without its pin 1 (VIN). The fix proper is the next Walter adapter
-  (`INTERCONNECT.md`, *2026-10-22 correction*).
+  (v1.2: `INTERCONNECT.md`, *2026-10-22 correction* and *2026-11-16*).
 
 1. **Without the Walter in the socket:** supply **3.7 V, limit 100 mA** on row C pin 1 GND / pin 2 VCC.
    WALTER_VIN at the socket's VIN pin should read 3.7 V minus 20–90 mV (the LM66100).

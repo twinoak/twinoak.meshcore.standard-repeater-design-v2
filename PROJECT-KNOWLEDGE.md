@@ -1,7 +1,7 @@
 # TwinOak Standard Repeater v2 — Project Knowledge
 
 *Map and memory of this repo for whoever (or whatever) picks it up next. Authoritative detail lives
-in the files it points to; keep this one short and current. Last updated 2026-11-16 — a stackable 3×18650 battery module designed, not ordered (`hardware/pcb/BATTERY-MODULE.md`); 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
+in the files it points to; keep this one short and current. Last updated 2026-11-16 — a stackable 3×18650 battery module designed, not ordered (`hardware/pcb/BATTERY-MODULE.md`), and Walter adapter v1.2 (CE fix on the copper, C1/C2 SMD and placed by JLCPCB), not ordered; 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
 
 ## 1. Status (2026-10-10)
 
@@ -16,8 +16,16 @@ in the files it points to; keep this one short and current. Last updated 2026-11
     kept; hand-fit later if stock returns. **Firmware consequence: the Walter must set the RAK's time
     after every boot and every kill cycle** (it needed to anyway — MLCC backup was ~1 h).
   - conn-A J3 (J_ENV) export flags fixed (08-20 preflight A1) — not in BOM/POS.
-  - Walter C1 (470 µF polymer) stays hand-fit; a JLC-placeable equivalent is recorded on the symbol:
-    Honor Elec RYHT16V470UF8*11, LCSC C48970577 (8 × 11.5 mm, 3.5 mm pitch, 14 mΩ, 125 °C).
+  - Walter C1 (470 µF polymer) hand-fit on this batch (through-hole: Panasonic 16SEPG470M or Honor Elec
+    RYHT16V470UF8*11). From Walter adapter v1.2, C1 and C2 are SMD and placed by JLCPCB (next bullet).
+- **Walter adapter v1.2 (2026-11-16, designed, not ordered):** `hardware/pcb/adapter-walter`. U3's CE is on
+  `WALTER_VIN` in the schematic and on the copper (the v1.1 change of 2026-11-05, checked again 2026-11-16: pad 3
+  runs to pad 6, nothing of it is left on GND), so USB 5 V on the Walter no longer back-feeds the battery rail.
+  New in v1.2: C1 and C2 are SMD parts on the top side and in the JLCPCB assembly. C1 is a Honor Elec
+  HV1C477M0810PZ (470 µF 16 V polymer, 8 × 10.5 mm, LCSC C5246530), C2 a 10 nF 0603 (C57112) under the Walter
+  next to its VIN/GND pins. Nothing is fitted on the back any more. Silk reads "Walter adapter v1.2"; the built
+  boards read v1.0 and have CE on GND. Interface rows untouched (`check_interfaces.py` PASS). `production/`
+  exported; nothing built. Detail: `INTERCONNECT.md`, *2026-11-16*; checks at the order: §7 item 23.
 - **Battery module (2026-11-16, designed, not ordered):** `hardware/pcb/battery-module`, rev 1.2, a 68 × 104 mm
   upright board (cells along the long side, connectors at the lower right; M3 holes on 60 × 96 mm) with a
   three-cell 18650 SMT holder (MYOUNG BH-18650-B5BA016), one 3 A PTC per cell and a BQ29700 + 2× FS8205A
@@ -169,7 +177,7 @@ stale vs. its schematic (don't order); T096 adapter is an empty stub.
 | Connector board A | `hardware/pcb/connector-board-a` | 1.1 + BME280 (08-20) | JLC SMT **Standard** (BME280 forces it) | U4 TPS63001, L2 LPS4018 2.2 µH, Q3 2N7002 kill FET, R1–R5 470 R, U5 BME280 (0x76), J3 J_ENV 1×4 hand-fit |
 | Connector board B | `hardware/pcb/connector-board-b` (flattened 2026-10-10; lib tables fixed to `../lib`) | 1.1 (08-14 spine widening, D4/D5, SH→GND) | JLC SMT; J2 MX126, J6 JST-PH (NTC), J7 JST-EH (batt), SW1 CAX toggle hand-fit | U1 BQ24650, U2 INA3221, U3 MCP1700-3.3, Q1/Q2 SI4840DY, L1 IHLP4040 10 µH, D4 SS54, D5 SMBJ26A, F1 3 A PTC, RS1/RS3 20 mΩ, RS2 100 mΩ, RS4 50 mΩ |
 | RAK4630 adapter | `hardware/pcb/adapter-rak4630` | post-08-14 | JLC SMT; U2 interface headers, J4/J5 jumpers hand-fit | U4 RAK4630, U5 RV-3028-C7 (rot 180°), U3 USBLC6 (rot +90°), J3 USB-C XUNPU TYPEC-303-ACP16, SW1 Kinghelm reset, C7/C8 2×100 µF RTC backup, R1/R2 1 k I2C pull-ups |
-| Walter adapter | `hardware/pcb/adapter-walter` | post-08-14 | JLC SMT: only C3, SW1, U3 LM66100DCKT; C1 470 µF polymer, C2 10 nF, J1 1×6 recovery header, U1 socket, U2 interface hand-fit | "USB-C THIS END" silk at socket pin-1/VIN end |
+| Walter adapter | `hardware/pcb/adapter-walter` | 1.2 (2026-11-16: U3 CE on VOUT, C1/C2 SMD), **designed, not ordered**; the built boards are 1.0 (2026-10-10, CE on GND) | JLC SMT, top side only: C1 470 µF polymer 8 × 10.5 mm (C5246530), C2 10 nF 0603, C3, SW1, U3 LM66100DCKT; J1 1×6 recovery header, U1 socket, U2 interface hand-fit (on 1.0 also C1 and C2, through-hole) | "USB-C THIS END" silk at socket pin-1/VIN end |
 | Battery module 3×18650 (1S3P) | `hardware/pcb/battery-module` | 1.2 (2026-11-16, 68 × 104 mm upright), **designed, not ordered** | JLC SMT **Standard** (the holder forces it); J1 JST-PH through-hole; W1 pigtail hand-fit | BT1 BH-18650-B5BA016 (C19184086), F1–F3 3 A PTC, U1 BQ29700, Q1/Q2 FS8205A; `BATTERY-MODULE.md` |
 
 Shared libs: `hardware/pcb/lib/TwinOak.kicad_sym` + `TwinOak.pretty/`, referenced from every
@@ -271,7 +279,11 @@ via R3 → 475k, 12 V via R2 → 64.9k, panel + supply diode-OR) and what an awa
 - RAK4630 stamp chirality verified by TH against the datasheet (USB pins in the right place).
 - Fabrication Toolkit reads the field name **`FT Rotation Offset`** (not "JLCPCB Rotation
   Offset"). Offsets: RAK U3 +90°, RAK U5 180°, conn-B U1 −90°, battery module J1 180° (JST B2B-PH-K-S,
-  C131337: JLCPCB's model is turned 180° against KiCad's footprint; seen in the placement preview 2026-11-16).
+  C131337: JLCPCB's model is turned 180° against KiCad's footprint; seen in the placement preview 2026-11-16),
+  Walter adapter U3 90° (as built) and C1 180° (2026-11-16: it cancels the 180° the toolkit adds to every
+  `CP_Elec_*` footprint, because JLCPCB's footprint for C5246530 has plus on the same side as KiCad's; not yet
+  seen in a preview). JLCPCB's zero position read from the part's EasyEDA footprint agrees with both known
+  cases, U3 as built and the battery module's J1 in the preview.
 - D-sub shield pads tied to GND on both connector boards (uniform shield-bond scheme).
 - USB-C receptacle (drawn for 0.8 mm PCB) kept on 1.6 mm board — shell tabs solder from the top;
   maintenance-port duty only.
@@ -314,7 +326,7 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
 5. USB-C shell tab seating on the 1.6 mm RAK adapter.
 6. Hand-fit parts to source: TE 8-215570-0 headers, L717DFE09PT PCB D-subs, FCE17 bulkheads,
    Walter socket (Würth 61301411821-class), platform headers, conn-A J3, conn-B J2/J6/J7/SW1,
-   Walter C1/C2.
+   Walter C1/C2 (v1.0 boards only; placed by JLCPCB from v1.2).
 7. Harness pin-1 discipline when fanning the ribbon onto the D-sub cups.
 
 **Firmware-dependent:**
@@ -370,6 +382,13 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
     contact rating") still say EH for J7. The 2.0 A charge is exactly the PH contact rating. Which pin of the
     fitted header is plus is fixed by no file (a 2-pin header fits the holes either way round). For a next
     revision: a PH footprint at J7, or EH with the pack's lead re-terminated.
+
+**Walter adapter v1.2 (designed 2026-11-16, `INTERCONNECT.md` *2026-11-16*):**
+23. At the order: C1's plus in JLCPCB's placement preview (chamfered base corners and the silk + towards
+    header B, the black mark on the can towards U3), U3's dot as on the first batch, and stock (2026-11-16:
+    LM66100DCKT C2832141 217 pcs, C1 C5246530 1753 pcs; the 25 V sister C5246546 fits the same pads).
+    On the first board: `BRING-UP.md` step 6 without the rework; its step 3 is the proof that USB no longer
+    lifts the battery rail. The v1.0 boards still need the rework or the cable without VBUS.
 
 ## 8. Software map
 
