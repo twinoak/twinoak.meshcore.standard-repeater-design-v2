@@ -3,6 +3,11 @@
 *Designed 2026-11-16. Not ordered, not built. Schematic and board pass KiCad 10.0.6 ERC and DRC with no
 errors and no warnings; nothing here has been measured on hardware. §8 lists what to check before ordering.*
 
+*Rev 1.1, the same day: the board stands upright (68 × 104 mm) with the cells along its long side and the
+connectors at the lower right, to fit an 80 × 110 mm space with board B at that corner. The optional NTC of
+rev 1.0 is gone (Thomas: connector board B has its own solution). Rev 1.0 was 100 × 78 mm with the
+connectors along a long side; it is in the history, one commit back.*
+
 A stackable pack board that replaces the 10 Ah flat LiPo. One module carries three 18650 cells in parallel
 with their own protection. Two modules stacked give six cells: about 21 Ah with 3500 mAh cells.
 
@@ -71,7 +76,6 @@ modules in parallel. At an 1.8 A burst that is 60–70 mV on top of the 0.25–0
 |---|---|---|---|---|
 | J1 | JST B2B-EH-A, the same header as J7 | PACK- | PACK+ | takes the pigtail of the module above |
 | W1 | two wire pads with strain-relief holes | PACK- | PACK+ | 50 mm pigtail with a JST EHR-2 plug |
-| J2 | JST B2B-PH-K, the same header as J6 | NTC | NTC | optional, to J6 |
 
 J7 on board B is pin 1 GND, pin 2 BAT_RAW, so the pigtail is wired 1:1: plug pin 1 to the pad marked `-`.
 
@@ -94,27 +98,25 @@ the fuses get warm.
 - Checked at NKON on 2026-11-16: **Molicel INR18650-M35A**, 3500 mAh, 10 A, 18.3 × 65.05 mm, 48 g, flat
   top, €3.99 (€3.79 from 30). LG INR18650-MJ1 (3500 mAh, 10 A) is the alternative: take the flat-top
   version, NKON also lists a button-top one.
-- Fit the three cells of a module at the same voltage, `+` end to the right as the silkscreen shows. The
+- Fit the three cells of a module at the same voltage, `+` end down, towards the connectors, as the
+  silkscreen shows. The
   holder itself takes a cell either way round: only the silkscreen and F1–F3 guard against a reversed cell.
 - 2 A of charge shared by six cells is 0.33 A per cell, about 0.1 C.
 
 ## 5. The temperature sensor
 
-The charger's NTC must follow the cells. Two ways, on one module only:
-
-- **TH1** (NCP18XH103F03RB, 10 k, B25/85 3434 K, the same curve as the taped NXFT15XH103FEAB050) is on the
-  board next to the holder and goes out on J2. It reads the board, which follows the air faster than 145 g
-  of cells do. On a frosty morning it can allow charging some time before the cells are above 0 °C.
-- **TH2**, pads for the leaded NTC already in use: cut JP1, solder the NTC to TH2 and push its bead between
-  two cells. This is the better sensor. Never fit TH1 and TH2 together.
-
-Or leave J2 unused and keep taping the existing NTC with its own lead to a cell, as today.
-The NTC nets are isolated from the pack nets.
+None on the module. The charger's NTC stays on connector board B (J6) with its own lead, as today. The
+charge window (0.5 to 41 °C) is only as good as that sensor's contact with the cells: on a frosty morning a
+sensor in free air warms faster than 145 g of cells per module do.
 
 ## 6. Mechanics
 
-- Board 100 × 78 mm, 1.6 mm, corner radius 3 mm. Envelope asked for: 110 × 80 mm.
-- Four M3 holes (3.2 mm), 4 mm in from each edge: **a 92 × 70 mm pattern**. No copper within 3.7 mm of a hole
+- Board **68 × 104 mm**, upright (68 across, 104 along the cells), 1.6 mm, corner radius 3 mm. Space asked
+  for: 80 × 110 mm.
+- The cells stand along the long side, `-` ends at the top, `+` ends at the bottom. Fuses, protector, J1 and
+  the pigtail pads are in the 13 mm strip below the cells; J1 and W1 are towards the lower right corner, W1
+  nearest to it.
+- Four M3 holes (3.2 mm), 4 mm in from each edge: **a 60 × 96 mm pattern**. No copper within 3.7 mm of a hole
   centre, on either side, so a metal standoff touches no net.
 - Holder: MYOUNG BH-18650-B5BA016 (LCSC C19184086), one SMT part for three cells at 18.5 mm pitch, body
   77.6 × 56.8 mm, 14.8 mm high. A fitted cell stands **about 20 mm** above the board (the holder's floor is
@@ -150,24 +152,20 @@ Run the plugin once more from your own KiCad before ordering, as for every other
 | R1 | 330R 0805 | C17630 | Basic |
 | R2 | 2k2 0805 | C17520 | Basic |
 | C1, C2 | 100n 0805 | C49678 | Basic, as on the other boards |
-| TH1 | NCP18XH103F03RB | C13564 | |
 | J1 | B2B-EH-A(LF)(SN) | C160262 | through-hole |
-| J2 | B2B-PH-K-S(LF)(SN) | C131337 | through-hole |
 
-Not in the BOM or the position file: W1 (pigtail), TH2 (optional leaded NTC), JP1 (solder jumper, closed
-in copper), TP1–TP3, H1–H4.
+Not in the BOM or the position file: W1 (pigtail), TP1–TP3, H1–H4.
 
 Rotations in `positions.csv`: U1 and Q1/Q2 agree with the pin-1 corner of the LCSC footprints for C183096
-and C2830320 (the SOT-23-6 is turned 180° by the plugin). BT1 has the origin, pad numbers and orientation
-of the LCSC footprint.
+and C2830320 (the SOT-23-6 is turned 180° by the plugin). BT1's footprint has the origin, pad numbers and 0°
+orientation of the LCSC footprint and sits at 270° on this board.
 
 ## 8. Before ordering
 
 1. **Order one holder and three cells first** and check: a flat-top cell makes contact at both ends, the
    height of a fitted cell, the peg position, the floor holes against the board's 3.0 mm holes.
-2. In JLCPCB's placement preview check BT1, U1, Q1, Q2, J1 and J2 (pin 1, pink dot).
-3. Decide TH1 or TH2 (§5). TH1 is populated and JP1 closed as designed.
-4. Open the project in KiCad once: the files were written by KiCad 10.0.6 on Linux and have never been
+2. In JLCPCB's placement preview check BT1, U1, Q1, Q2 and J1 (pin 1, pink dot).
+3. Open the project in KiCad once: the files were written by KiCad 10.0.6 on Linux and have never been
    opened in the GUI.
 
 ## 9. First-article checks

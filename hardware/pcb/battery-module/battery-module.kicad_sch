@@ -7,7 +7,7 @@
 	(title_block
 		(title "Battery module 3x18650 (1S3P)")
 		(date "2026-11-16")
-		(rev "1.0")
+		(rev "1.1")
 		(company "TwinOak")
 		(comment 1 "Stackable 1S3P Li-ion module with protection; charged by connector board B through J7")
 		(comment 2 "TwinOak Standard Repeater v2")
@@ -944,468 +944,6 @@
 					(at 0 -3.81 90)
 					(length 1.27)
 					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:Thermistor_NTC"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TH"
-				(at -4.445 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Thermistor_NTC"
-				(at 3.175 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Temperature dependent resistor, negative temperature coefficient"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "thermistor NTC resistor sensor RTD"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_* RV_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Thermistor_NTC_0_1"
-				(arc
-					(start -3.175 2.413)
-					(mid -3.0506 2.3165)
-					(end -3.048 2.159)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -3.048 2.794)
-					(mid -2.9736 2.9736)
-					(end -2.794 3.048)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -2.794 3.048)
-					(mid -2.6144 2.9736)
-					(end -2.54 2.794)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -2.794 2.54)
-					(mid -2.9736 2.6144)
-					(end -3.048 2.794)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -2.794 1.905)
-					(mid -2.9736 1.9794)
-					(end -3.048 2.159)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -2.54 2.159)
-					(mid -2.6144 1.9794)
-					(end -2.794 1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -2.159 2.794)
-					(mid -2.434 2.5608)
-					(end -2.794 2.54)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 2.159) (xy -2.54 2.794)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -3.683) (xy -2.54 -1.397) (xy -2.794 -2.159) (xy -2.286 -2.159) (xy -2.54 -1.397) (xy -2.54 -1.651)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.778 2.54) (xy -1.778 1.524) (xy 1.778 -1.524) (xy 1.778 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.778 -1.397) (xy -1.778 -3.683) (xy -2.032 -2.921) (xy -1.524 -2.921) (xy -1.778 -3.683)
-						(xy -1.778 -3.429)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start -1.016 2.54)
-					(end 1.016 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Thermistor_NTC_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Jumper:SolderJumper_2_Bridged"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "JP"
-				(at 0 2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_2_Bridged"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "solder jumper SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Bridged*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Bridged_0_1"
-				(rectangle
-					(start -0.508 0.508)
-					(end 0.508 -0.508)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Bridged_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "B"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2409,40 +1947,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "One module only goes to J6 on connector board B (pin order does not matter: an NTC has no polarity).\nTH1 is the board-level sensor. For a sensor taped to a cell: cut JP1 and solder the leaded NTC to TH2.\nNever TH1 and TH2 together. Isolated from the pack nets."
-		(exclude_from_sim no)
-		(at 38.1 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "03b60edf-3898-5dee-afc1-fbab7d1a8180")
-	)
-	(text "Pack output and stacking"
-		(exclude_from_sim no)
-		(at 172.72 116.84 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "178e8429-ad51-572e-b33d-ec85e63ac4bf")
-	)
-	(text "A pack, not a charger: connector board B charges it through J7 (BQ24650, 4.20 V, 2.0 A) and keeps the NTC window on J6.\nThree cells in parallel behind one fuse each and one protector. 10.5 Ah per module with 3500 mAh cells.\nTwo modules stack on M3 standoffs: the pigtail (W1) of the upper one plugs into J1 of the lower one, the lower pigtail into J7.\nCircuit, cells, stack height and the checks before ordering: hardware/pcb/BATTERY-MODULE.md"
-		(exclude_from_sim no)
-		(at 35.56 23.495 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "27d475eb-d637-57cc-a761-d1d095a8e92b")
-	)
 	(text "Battery module 3x18650 (1S3P)"
 		(exclude_from_sim no)
 		(at 35.56 17.78 0)
@@ -2453,30 +1957,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4568b4bc-758f-577e-b4d3-104429f77883")
-	)
-	(text "3x 18650 in parallel (1S3P). Unprotected flat-top cells, 65 mm (e.g. Molicel INR18650-M35A).\nFit all cells at the same voltage (within 0.1 V). + end to the right on the board.\nF1-F3 limit the current if a cell is fitted reversed or at a different voltage."
-		(exclude_from_sim no)
-		(at 35.56 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "52adf85c-3ff3-5697-b2cc-9cd7f8bb2f14")
-	)
-	(text "Mounting: 4x M3, not connected"
-		(exclude_from_sim no)
-		(at 38.1 172.72 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "57ba1a20-7469-51f8-848f-ff786e6b46ac")
+		(uuid "4dfa8c99-2a95-56cc-98b5-c8fa7e87ecc2")
 	)
 	(text "BQ29700: over-charge 4.275 V (release 4.175 V), over-discharge 2.80 V (needs the charger to recover),\nover-current 100 mV across Q1||Q2 (about 3-4 A), short circuit 0.5 V.\nNo charger here: connector board B (BQ24650, 4.20 V / 2 A) charges through J7.\nQ1A/Q2A = discharge FETs (source on B-), Q1B/Q2B = charge FETs (source on PACK-). Pins 2 and 5 of an FS8205A are one drain."
 		(exclude_from_sim no)
@@ -2487,42 +1968,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6f5c87d0-1b86-52cb-83a4-64ce4bc31279")
-	)
-	(text "Cells and per-cell fuses"
-		(exclude_from_sim no)
-		(at 35.56 55.88 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "7107d71c-772a-50e4-afa6-2cc424199364")
-	)
-	(text "Pin 1 = PACK-, pin 2 = PACK+ : the same order as J7 on connector board B (1 GND, 2 BAT_RAW).\nW1 = two wires with a JST EHR-2 plug: bottom module -> J7, upper module -> J1 of the module below."
-		(exclude_from_sim no)
-		(at 172.72 149.225 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "82efa7c2-2e6c-58f9-ae91-bd6299509dad")
-	)
-	(text "Charger NTC (optional)"
-		(exclude_from_sim no)
-		(at 38.1 127 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "af00e2af-8aa2-54b7-9ba2-29b00d4458cf")
+		(uuid "4fcf8404-b225-5140-91ae-aa9e1e41ba9e")
 	)
 	(text "Protection (per module)"
 		(exclude_from_sim no)
@@ -2534,7 +1980,76 @@
 			)
 			(justify left top)
 		)
-		(uuid "ede90ddd-5d23-502c-aadc-fbed3157ee6c")
+		(uuid "6ff58ece-1e22-5a95-8eb6-c104255a3ad1")
+	)
+	(text "Cells and per-cell fuses"
+		(exclude_from_sim no)
+		(at 35.56 55.88 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "75d1a381-9c21-59cf-8c7d-fd27ad725583")
+	)
+	(text "Mounting: 4x M3, not connected"
+		(exclude_from_sim no)
+		(at 38.1 129.54 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "ac83e312-22a2-589f-ac56-e5c6d912759e")
+	)
+	(text "Pin 1 = PACK-, pin 2 = PACK+ : the same order as J7 on connector board B (1 GND, 2 BAT_RAW).\nW1 = two wires with a JST EHR-2 plug: bottom module -> J7, upper module -> J1 of the module below."
+		(exclude_from_sim no)
+		(at 172.72 149.225 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c7f42a32-d390-5371-b779-15734db7a988")
+	)
+	(text "Pack output and stacking"
+		(exclude_from_sim no)
+		(at 172.72 116.84 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "d275380e-a921-5981-9760-e018be04a4fd")
+	)
+	(text "3x 18650 in parallel (1S3P). Unprotected flat-top cells, 65 mm (e.g. Molicel INR18650-M35A).\nFit all cells at the same voltage (within 0.1 V). + end towards the connectors (silkscreen).\nF1-F3 limit the current if a cell is fitted reversed or at a different voltage."
+		(exclude_from_sim no)
+		(at 35.56 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e38ade46-e1be-5a83-8f64-9489ab4283dc")
+	)
+	(text "A pack, not a charger: connector board B charges it through J7 (BQ24650, 4.20 V, 2.0 A). The charger's NTC stays on board B: no sensor here.\nThree cells in parallel behind one fuse each and one protector. 10.5 Ah per module with 3500 mAh cells.\nTwo modules stack on M3 standoffs: the pigtail (W1) of the upper one plugs into J1 of the lower one, the lower pigtail into J7.\nCircuit, cells, stack height and the checks before ordering: hardware/pcb/BATTERY-MODULE.md"
+		(exclude_from_sim no)
+		(at 35.56 23.495 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f583c92a-c3b1-5377-bcc4-7dc3dcd28216")
 	)
 	(junction
 		(at 208.28 68.58)
@@ -2555,22 +2070,10 @@
 		(uuid "406bddba-3005-57ed-8dde-e8c12a5d242c")
 	)
 	(junction
-		(at 71.12 137.16)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5bb208f3-e53f-5e69-b7fc-2edb05242ed6")
-	)
-	(junction
 		(at 238.76 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5e1c3533-1731-5da3-9ecf-f76315335336")
-	)
-	(junction
-		(at 71.12 157.48)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "63c11815-23f5-592a-b61d-ebac7eaa5841")
 	)
 	(junction
 		(at 53.34 102.87)
@@ -2682,16 +2185,6 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 151.13) (xy 71.12 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "264679eb-4068-5804-b633-cc3ea32d1096")
-	)
-	(wire
-		(pts
 			(xy 177.8 130.81) (xy 177.8 128.27)
 		)
 		(stroke
@@ -2732,16 +2225,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 139.7) (xy 83.82 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e0d748b-8009-5650-b001-c347d73e2952")
-	)
-	(wire
-		(pts
 			(xy 269.24 83.82) (xy 269.24 87.63)
 		)
 		(stroke
@@ -2749,16 +2232,6 @@
 			(type default)
 		)
 		(uuid "3f9e96c2-dc78-5436-b167-d3687c68f3e2")
-	)
-	(wire
-		(pts
-			(xy 55.88 157.48) (xy 81.28 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fec6a6a-f865-5cf5-a909-00be1fc4b200")
 	)
 	(wire
 		(pts
@@ -2892,16 +2365,6 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 137.16) (xy 83.82 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "844eaf12-ce4f-5a10-b6dc-ddee4c7044bf")
-	)
-	(wire
-		(pts
 			(xy 231.14 78.74) (xy 228.6 78.74)
 		)
 		(stroke
@@ -2939,16 +2402,6 @@
 			(type default)
 		)
 		(uuid "96a59029-df3e-5aa6-87c7-ad0f5b74867d")
-	)
-	(wire
-		(pts
-			(xy 81.28 157.48) (xy 81.28 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99d93e91-3cbc-5839-aa00-f5385af6204a")
 	)
 	(wire
 		(pts
@@ -3032,16 +2485,6 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 138.43) (xy 55.88 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b48e949e-71ea-53ec-9964-e4af4e31e906")
-	)
-	(wire
-		(pts
 			(xy 144.78 81.28) (xy 152.4 81.28)
 		)
 		(stroke
@@ -3069,16 +2512,6 @@
 			(type default)
 		)
 		(uuid "de283bc5-307b-519d-8692-45763ad8f052")
-	)
-	(wire
-		(pts
-			(xy 55.88 156.21) (xy 55.88 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb7e3269-4e77-5063-80d5-5f1be673e18f")
 	)
 	(wire
 		(pts
@@ -3132,16 +2565,6 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 143.51) (xy 71.12 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9b39593-a775-5252-8cc2-3bbebb059aca")
-	)
-	(wire
-		(pts
 			(xy 261.62 78.74) (xy 259.08 78.74)
 		)
 		(stroke
@@ -3170,16 +2593,6 @@
 		)
 		(uuid "ff844443-67cf-5c5e-ade1-e28922009685")
 	)
-	(label "NTC_A"
-		(at 59.69 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1fb8ec7e-91e2-5f7b-9079-044191e2ffc0")
-	)
 	(label "CELL2+"
 		(at 53.34 82.55 0)
 		(effects
@@ -3189,16 +2602,6 @@
 			(justify left bottom)
 		)
 		(uuid "4614a31a-4cfa-5699-91aa-1f78cd3d5959")
-	)
-	(label "NTC_B"
-		(at 59.69 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "469b29f5-0b2f-58de-b143-aea78d36831c")
 	)
 	(label "VM"
 		(at 115.062 81.28 0)
@@ -4068,13 +3471,13 @@
 			(uuid "e4f8aabd-0422-5155-97d9-37454ba592f9")
 		)
 		(pin "1"
-			(uuid "1c429cc1-2f00-44ce-a733-807d22ec165b")
+			(uuid "717edfb7-6a8a-4ad2-91ba-26d754432b95")
 		)
 		(pin "2"
-			(uuid "54f5adb9-dd78-4c5c-9127-ad6cef247106")
+			(uuid "3184cb2b-f34d-4914-ba96-c557df0f66cb")
 		)
 		(pin "6"
-			(uuid "ac5c0b78-e1ce-4769-a23c-9deb79cb18ef")
+			(uuid "c963c33d-9944-48cf-aea1-7fd5495e27a9")
 		)
 		(instances
 			(project "battery-module"
@@ -4282,100 +3685,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 88.9 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2ded9502-01bc-52d9-a855-5119e215114a")
-		(property "Reference" "J2"
-			(at 88.9 132.715 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "NTC -> J6 (JST PH)"
-			(at 88.9 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
-			(at 88.9 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C131337"
-			(at 88.9 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c593cd97-39e3-55a0-b905-72951f48a4ab")
-		)
-		(pin "2"
-			(uuid "f3eb98f5-7f69-512e-9f99-503bc8dde247")
-		)
-		(instances
-			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 43.18 177.8 0)
+		(at 43.18 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4385,7 +3696,7 @@
 		(dnp no)
 		(uuid "305b08cb-f299-59ff-8f81-93e29f371f55")
 		(property "Reference" "H1"
-			(at 45.68 176.53 0)
+			(at 45.68 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4396,7 +3707,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 45.68 179.07 0)
+			(at 45.68 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4407,7 +3718,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 43.18 177.8 0)
+			(at 43.18 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4418,7 +3729,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 177.8 0)
+			(at 43.18 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4429,7 +3740,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.18 177.8 0)
+			(at 43.18 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4535,13 +3846,13 @@
 			(uuid "20780c8e-e340-5382-a002-c16e6c1458c5")
 		)
 		(pin "3"
-			(uuid "f9a5d0b4-dc1a-43bd-8369-11eae3b4fa9b")
+			(uuid "5ba0f528-efe0-4643-b670-8b508c9ec813")
 		)
 		(pin "4"
-			(uuid "12cf7602-61cf-43dc-80c7-b2c9b530a4ea")
+			(uuid "6fc8e7aa-dce3-463d-863d-8a538b58b42a")
 		)
 		(pin "5"
-			(uuid "2ea7c704-5923-4118-8f51-8eb75062b4b1")
+			(uuid "44d8e41a-749c-4735-a4e9-e6a04e150b99")
 		)
 		(instances
 			(project "battery-module"
@@ -4813,168 +4124,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Bridged")
-		(at 55.88 151.13 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "4cc2b35d-dcae-50d4-8533-aeb3a1fe7589")
-		(property "Reference" "JP1"
-			(at 51.435 149.86 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "cut to use TH2"
-			(at 51.435 152.4 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
-			(at 55.88 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 55.88 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 55.88 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "af81dfe2-a685-582f-8b76-3a6c661e1f54")
-		)
-		(pin "2"
-			(uuid "cb3b0cd0-443d-5d2b-bbfe-07e720d8e68f")
-		)
-		(instances
-			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
-					(reference "JP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:Thermistor_NTC")
-		(at 71.12 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(uuid "645d207c-51e3-57e4-8645-e156c20d4739")
-		(property "Reference" "TH2"
-			(at 73.66 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "leaded NTC (NXFT15XH103FEAB050), optional"
-			(at 73.66 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.1sqmm_1x02_P3.6mm_D0.4mm_OD1mm"
-			(at 71.12 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3ddbb9ff-7d44-5888-a937-55defe74dc07")
-		)
-		(pin "2"
-			(uuid "2b7e4f31-847b-5c9e-8505-16adc125ed1d")
-		)
-		(instances
-			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
-					(reference "TH2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 261.62 132.08 0)
 		(unit 1)
@@ -5139,13 +4288,13 @@
 			(uuid "519bcfd4-f314-56f3-a718-3fe4e3a40a12")
 		)
 		(pin "1"
-			(uuid "58acb656-1514-44d5-93d5-0aaf826213f1")
+			(uuid "499340ea-8720-4102-b0f7-4ec9613502a2")
 		)
 		(pin "2"
-			(uuid "de946e6b-cd80-4057-82b3-52d7923497c5")
+			(uuid "6b91a620-6616-4e0d-8204-7f92118c273f")
 		)
 		(pin "6"
-			(uuid "4e72cacf-0824-4b74-a846-aa22473cef22")
+			(uuid "15e0d131-a085-49bd-a30b-76a15d3ec779")
 		)
 		(instances
 			(project "battery-module"
@@ -5243,98 +4392,6 @@
 			(project "battery-module"
 				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
 					(reference "F3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:Thermistor_NTC")
-		(at 55.88 142.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b4877f16-5332-52f1-8bec-1b9d24d5ee99")
-		(property "Reference" "TH1"
-			(at 51.435 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "10k NTC B3434 (NCP18XH103F03RB)"
-			(at 51.435 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 55.88 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 55.88 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 55.88 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C13564"
-			(at 55.88 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f6eda5a7-b99f-594c-8257-bcfaa6efa70a")
-		)
-		(pin "2"
-			(uuid "624bc412-6d98-515b-a94a-46920386306c")
-		)
-		(instances
-			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
-					(reference "TH1")
 					(unit 1)
 				)
 			)
@@ -5517,13 +4574,13 @@
 			(uuid "f61a507f-e23e-5b4f-ae04-fd88b9b4cffc")
 		)
 		(pin "3"
-			(uuid "457b8ab2-a576-4df2-9db3-701f55ae79fa")
+			(uuid "965085e0-61cc-4127-b6ba-85fb1658045d")
 		)
 		(pin "4"
-			(uuid "85c31b1c-6c8f-49a5-92ff-138e3e38d27a")
+			(uuid "52c87eff-9c0c-4dab-b2a7-22622e21935a")
 		)
 		(pin "5"
-			(uuid "c6ba794d-22d4-4262-b067-3e92935b746d")
+			(uuid "9a6884b8-8ebd-4413-95df-1f345b4e92c4")
 		)
 		(instances
 			(project "battery-module"
@@ -5536,7 +4593,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 68.58 177.8 0)
+		(at 68.58 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5546,7 +4603,7 @@
 		(dnp no)
 		(uuid "bc555870-13ca-5f42-a0c7-c85e8ac1bf9e")
 		(property "Reference" "H3"
-			(at 71.08 176.53 0)
+			(at 71.08 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5557,7 +4614,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 71.08 179.07 0)
+			(at 71.08 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5568,7 +4625,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 68.58 177.8 0)
+			(at 68.58 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5579,7 +4636,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 177.8 0)
+			(at 68.58 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5590,7 +4647,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 177.8 0)
+			(at 68.58 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5795,7 +4852,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 81.28 177.8 0)
+		(at 81.28 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5805,7 +4862,7 @@
 		(dnp no)
 		(uuid "ee8b21f7-8741-5037-b940-20ce0a0ac70c")
 		(property "Reference" "H4"
-			(at 83.78 176.53 0)
+			(at 83.78 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5816,7 +4873,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 83.78 179.07 0)
+			(at 83.78 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5827,7 +4884,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 81.28 177.8 0)
+			(at 81.28 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5838,7 +4895,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 177.8 0)
+			(at 81.28 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5849,7 +4906,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 81.28 177.8 0)
+			(at 81.28 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5962,7 +5019,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 55.88 177.8 0)
+		(at 55.88 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5972,7 +5029,7 @@
 		(dnp no)
 		(uuid "f81bb578-b288-558c-a25b-92fcf904302b")
 		(property "Reference" "H2"
-			(at 58.38 176.53 0)
+			(at 58.38 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5983,7 +5040,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 58.38 179.07 0)
+			(at 58.38 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5994,7 +5051,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 55.88 177.8 0)
+			(at 55.88 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6005,7 +5062,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 177.8 0)
+			(at 55.88 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6016,7 +5073,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 55.88 177.8 0)
+			(at 55.88 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
