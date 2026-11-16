@@ -2006,7 +2006,7 @@
 		)
 		(uuid "ac83e312-22a2-589f-ac56-e5c6d912759e")
 	)
-	(text "J1 is a JST PH header (B2B-PH-K-S), the type fitted at J7 on the first connector board B (its footprint there is EH).\nW1 = two AWG24 wires with a JST PHR-2 plug: bottom module -> J7, upper module -> J1 of the module below.\nNo file fixes the polarity at J7: meter it before the first connection (BATTERY-MODULE.md, section 3)."
+	(text "J1 is a JST PH header (B2B-PH-K-S), the type fitted at J7 on the first connector board B (its footprint there is EH).\nW1 = two AWG24 wires with a JST PHR-2 plug: bottom module -> J7, upper module -> J1 of the module below.\nCut-out wall of J1 towards the fuses: checked against the board B boards and battery leads (Thomas, 2026-11-16).\nMeter the polarity before the first connection all the same (BATTERY-MODULE.md, section 3)."
 		(exclude_from_sim no)
 		(at 172.72 149.225 0)
 		(effects
@@ -3471,13 +3471,13 @@
 			(uuid "e4f8aabd-0422-5155-97d9-37454ba592f9")
 		)
 		(pin "1"
-			(uuid "57f9e4fd-6b58-44ae-85d9-4ea82d79d071")
+			(uuid "ec48276c-d80d-4af3-99ec-5b5105a69584")
 		)
 		(pin "2"
-			(uuid "5f54c90d-10d1-4ed6-b454-d70e2c52adf1")
+			(uuid "50bef6c7-5ef6-4ac0-9838-b737b96c2db0")
 		)
 		(pin "6"
-			(uuid "67cc19fc-0d70-4bb8-8548-6461851d1594")
+			(uuid "4e281f39-3381-4cbc-9a6f-1467f95cf790")
 		)
 		(instances
 			(project "battery-module"
@@ -3555,6 +3555,17 @@
 			)
 		)
 		(property "LCSC Part #" "C131337"
+			(at 215.9 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
 			(at 215.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -3846,13 +3857,13 @@
 			(uuid "20780c8e-e340-5382-a002-c16e6c1458c5")
 		)
 		(pin "3"
-			(uuid "9b3d5996-6882-4d6c-94a8-c73797e9f532")
+			(uuid "406a0699-df79-4a8a-991b-ce6cbd2d4bbf")
 		)
 		(pin "4"
-			(uuid "ddb59345-e2ab-4b03-acfd-4219a288650d")
+			(uuid "fcbeff3a-1426-4803-992d-aa06537944f2")
 		)
 		(pin "5"
-			(uuid "ed1f971a-af45-4a7e-83f3-34863d64e85d")
+			(uuid "d4dba0a6-06ae-485f-80ba-c342d1be4296")
 		)
 		(instances
 			(project "battery-module"
@@ -4288,13 +4299,13 @@
 			(uuid "519bcfd4-f314-56f3-a718-3fe4e3a40a12")
 		)
 		(pin "1"
-			(uuid "e9b18773-b4a8-4d06-84bd-6797396ba8c2")
+			(uuid "f462aa5f-41da-44d6-9b3e-73dc952d37b4")
 		)
 		(pin "2"
-			(uuid "1f40f198-d7dc-44a3-807f-1c12bb7607a8")
+			(uuid "58b9cff2-d675-4052-922e-c84b8045933e")
 		)
 		(pin "6"
-			(uuid "88f7ee3f-db1d-461b-ad0f-9f5e2dfa3a4c")
+			(uuid "336861f5-f01a-4c3e-826a-843a719f2bf8")
 		)
 		(instances
 			(project "battery-module"
@@ -4574,13 +4585,13 @@
 			(uuid "f61a507f-e23e-5b4f-ae04-fd88b9b4cffc")
 		)
 		(pin "3"
-			(uuid "bbf00d24-422b-4252-9e51-a3a9fd5086b7")
+			(uuid "7688f443-c27d-4c33-9352-5150705a5f7f")
 		)
 		(pin "4"
-			(uuid "df62a64b-2984-48f1-b068-fbbe1d069f75")
+			(uuid "db6f7933-4bf1-4d07-ac2a-9acd4d322816")
 		)
 		(pin "5"
-			(uuid "82a1c205-ecdc-4814-bfad-7d5ad7f4a17f")
+			(uuid "38e07e86-01ed-4aa9-9633-4080954c34f5")
 		)
 		(instances
 			(project "battery-module"

@@ -10,8 +10,9 @@ connectors along a long side; it is in the history.*
 
 *Rev 1.2, the same evening: J1 is a JST PH header. The first connector board B carries a PH header
 (B2B-PH-K-S) at J7, not the EH one its footprint is drawn for, and J1 has to take the same plug.
-Thomas compared J1 with that header by eye the same evening and found it the same way round; the meter check
-in §3 still comes before the first connection.*
+Thomas checked J1 against the connector B boards and a couple of battery leads the same evening: as drawn
+it is right, cut-out wall towards the fuses. JLCPCB's model of the header is turned 180° against the footprint,
+so J1 carries a placement offset (§7). The meter check in §3 still comes before the first connection.*
 
 A stackable pack board that replaces the 10 Ah flat LiPo. One module carries three 18650 cells in parallel
 with their own protection. Two modules stacked give six cells: about 21 Ah with 3500 mAh cells.
@@ -110,9 +111,9 @@ Fixed by no file:
 - **Which way round J1 sits.** One pigtail has to fit both J7 and J1, so J1 must be turned the same way,
   relative to plus, as the header on J7. As drawn in rev 1.2 the header's pin 1 is on the `-` pad: seen from
   above with the housing wall that lies farther from the pins towards you, `-` is the left pin and `+` the
-  right. Thomas compared this with the header on the first board B on 2026-11-16 and found it the same way
-  round (by eye, not metered). If the meter check below says otherwise, J1 turns 180° on its two pads and
-  nothing else changes.
+  right, and the wall with the cut-outs (slits) faces the fuses. Thomas examined the connector B boards and a
+  couple of battery leads on 2026-11-16: this matches the header on J7 and the polarity of the batteries'
+  plugs.
 - **The pigtail.** It is hand-made. Wire colours prove nothing: a buyer's note on the Meshnology pack's
   page says its plug came with the polarity reversed.
 
@@ -188,7 +189,7 @@ Run the plugin once more from your own KiCad before ordering, as for every other
 | R1 | 330R 0805 | C17630 | Basic |
 | R2 | 2k2 0805 | C17520 | Basic |
 | C1, C2 | 100n 0805 | C49678 | Basic, as on the other boards |
-| J1 | B2B-PH-K-S(LF)(SN) | C131337 | through-hole; orientation compared by eye, §3 |
+| J1 | B2B-PH-K-S(LF)(SN) | C131337 | through-hole; `FT Rotation Offset` 180 |
 
 Not in the BOM or the position file: W1 (pigtail), TP1–TP3, H1–H4.
 
@@ -196,14 +197,21 @@ Rotations in `positions.csv`: U1 and Q1/Q2 agree with the pin-1 corner of the LC
 and C2830320 (the SOT-23-6 is turned 180° by the plugin). BT1's footprint has the origin, pad numbers and 0°
 orientation of the LCSC footprint and sits at 270° on this board.
 
+J1 carries `FT Rotation Offset` = 180. JLCPCB's model of B2B-PH-K-S is turned 180° against KiCad's
+`JST_PH_B2B-PH-K` footprint: with rotation 0 the placement preview showed the body about 1 mm off its
+silkscreen outline, cut-out wall towards the board edge (Thomas, 2026-11-16). With the offset the body must
+fill the outline with the cut-out wall towards the fuses. The same part on any other board needs the same
+offset if JLCPCB fits it.
+
 ## 8. Before ordering
 
 1. **Order one holder and three cells first** and check: a flat-top cell makes contact at both ends, the
    height of a fitted cell, the peg position, the floor holes against the board's 3.0 mm holes.
-2. In JLCPCB's placement preview check BT1, U1, Q1, Q2 and J1 (pin 1, pink dot). J1 must come out the way
-   round it is drawn (§3, Polarity).
-3. Open the project in KiCad once: the files were written by KiCad 10.0.6 on Linux and have never been
-   opened in the GUI.
+2. In JLCPCB's placement preview check BT1, U1, Q1, Q2 and J1 (pin 1, pink dot). J1 must fill its
+   silkscreen outline with the cut-out wall towards the fuses (§7).
+3. Re-export `production/` from KiCad after any change and look at the placement preview again. The
+   committed export was made with the plugin's command line on Linux; the project opens in KiCad 10 on
+   Windows (Thomas, 2026-11-16).
 
 ## 9. First-article checks
 

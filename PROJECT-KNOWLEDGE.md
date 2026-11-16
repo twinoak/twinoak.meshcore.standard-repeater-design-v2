@@ -24,7 +24,8 @@ in the files it points to; keep this one short and current. Last updated 2026-11
   protector. No temperature sensor on it: the charger's NTC stays on connector board B.
   Two stack on M3 standoffs (about 50 mm from the mounting plate) for 21 Ah with 3500 mAh cells.
   It is a pack only: connector board B charges it through J7 (a JST PH pigtail, as the header fitted at J7 on the first unit;
-  J1's orientation compared with it by eye, polarity still to be metered before the first connection,
+  J1's orientation checked by Thomas against the board B boards and battery leads; a meter check still comes
+  before the first connection,
   `BATTERY-MODULE.md` §3), and no
   frozen interface is touched. ERC and DRC clean in KiCad 10.0.6, `production/` exported; nothing built or
   measured. Sized from the first measured load: 21–24 mA through the night on TwinOak Bellevue, 14–16 November
@@ -269,7 +270,8 @@ via R3 → 475k, 12 V via R2 → 64.9k, panel + supply diode-OR) and what an awa
   photos/STEP over datasheet text extraction.
 - RAK4630 stamp chirality verified by TH against the datasheet (USB pins in the right place).
 - Fabrication Toolkit reads the field name **`FT Rotation Offset`** (not "JLCPCB Rotation
-  Offset"). Offsets: RAK U3 +90°, RAK U5 180°, conn-B U1 −90°.
+  Offset"). Offsets: RAK U3 +90°, RAK U5 180°, conn-B U1 −90°, battery module J1 180° (JST B2B-PH-K-S,
+  C131337: JLCPCB's model is turned 180° against KiCad's footprint; seen in the placement preview 2026-11-16).
 - D-sub shield pads tied to GND on both connector boards (uniform shield-bond scheme).
 - USB-C receptacle (drawn for 0.8 mm PCB) kept on 1.6 mm board — shell tabs solder from the top;
   maintenance-port duty only.
@@ -355,9 +357,9 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
 
 **Battery module (designed 2026-11-16, `BATTERY-MODULE.md` §8–§9):**
 21. Before ordering: one holder and three flat-top cells on the desk (contact at both ends, the height of a
-    fitted cell, the peg position) and JLCPCB's placement preview for BT1/U1/Q1/Q2/J1. J1's orientation was
-    compared by eye with the header on the first board B's J7 on 2026-11-16; the polarity meter check
-    (`BATTERY-MODULE.md` §3) still comes before the first connection.
+    fitted cell, the peg position) and JLCPCB's placement preview for BT1/U1/Q1/Q2/J1 (J1 with its new 180°
+    offset). J1's orientation is settled (Thomas, 2026-11-16: as drawn, cut-out wall towards the fuses); the
+    polarity meter check (`BATTERY-MODULE.md` §3) still comes before the first connection.
     After the boards: thresholds, over-current trip, a reversed cell, the 2 A charge
     through board B and the switch-on inrush against the protector's short-circuit trip.
 
