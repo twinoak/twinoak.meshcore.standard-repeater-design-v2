@@ -1,7 +1,7 @@
 # TwinOak Standard Repeater v2 — Project Knowledge
 
 *Map and memory of this repo for whoever (or whatever) picks it up next. Authoritative detail lives
-in the files it points to; keep this one short and current. Last updated 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
+in the files it points to; keep this one short and current. Last updated 2026-11-16 — a stackable 3×18650 battery module designed, not ordered (`hardware/pcb/BATTERY-MODULE.md`); 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
 
 ## 1. Status (2026-10-10)
 
@@ -18,6 +18,14 @@ in the files it points to; keep this one short and current. Last updated 2026-11
   - conn-A J3 (J_ENV) export flags fixed (08-20 preflight A1) — not in BOM/POS.
   - Walter C1 (470 µF polymer) stays hand-fit; a JLC-placeable equivalent is recorded on the symbol:
     Honor Elec RYHT16V470UF8*11, LCSC C48970577 (8 × 11.5 mm, 3.5 mm pitch, 14 mΩ, 125 °C).
+- **Battery module (2026-11-16, designed, not ordered):** `hardware/pcb/battery-module`, a 100 × 78 mm board with a
+  three-cell 18650 SMT holder (MYOUNG BH-18650-B5BA016), one 3 A PTC per cell and a BQ29700 + 2× FS8205A
+  protector. Two stack on M3 standoffs (about 50 mm from the mounting plate) for 21 Ah with 3500 mAh cells.
+  It is a pack only: connector board B charges it through J7 (pigtail wired as J7, 1 GND / 2 BAT_RAW), and no
+  frozen interface is touched. ERC and DRC clean in KiCad 10.0.6, `production/` exported; nothing built or
+  measured. Sized from the first measured load: 21–24 mA through the night on TwinOak Bellevue, 14–16 November
+  (about 0.54 Ah a day; the 8–15 mA and 35–40 days in §5 predate that measurement). Circuit, cells, stack height
+  and the checks before ordering: `hardware/pcb/BATTERY-MODULE.md`.
 - **Firmware:** the repeater runs **custom MeshCore-based firmware** on the RAK4630; stock-MeshCore compatibility is
   not a design constraint. In this repository: NoiseScope (`software/firmware/noisescope-rak4630`) and the Walter
   SWD bench tool (`software/firmware/walter-swd-bench`, below). The two firmwares proper are their own repositories:
@@ -157,6 +165,7 @@ stale vs. its schematic (don't order); T096 adapter is an empty stub.
 | Connector board B | `hardware/pcb/connector-board-b` (flattened 2026-10-10; lib tables fixed to `../lib`) | 1.1 (08-14 spine widening, D4/D5, SH→GND) | JLC SMT; J2 MX126, J6 JST-PH (NTC), J7 JST-EH (batt), SW1 CAX toggle hand-fit | U1 BQ24650, U2 INA3221, U3 MCP1700-3.3, Q1/Q2 SI4840DY, L1 IHLP4040 10 µH, D4 SS54, D5 SMBJ26A, F1 3 A PTC, RS1/RS3 20 mΩ, RS2 100 mΩ, RS4 50 mΩ |
 | RAK4630 adapter | `hardware/pcb/adapter-rak4630` | post-08-14 | JLC SMT; U2 interface headers, J4/J5 jumpers hand-fit | U4 RAK4630, U5 RV-3028-C7 (rot 180°), U3 USBLC6 (rot +90°), J3 USB-C XUNPU TYPEC-303-ACP16, SW1 Kinghelm reset, C7/C8 2×100 µF RTC backup, R1/R2 1 k I2C pull-ups |
 | Walter adapter | `hardware/pcb/adapter-walter` | post-08-14 | JLC SMT: only C3, SW1, U3 LM66100DCKT; C1 470 µF polymer, C2 10 nF, J1 1×6 recovery header, U1 socket, U2 interface hand-fit | "USB-C THIS END" silk at socket pin-1/VIN end |
+| Battery module 3×18650 (1S3P) | `hardware/pcb/battery-module` | 1.0 (2026-11-16), **designed, not ordered** | JLC SMT **Standard** (the holder forces it); J1 JST-EH and J2 JST-PH through-hole; W1 pigtail and optional TH2 hand-fit | BT1 BH-18650-B5BA016 (C19184086), F1–F3 3 A PTC, U1 BQ29700, Q1/Q2 FS8205A, TH1 NCP18XH103; `BATTERY-MODULE.md` |
 
 Shared libs: `hardware/pcb/lib/TwinOak.kicad_sym` + `TwinOak.pretty/`, referenced from every
 project via `${KIPRJMOD}/../lib/...` in its `fp-lib-table` / `sym-lib-table` — **if a project
@@ -339,6 +348,12 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
     there so that a reversed panel never reaches the INA3221's inputs (preflight 2026-08-11, F5). So it
     takes something that blocks between ch1's node and the charger's input, or between the charger and
     the pack.
+
+**Battery module (designed 2026-11-16, `BATTERY-MODULE.md` §8–§9):**
+21. Before ordering: one holder and three flat-top cells on the desk (contact at both ends, the height of a
+    fitted cell, the peg position), JLCPCB's placement preview for BT1/U1/Q1/Q2/J1/J2, and TH1 or TH2 as the
+    charger's sensor. After the boards: thresholds, over-current trip, a reversed cell, the 2 A charge
+    through board B and the switch-on inrush against the protector's short-circuit trip.
 
 ## 8. Software map
 
