@@ -7,7 +7,7 @@
 	(title_block
 		(title "Battery module 3x18650 (1S3P)")
 		(date "2026-11-16")
-		(rev "1.1")
+		(rev "1.2")
 		(company "TwinOak")
 		(comment 1 "Stackable 1S3P Li-ion module with protection; charged by connector board B through J7")
 		(comment 2 "TwinOak Standard Repeater v2")
@@ -2006,7 +2006,7 @@
 		)
 		(uuid "ac83e312-22a2-589f-ac56-e5c6d912759e")
 	)
-	(text "Pin 1 = PACK-, pin 2 = PACK+ : the same order as J7 on connector board B (1 GND, 2 BAT_RAW).\nW1 = two wires with a JST EHR-2 plug: bottom module -> J7, upper module -> J1 of the module below."
+	(text "J1 is a JST PH header (B2B-PH-K-S), the type fitted at J7 on the first connector board B (its footprint there is EH).\nW1 = two AWG24 wires with a JST PHR-2 plug: bottom module -> J7, upper module -> J1 of the module below.\nNo file fixes the polarity at J7: meter it before the first connection (BATTERY-MODULE.md, section 3)."
 		(exclude_from_sim no)
 		(at 172.72 149.225 0)
 		(effects
@@ -3471,13 +3471,13 @@
 			(uuid "e4f8aabd-0422-5155-97d9-37454ba592f9")
 		)
 		(pin "1"
-			(uuid "717edfb7-6a8a-4ad2-91ba-26d754432b95")
+			(uuid "57f9e4fd-6b58-44ae-85d9-4ea82d79d071")
 		)
 		(pin "2"
-			(uuid "3184cb2b-f34d-4914-ba96-c557df0f66cb")
+			(uuid "5f54c90d-10d1-4ed6-b454-d70e2c52adf1")
 		)
 		(pin "6"
-			(uuid "c963c33d-9944-48cf-aea1-7fd5495e27a9")
+			(uuid "67cc19fc-0d70-4bb8-8548-6461851d1594")
 		)
 		(instances
 			(project "battery-module"
@@ -3510,7 +3510,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STACK IN (JST EH)"
+		(property "Value" "STACK IN (JST PH)"
 			(at 215.9 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3521,7 +3521,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_EH_B2B-EH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 215.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -3554,7 +3554,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C160262"
+		(property "LCSC Part #" "C131337"
 			(at 215.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -3846,13 +3846,13 @@
 			(uuid "20780c8e-e340-5382-a002-c16e6c1458c5")
 		)
 		(pin "3"
-			(uuid "5ba0f528-efe0-4643-b670-8b508c9ec813")
+			(uuid "9b3d5996-6882-4d6c-94a8-c73797e9f532")
 		)
 		(pin "4"
-			(uuid "6fc8e7aa-dce3-463d-863d-8a538b58b42a")
+			(uuid "ddb59345-e2ab-4b03-acfd-4219a288650d")
 		)
 		(pin "5"
-			(uuid "44d8e41a-749c-4735-a4e9-e6a04e150b99")
+			(uuid "ed1f971a-af45-4a7e-83f3-34863d64e85d")
 		)
 		(instances
 			(project "battery-module"
@@ -4288,13 +4288,13 @@
 			(uuid "519bcfd4-f314-56f3-a718-3fe4e3a40a12")
 		)
 		(pin "1"
-			(uuid "499340ea-8720-4102-b0f7-4ec9613502a2")
+			(uuid "e9b18773-b4a8-4d06-84bd-6797396ba8c2")
 		)
 		(pin "2"
-			(uuid "6b91a620-6616-4e0d-8204-7f92118c273f")
+			(uuid "1f40f198-d7dc-44a3-807f-1c12bb7607a8")
 		)
 		(pin "6"
-			(uuid "15e0d131-a085-49bd-a30b-76a15d3ec779")
+			(uuid "88f7ee3f-db1d-461b-ad0f-9f5e2dfa3a4c")
 		)
 		(instances
 			(project "battery-module"
@@ -4574,13 +4574,13 @@
 			(uuid "f61a507f-e23e-5b4f-ae04-fd88b9b4cffc")
 		)
 		(pin "3"
-			(uuid "965085e0-61cc-4127-b6ba-85fb1658045d")
+			(uuid "bbf00d24-422b-4252-9e51-a3a9fd5086b7")
 		)
 		(pin "4"
-			(uuid "52c87eff-9c0c-4dab-b2a7-22622e21935a")
+			(uuid "df62a64b-2984-48f1-b068-fbbe1d069f75")
 		)
 		(pin "5"
-			(uuid "9a6884b8-8ebd-4413-95df-1f345b4e92c4")
+			(uuid "82a1c205-ecdc-4814-bfad-7d5ad7f4a17f")
 		)
 		(instances
 			(project "battery-module"

@@ -6,7 +6,11 @@ errors and no warnings; nothing here has been measured on hardware. §8 lists wh
 *Rev 1.1, the same day: the board stands upright (68 × 104 mm) with the cells along its long side and the
 connectors at the lower right, to fit an 80 × 110 mm space with board B at that corner. The optional NTC of
 rev 1.0 is gone (Thomas: connector board B has its own solution). Rev 1.0 was 100 × 78 mm with the
-connectors along a long side; it is in the history, one commit back.*
+connectors along a long side; it is in the history.*
+
+*Rev 1.2, the same evening: J1 is a JST PH header. The first connector board B carries a PH header
+(B2B-PH-K-S) at J7, not the EH one its footprint is drawn for, and J1 has to take the same plug.
+One thing is open: which way round J1 sits (§3, Polarity).*
 
 A stackable pack board that replaces the 10 Ah flat LiPo. One module carries three 18650 cells in parallel
 with their own protection. Two modules stacked give six cells: about 21 Ah with 3500 mAh cells.
@@ -72,25 +76,54 @@ modules in parallel. At an 1.8 A burst that is 60–70 mV on top of the 0.25–0
 
 ## 3. Connectors and stacking
 
-| Ref | Part | Pin 1 | Pin 2 | Use |
+| Ref | Part | Left pin or pad, marked `-` | Right pin or pad, marked `+` | Use |
 |---|---|---|---|---|
-| J1 | JST B2B-EH-A, the same header as J7 | PACK- | PACK+ | takes the pigtail of the module above |
-| W1 | two wire pads with strain-relief holes | PACK- | PACK+ | 50 mm pigtail with a JST EHR-2 plug |
-
-J7 on board B is pin 1 GND, pin 2 BAT_RAW, so the pigtail is wired 1:1: plug pin 1 to the pad marked `-`.
+| J1 | JST B2B-PH-K-S (PH, 2.0 mm), the header fitted at J7 on the first board B | PACK- | PACK+ | takes the pigtail of the module above |
+| W1 | two wire pads with strain-relief holes | PACK- | PACK+ | 50 mm pigtail with a JST PHR-2 plug |
 
 - Bottom module: W1 goes to J7 on connector board B.
 - Upper module: W1 goes to J1 of the module below. The modules are then in parallel.
-- All current of the upper module passes J1 and W1 of the lower one: 3 A contacts, AWG22 wire.
+- JST PH contacts are rated 2 A and take AWG24 wire at most. J1 and W1 of the lower module carry only the
+  upper module's share. The bottom pigtail and J7 carry everything: the 2.0 A charge is exactly the contact
+  rating, as it is with the LiPo's own PH lead today.
 
-**The pigtail** is hand-fitted: two AWG22 wires, 50 mm, crimped into an EHR-2 housing (SEH-001T-P0.6
-contacts) or cut from a ready-made EH lead. Thread each wire through its relief hole from the side it will
+**The pigtail** is hand-fitted: two AWG24 wires, 50 mm, crimped into a PHR-2 housing (SPH-002T-P0.5S
+contacts) or cut from a ready-made PH 2.0 lead. Thread each wire through its relief hole from the side it will
 leave on, run it 5 mm along the other side and solder it into its pad. On the upper module the pigtail
 leaves downwards; on the bottom module it leaves towards board B.
 
 **Join modules only at the same voltage** (within about 0.1 V). Joined at different voltages the fuller
 module trips on over-current, releases and trips again until the two have levelled: harmless but slow, and
 the fuses get warm.
+
+### Polarity
+
+Fixed by this board: at J1 and at W1 the left pin or pad is PACK- and the right one PACK+, marked `-` and
+`+` in the silkscreen on both sides.
+
+Fixed by no file:
+
+- **J7 on connector board B.** Its footprint is JST EH with pad 1 GND and pad 2 BAT_RAW. The first unit has a
+  PH header in those holes, and a 2-pin header fits them either way round. Which pin of that header is plus
+  is known only from the board.
+- **Which way round J1 sits.** One pigtail has to fit both J7 and J1, so J1 must be turned the same way,
+  relative to plus, as the header on J7. As drawn in rev 1.2 the header's pin 1 is on the `-` pad.
+  **Open: compare with the first board B. If J7 is the other way round, J1 turns 180° on its two pads and
+  nothing else changes.**
+- **The pigtail.** It is hand-made. Wire colours prove nothing: a buyer's note on the Meshnology pack's
+  page says its plug came with the polarity reversed.
+
+Connector board B has no reverse protection on J7, so meter it before the first connection:
+
+1. Board B, nothing plugged in: find the J7 pin with continuity to GND (the D-sub shell, or J6's GND pad)
+   and mark it.
+2. Module with cells fitted: measure at the pigtail's plug. The cavity that meets the marked pin must be the
+   negative one.
+3. Stacking: with cells in the lower module, measure the pins of its J1 and check the upper module's plug
+   against them in the same way.
+
+The battery lead in use today is a second reference: the same plug held the same way up has plus in the same
+cavity.
 
 ## 4. The cells
 
@@ -152,7 +185,7 @@ Run the plugin once more from your own KiCad before ordering, as for every other
 | R1 | 330R 0805 | C17630 | Basic |
 | R2 | 2k2 0805 | C17520 | Basic |
 | C1, C2 | 100n 0805 | C49678 | Basic, as on the other boards |
-| J1 | B2B-EH-A(LF)(SN) | C160262 | through-hole |
+| J1 | B2B-PH-K-S(LF)(SN) | C131337 | through-hole; orientation open, §3 |
 
 Not in the BOM or the position file: W1 (pigtail), TP1–TP3, H1–H4.
 
@@ -164,7 +197,8 @@ orientation of the LCSC footprint and sits at 270° on this board.
 
 1. **Order one holder and three cells first** and check: a flat-top cell makes contact at both ends, the
    height of a fitted cell, the peg position, the floor holes against the board's 3.0 mm holes.
-2. In JLCPCB's placement preview check BT1, U1, Q1, Q2 and J1 (pin 1, pink dot).
+2. Settle which way round J1 sits (§3, Polarity), then in JLCPCB's placement preview check BT1, U1, Q1, Q2
+   and J1 (pin 1, pink dot).
 3. Open the project in KiCad once: the files were written by KiCad 10.0.6 on Linux and have never been
    opened in the GUI.
 
