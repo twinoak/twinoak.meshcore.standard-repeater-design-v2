@@ -24,7 +24,8 @@ in the files it points to; keep this one short and current. Last updated 2026-11
   protector. No temperature sensor on it: the charger's NTC stays on connector board B.
   Two stack on M3 standoffs (about 50 mm from the mounting plate) for 21 Ah with 3500 mAh cells.
   It is a pack only: connector board B charges it through J7 (a JST PH pigtail, as the header fitted at J7 on the first unit;
-  polarity to be metered and J1's orientation still to settle, `BATTERY-MODULE.md` §3), and no
+  J1's orientation compared with it by eye, polarity still to be metered before the first connection,
+  `BATTERY-MODULE.md` §3), and no
   frozen interface is touched. ERC and DRC clean in KiCad 10.0.6, `production/` exported; nothing built or
   measured. Sized from the first measured load: 21–24 mA through the night on TwinOak Bellevue, 14–16 November
   (about 0.54 Ah a day; the 8–15 mA and 35–40 days in §5 predate that measurement). Circuit, cells, stack height
@@ -354,8 +355,9 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
 
 **Battery module (designed 2026-11-16, `BATTERY-MODULE.md` §8–§9):**
 21. Before ordering: one holder and three flat-top cells on the desk (contact at both ends, the height of a
-    fitted cell, the peg position), which way round J1 sits against the header on the first board B's J7
-    (polarity, `BATTERY-MODULE.md` §3) and JLCPCB's placement preview for BT1/U1/Q1/Q2/J1.
+    fitted cell, the peg position) and JLCPCB's placement preview for BT1/U1/Q1/Q2/J1. J1's orientation was
+    compared by eye with the header on the first board B's J7 on 2026-11-16; the polarity meter check
+    (`BATTERY-MODULE.md` §3) still comes before the first connection.
     After the boards: thresholds, over-current trip, a reversed cell, the 2 A charge
     through board B and the switch-on inrush against the protector's short-circuit trip.
 

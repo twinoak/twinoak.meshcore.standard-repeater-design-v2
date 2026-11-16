@@ -10,7 +10,8 @@ connectors along a long side; it is in the history.*
 
 *Rev 1.2, the same evening: J1 is a JST PH header. The first connector board B carries a PH header
 (B2B-PH-K-S) at J7, not the EH one its footprint is drawn for, and J1 has to take the same plug.
-One thing is open: which way round J1 sits (§3, Polarity).*
+Thomas compared J1 with that header by eye the same evening and found it the same way round; the meter check
+in §3 still comes before the first connection.*
 
 A stackable pack board that replaces the 10 Ah flat LiPo. One module carries three 18650 cells in parallel
 with their own protection. Two modules stacked give six cells: about 21 Ah with 3500 mAh cells.
@@ -107,9 +108,11 @@ Fixed by no file:
   PH header in those holes, and a 2-pin header fits them either way round. Which pin of that header is plus
   is known only from the board.
 - **Which way round J1 sits.** One pigtail has to fit both J7 and J1, so J1 must be turned the same way,
-  relative to plus, as the header on J7. As drawn in rev 1.2 the header's pin 1 is on the `-` pad.
-  **Open: compare with the first board B. If J7 is the other way round, J1 turns 180° on its two pads and
-  nothing else changes.**
+  relative to plus, as the header on J7. As drawn in rev 1.2 the header's pin 1 is on the `-` pad: seen from
+  above with the housing wall that lies farther from the pins towards you, `-` is the left pin and `+` the
+  right. Thomas compared this with the header on the first board B on 2026-11-16 and found it the same way
+  round (by eye, not metered). If the meter check below says otherwise, J1 turns 180° on its two pads and
+  nothing else changes.
 - **The pigtail.** It is hand-made. Wire colours prove nothing: a buyer's note on the Meshnology pack's
   page says its plug came with the polarity reversed.
 
@@ -185,7 +188,7 @@ Run the plugin once more from your own KiCad before ordering, as for every other
 | R1 | 330R 0805 | C17630 | Basic |
 | R2 | 2k2 0805 | C17520 | Basic |
 | C1, C2 | 100n 0805 | C49678 | Basic, as on the other boards |
-| J1 | B2B-PH-K-S(LF)(SN) | C131337 | through-hole; orientation open, §3 |
+| J1 | B2B-PH-K-S(LF)(SN) | C131337 | through-hole; orientation compared by eye, §3 |
 
 Not in the BOM or the position file: W1 (pigtail), TP1–TP3, H1–H4.
 
@@ -197,8 +200,8 @@ orientation of the LCSC footprint and sits at 270° on this board.
 
 1. **Order one holder and three cells first** and check: a flat-top cell makes contact at both ends, the
    height of a fitted cell, the peg position, the floor holes against the board's 3.0 mm holes.
-2. Settle which way round J1 sits (§3, Polarity), then in JLCPCB's placement preview check BT1, U1, Q1, Q2
-   and J1 (pin 1, pink dot).
+2. In JLCPCB's placement preview check BT1, U1, Q1, Q2 and J1 (pin 1, pink dot). J1 must come out the way
+   round it is drawn (§3, Polarity).
 3. Open the project in KiCad once: the files were written by KiCad 10.0.6 on Linux and have never been
    opened in the GUI.
 
