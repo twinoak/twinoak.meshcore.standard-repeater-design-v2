@@ -1,7 +1,8 @@
 # Battery module 3×18650 (1S3P): `hardware/pcb/battery-module`
 
-*Designed 2026-11-16. Not ordered, not built. Schematic and board pass KiCad 10.0.6 ERC and DRC with no
-errors and no warnings; nothing here has been measured on hardware. §8 lists what to check before ordering.*
+*Designed 2026-11-16. **Ordered from JLCPCB: 10 boards, assembled, order SMT026111665412; hand soldering
+of the holder agreed with JLCPCB on 2026-11-18 (§7); not yet received.** Schematic and board pass KiCad 10.0.6 ERC and DRC with no
+errors and no warnings; nothing here has been measured on hardware. §8 lists what was to be checked before ordering.*
 
 *Rev 1.1, the same day: the board stands upright (68 × 104 mm) with the cells along its long side and the
 connectors at the lower right, to fit an 80 × 110 mm space with board B at that corner. The optional NTC of
@@ -182,7 +183,7 @@ Run the plugin once more from your own KiCad before ordering, as for every other
 
 | Refs | Part | LCSC | Note |
 |---|---|---|---|
-| BT1 | BH-18650-B5BA016 | C19184086 | Extended, **Standard PCBA only**; 428 in stock at JLCPCB on 2026-11-16 |
+| BT1 | BH-18650-B5BA016 | C19184086 | Extended, **Standard PCBA only**; JLCPCB will not reflow it and hand-solders it, at most 20 per order (below); 418 in stock on 2026-11-17 |
 | F1–F3 | SMD1812P300TF/16 | C702820 | as F1 on board B |
 | U1 | BQ29700DSER | C183096 | WSON-6 1.5 × 1.5 mm |
 | Q1, Q2 | FS8205A (TECH PUBLIC), SOT-23-6 | C2830320 | |
@@ -203,7 +204,37 @@ silkscreen outline, cut-out wall towards the board edge (Thomas, 2026-11-16). Wi
 fill the outline with the cut-out wall towards the fuses. The same part on any other board needs the same
 offset if JLCPCB fits it.
 
+### The holder and reflow (first order, 2026-11-17 and 18)
+
+JLCPCB put the first order (SMT026111665412, 10 boards) on hold on 2026-11-17: C19184086 "is not
+heat-resistant", against its standard reflow of 240 °C ± 5 °C. It offered low-temperature paste (about 180 °C,
+USD 82.09 extra, weaker joints, and for the whole board), another part, or leaving the holder off.
+
+What the documents say: the datasheet gives the housing as PA46 black (ordering code 5B) and an operating
+range of −25 to +85 °C, and no soldering profile. LCSC lists the part as "SMT PA46 Reflow Solder Compatible".
+"SMT 180° TYPE" in the ordering code is the mounting style, an angle, not a temperature. Thomas asked JLCPCB
+on 2026-11-17 what its note rests on; it did not say. On 2026-11-18 it offered to **hand-solder the holder**,
+with the remark that hand soldering is not for more than 20 pieces, and Thomas accepted that for this batch.
+
+So: up to 20 boards in one order, JLCPCB hand-solders the holder (or it is left off and soldered here: six
+pads of 5.2 × 7.4 mm). A larger batch needs another holder, and with it a new layout: nothing else in
+JLCPCB's stock fits this footprint (every 18650 holder and clip in stock looked through on 2026-11-17; this
+is the only three-cell SMD one). What a new layout could use:
+
+| Part | LCSC | In stock 2026-11-17 | Note |
+|---|---|---|---|
+| BH-18650-B6AA002, one cell, SMD | C7525438 | 560 | housing PA46 UL94 V-0 (datasheet); "Economic and Standard" on JLCPCB's parts page, no difficulty flag; three side by side are about 62 mm wide |
+| BH-18650-B6AA007, two cells, SMD | C51885781 | 186 | PA46 by its ordering code (6A); together with one single-cell holder |
+| BH-18650-A1BJ035, three cells, through-hole | C49215507 | 132 | PA66 by its ordering code (1B) |
+
+None of these is confirmed by JLCPCB for its standard reflow: the question was put for the first two on
+2026-11-17 and not answered. Ask again before a redesign. The only indication is in JLCPCB's parts data: the
+SMD holders coded 1B and 5B (this one) are of a product type that the parts page shows as "Standard only,
+assembly difficulty high", and those coded 6A are not.
+
 ## 8. Before ordering
+
+*The first order went out on 2026-11-17. If item 1 was not done before it, its checks come first in §9.*
 
 1. **Order one holder and three cells first** and check: a flat-top cell makes contact at both ends, the
    height of a fitted cell, the peg position, the floor holes against the board's 3.0 mm holes.
@@ -214,6 +245,10 @@ offset if JLCPCB fits it.
    Windows (Thomas, 2026-11-16).
 
 ## 9. First-article checks
+
+**On arrival, before anything else:** the holder's six solder joints (hand-soldered by JLCPCB on the first
+batch): each pad wetted, the holder flat on the board and on its pegs, no heat marks on the plastic. Then a
+flat-top cell in each bay: contact at both ends, and the height of a fitted cell (§6).
 
 1. No cells: 3.6 V from a bench supply on B- / PACK+ (the holder pads), then raise it: charge FETs open at
    4.275 V, close again at 4.175 V. Lower it: discharge FETs open at 2.80 V and stay open until a supply is

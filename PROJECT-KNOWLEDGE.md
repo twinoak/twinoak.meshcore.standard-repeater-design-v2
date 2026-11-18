@@ -1,7 +1,7 @@
 # TwinOak Standard Repeater v2 — Project Knowledge
 
 *Map and memory of this repo for whoever (or whatever) picks it up next. Authoritative detail lives
-in the files it points to; keep this one short and current. Last updated 2026-11-16 — a stackable 3×18650 battery module designed, not ordered (`hardware/pcb/BATTERY-MODULE.md`), and Walter adapter v1.2 (CE fix on the copper, C1/C2 SMD and placed by JLCPCB), not ordered; 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
+in the files it points to; keep this one short and current. Last updated 2026-11-18 — the battery module is ordered: 10 boards, JLCPCB hand-solders the holder (`hardware/pcb/BATTERY-MODULE.md` §7); 2026-11-16 — the stackable 3×18650 battery module designed, and Walter adapter v1.2 (CE fix on the copper, C1/C2 SMD and placed by JLCPCB), not ordered; 2026-11-07 — the unit at Walter and repeater v0.1.1, link 1.2 written (piles Walter 9 / repeater 3.9 / meshmaster.dk 4.27); before that the first update attempt (pile 8 / 3.8 / 4.25, link 1.1); grid-powered units considered (`hardware/pcb/GRID-POWER.md`); the Walter adapter's U3 still needs a rework.*
 
 ## 1. Status (2026-10-10)
 
@@ -26,7 +26,8 @@ in the files it points to; keep this one short and current. Last updated 2026-11
   next to its VIN/GND pins. Nothing is fitted on the back any more. Silk reads "Walter adapter v1.2"; the built
   boards read v1.0 and have CE on GND. Interface rows untouched (`check_interfaces.py` PASS). `production/`
   exported; nothing built. Detail: `INTERCONNECT.md`, *2026-11-16*; checks at the order: §7 item 23.
-- **Battery module (2026-11-16, designed, not ordered):** `hardware/pcb/battery-module`, rev 1.2, a 68 × 104 mm
+- **Battery module (designed 2026-11-16; 10 boards ordered from JLCPCB, order SMT026111665412, hand soldering
+  of the holder agreed 2026-11-18; not yet received):** `hardware/pcb/battery-module`, rev 1.2, a 68 × 104 mm
   upright board (cells along the long side, connectors at the lower right; M3 holes on 60 × 96 mm) with a
   three-cell 18650 SMT holder (MYOUNG BH-18650-B5BA016), one 3 A PTC per cell and a BQ29700 + 2× FS8205A
   protector. No temperature sensor on it: the charger's NTC stays on connector board B.
@@ -37,8 +38,11 @@ in the files it points to; keep this one short and current. Last updated 2026-11
   `BATTERY-MODULE.md` §3), and no
   frozen interface is touched. ERC and DRC clean in KiCad 10.0.6, `production/` exported; nothing built or
   measured. Sized from the first measured load: 21–24 mA through the night on TwinOak Bellevue, 14–16 November
-  (about 0.54 Ah a day; the 8–15 mA and 35–40 days in §5 predate that measurement). Circuit, cells, stack height
-  and the checks before ordering: `hardware/pcb/BATTERY-MODULE.md`.
+  (about 0.54 Ah a day; the 8–15 mA and 35–40 days in §5 predate that measurement). JLCPCB held the order on
+  2026-11-17 because it rates the holder as not heat-resistant for its 240 °C reflow (the datasheet says PA46
+  and gives no soldering profile; JLCPCB did not say what its rating rests on). It hand-solders the holder on
+  this batch and does that for at most 20 pieces, so a larger batch needs another holder and a new layout.
+  Circuit, cells, stack height, the holder question (§7) and the checks: `hardware/pcb/BATTERY-MODULE.md`.
 - **Firmware:** the repeater runs **custom MeshCore-based firmware** on the RAK4630; stock-MeshCore compatibility is
   not a design constraint. In this repository: NoiseScope (`software/firmware/noisescope-rak4630`) and the Walter
   SWD bench tool (`software/firmware/walter-swd-bench`, below). The two firmwares proper are their own repositories:
@@ -178,7 +182,7 @@ stale vs. its schematic (don't order); T096 adapter is an empty stub.
 | Connector board B | `hardware/pcb/connector-board-b` (flattened 2026-10-10; lib tables fixed to `../lib`) | 1.1 (08-14 spine widening, D4/D5, SH→GND) | JLC SMT; J2 MX126, J6 JST-PH (NTC), J7 JST-EH (batt), SW1 CAX toggle hand-fit | U1 BQ24650, U2 INA3221, U3 MCP1700-3.3, Q1/Q2 SI4840DY, L1 IHLP4040 10 µH, D4 SS54, D5 SMBJ26A, F1 3 A PTC, RS1/RS3 20 mΩ, RS2 100 mΩ, RS4 50 mΩ |
 | RAK4630 adapter | `hardware/pcb/adapter-rak4630` | post-08-14 | JLC SMT; U2 interface headers, J4/J5 jumpers hand-fit | U4 RAK4630, U5 RV-3028-C7 (rot 180°), U3 USBLC6 (rot +90°), J3 USB-C XUNPU TYPEC-303-ACP16, SW1 Kinghelm reset, C7/C8 2×100 µF RTC backup, R1/R2 1 k I2C pull-ups |
 | Walter adapter | `hardware/pcb/adapter-walter` | 1.2 (2026-11-16: U3 CE on VOUT, C1/C2 SMD), **designed, not ordered**; the built boards are 1.0 (2026-10-10, CE on GND) | JLC SMT, top side only: C1 470 µF polymer 8 × 10.5 mm (C5246530), C2 10 nF 0603, C3, SW1, U3 LM66100DCKT; J1 1×6 recovery header, U1 socket, U2 interface hand-fit (on 1.0 also C1 and C2, through-hole) | "USB-C THIS END" silk at socket pin-1/VIN end |
-| Battery module 3×18650 (1S3P) | `hardware/pcb/battery-module` | 1.2 (2026-11-16, 68 × 104 mm upright), **designed, not ordered** | JLC SMT **Standard** (the holder forces it); J1 JST-PH through-hole; W1 pigtail hand-fit | BT1 BH-18650-B5BA016 (C19184086), F1–F3 3 A PTC, U1 BQ29700, Q1/Q2 FS8205A; `BATTERY-MODULE.md` |
+| Battery module 3×18650 (1S3P) | `hardware/pcb/battery-module` | 1.2 (2026-11-16, 68 × 104 mm upright), **10 ordered by 2026-11-17, not received** | JLC SMT **Standard** (the holder forces it; JLCPCB hand-solders BT1, at most 20 per order); J1 JST-PH through-hole; W1 pigtail hand-fit | BT1 BH-18650-B5BA016 (C19184086), F1–F3 3 A PTC, U1 BQ29700, Q1/Q2 FS8205A; `BATTERY-MODULE.md` |
 
 Shared libs: `hardware/pcb/lib/TwinOak.kicad_sym` + `TwinOak.pretty/`, referenced from every
 project via `${KIPRJMOD}/../lib/...` in its `fp-lib-table` / `sym-lib-table` — **if a project
@@ -367,13 +371,15 @@ deferred to a later rev); J3 flags fixed; RV-3028 DNP (see §1).
     takes something that blocks between ch1's node and the charger's input, or between the charger and
     the pack.
 
-**Battery module (designed 2026-11-16, `BATTERY-MODULE.md` §8–§9):**
-21. Before ordering: one holder and three flat-top cells on the desk (contact at both ends, the height of a
-    fitted cell, the peg position) and JLCPCB's placement preview for BT1/U1/Q1/Q2/J1 (J1 with its new 180°
-    offset). J1's orientation is settled (Thomas, 2026-11-16: as drawn, cut-out wall towards the fuses); the
+**Battery module (10 boards ordered, order SMT026111665412; `BATTERY-MODULE.md` §7–§9):**
+21. On arrival: the holder's solder joints (JLCPCB hand-solders BT1 on this batch) and a flat-top cell in each
+    bay (contact at both ends, the height of a fitted cell): the desk check of §8 item 1, if it was not done
+    before the order. J1's orientation is settled (Thomas, 2026-11-16: as drawn, cut-out wall towards the fuses); the
     polarity meter check (`BATTERY-MODULE.md` §3) still comes before the first connection.
-    After the boards: thresholds, over-current trip, a reversed cell, the 2 A charge
+    Then: thresholds, over-current trip, a reversed cell, the 2 A charge
     through board B and the switch-on inrush against the protector's short-circuit trip.
+    For more than 20 boards in one order the holder has to change (JLCPCB's limit for hand soldering;
+    candidates in `BATTERY-MODULE.md` §7, none confirmed by JLCPCB for reflow).
 
 **Connector board B as built, first unit (Thomas, 2026-11-16):**
 22. J7 carries a JST **PH** header (B2B-PH-K-S, 2.0 mm, 2 A contacts) in the holes of its EH footprint: the
