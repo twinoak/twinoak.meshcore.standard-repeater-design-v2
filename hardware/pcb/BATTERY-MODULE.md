@@ -232,6 +232,11 @@ None of these is confirmed by JLCPCB for its standard reflow: the question was p
 SMD holders coded 1B and 5B (this one) are of a product type that the parts page shows as "Standard only,
 assembly difficulty high", and those coded 6A are not.
 
+JLCPCB held the same order once more on 2026-11-19: it could not tell BT1's direction. The holder has none:
+the datasheet lists one terminal type, six pieces, and both ends are alike, so it may sit either way round,
+and the board has a hole for its locating peg in both positions. The + and − on the silkscreen are for the
+cells. Write "BT1 has no polarity, either direction" in the order remark next time.
+
 ## 8. Before ordering
 
 *The first order went out on 2026-11-17. If item 1 was not done before it, its checks come first in §9.*
