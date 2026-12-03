@@ -258,7 +258,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1.2"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -672,8 +672,8 @@
   },
   "sheets": [
     [
-      "87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9",
-      "Root"
+      "f046fec5-6210-4377-a87a-eb74f5d5b12a",
+      "battery-module"
     ]
   ],
   "text_variables": {},

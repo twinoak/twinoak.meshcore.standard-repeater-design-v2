@@ -2008,7 +2008,7 @@
 	)
 	(text "J1 is a JST PH header (B2B-PH-K-S), the type fitted at J7 on the first connector board B (its footprint there is EH).\nW1 = two AWG24 wires with a JST PHR-2 plug: bottom module -> J7, upper module -> J1 of the module below.\nCut-out wall of J1 towards the fuses: checked against the board B boards and battery leads (Thomas, 2026-11-16).\nMeter the polarity before the first connection all the same (BATTERY-MODULE.md, section 3)."
 		(exclude_from_sim no)
-		(at 172.72 149.225 0)
+		(at 161.29 149.225 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2019,7 +2019,7 @@
 	)
 	(text "Pack output and stacking"
 		(exclude_from_sim no)
-		(at 172.72 116.84 0)
+		(at 161.29 116.84 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -2155,7 +2155,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 129.54) (xy 203.2 129.54)
+			(xy 199.39 129.54) (xy 191.77 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2185,7 +2185,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 130.81) (xy 177.8 128.27)
+			(xy 166.37 130.81) (xy 166.37 128.27)
 		)
 		(stroke
 			(width 0)
@@ -2195,7 +2195,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 127) (xy 203.2 127)
+			(xy 199.39 127) (xy 191.77 127)
 		)
 		(stroke
 			(width 0)
@@ -2285,7 +2285,7 @@
 	)
 	(wire
 		(pts
-			(xy 251.46 132.08) (xy 251.46 135.89)
+			(xy 240.03 132.08) (xy 240.03 135.89)
 		)
 		(stroke
 			(width 0)
@@ -2315,7 +2315,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 138.43) (xy 177.8 140.97)
+			(xy 166.37 138.43) (xy 166.37 140.97)
 		)
 		(stroke
 			(width 0)
@@ -2435,7 +2435,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 144.78) (xy 203.2 144.78)
+			(xy 199.39 144.78) (xy 191.77 144.78)
 		)
 		(stroke
 			(width 0)
@@ -2455,7 +2455,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 132.08) (xy 261.62 135.89)
+			(xy 250.19 132.08) (xy 250.19 135.89)
 		)
 		(stroke
 			(width 0)
@@ -2535,7 +2535,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 142.24) (xy 203.2 142.24)
+			(xy 199.39 142.24) (xy 191.77 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2555,7 +2555,7 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 132.08) (xy 241.3 135.89)
+			(xy 229.87 132.08) (xy 229.87 135.89)
 		)
 		(stroke
 			(width 0)
@@ -2655,7 +2655,7 @@
 	)
 	(global_label "PACK-"
 		(shape passive)
-		(at 203.2 127 180)
+		(at 191.77 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2665,7 +2665,7 @@
 		)
 		(uuid "184fcff7-63b2-56bb-95e0-f713a96c0807")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 183.4251 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2673,6 +2673,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2688,7 +2689,7 @@
 		)
 		(uuid "2c117e48-bd12-5538-b773-888ffd7a9488")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 84.5449 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2696,12 +2697,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "PACK+"
 		(shape passive)
-		(at 241.3 135.89 270)
+		(at 229.87 135.89 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2711,7 +2713,7 @@
 		)
 		(uuid "36180084-01ec-583f-8d03-54f62f4f5f8e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 229.87 144.2349 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2719,6 +2721,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2734,7 +2737,7 @@
 		)
 		(uuid "3920ed74-75a0-579a-83d7-c55774a1768c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 192.4966 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2742,6 +2745,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2757,7 +2761,7 @@
 		)
 		(uuid "43f97b17-abbf-5cfd-b92e-b050d71eb641")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 253.3356 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2765,6 +2769,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2780,7 +2785,7 @@
 		)
 		(uuid "459c42ba-9e22-51a6-90b8-eb4972fdcbe0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 238.76 95.9749 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2788,6 +2793,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2803,7 +2809,7 @@
 		)
 		(uuid "49dde4d9-47c9-5e4b-8a58-ee5a47f4131c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 269.24 95.9749 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2811,6 +2817,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2826,7 +2833,7 @@
 		)
 		(uuid "5d2a6059-811e-5ce4-8810-8074441f1c2d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 208.28 92.3463 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2834,12 +2841,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "B-"
 		(shape passive)
-		(at 261.62 135.89 270)
+		(at 250.19 135.89 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2849,7 +2857,7 @@
 		)
 		(uuid "6ae3a9c2-367a-560d-8f98-53bb826eee04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 250.19 140.6063 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2857,12 +2865,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "PACK-"
 		(shape passive)
-		(at 203.2 142.24 180)
+		(at 191.77 142.24 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2872,7 +2881,7 @@
 		)
 		(uuid "72103355-b39f-57da-91af-cb1899824755")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 183.4251 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2880,6 +2889,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2895,7 +2905,7 @@
 		)
 		(uuid "7d05acd7-bbb2-5ffd-bf97-cf54df02bbda")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 177.8 92.3463 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2903,6 +2913,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2918,7 +2929,7 @@
 		)
 		(uuid "850473d6-1c83-544a-982e-73c96a8bd384")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 93.2551 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2926,6 +2937,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2941,7 +2953,7 @@
 		)
 		(uuid "88603d0d-bbeb-5535-8ff1-6a47f73d3127")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 93.2551 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2949,6 +2961,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -2964,7 +2977,7 @@
 		)
 		(uuid "91a049da-6000-581d-b823-5fd6eab1263c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 134.62 94.8863 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2972,12 +2985,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "PACK+"
 		(shape passive)
-		(at 203.2 144.78 180)
+		(at 191.77 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2987,7 +3001,7 @@
 		)
 		(uuid "996b4406-1671-5529-b43b-837bf3765406")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 183.4251 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2995,12 +3009,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "PACK+"
 		(shape passive)
-		(at 203.2 129.54 180)
+		(at 191.77 129.54 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3010,7 +3025,7 @@
 		)
 		(uuid "99ddf309-9546-511d-b2a6-f62c4f0adc4b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 183.4251 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3018,6 +3033,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -3033,7 +3049,7 @@
 		)
 		(uuid "b371372b-f3b5-52dc-9523-5f1ec54d1fa1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 158.0234 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3041,6 +3057,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
@@ -3056,7 +3073,7 @@
 		)
 		(uuid "ba31c123-7c38-571f-8544-314cff19411d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 158.1444 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3064,6 +3081,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
@@ -3079,7 +3097,7 @@
 		)
 		(uuid "c3ed3fcb-7b54-5b10-aacf-f1eab3717368")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 162.0166 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3087,6 +3105,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -3102,7 +3121,7 @@
 		)
 		(uuid "cd88beae-9c81-5f4c-9297-b2c548bb22ed")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 222.8556 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3110,6 +3129,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -3125,7 +3145,7 @@
 		)
 		(uuid "d51c252e-2af7-5460-84ac-e46ecba9fa58")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 80.9163 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3133,12 +3153,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "PACK+"
 		(shape passive)
-		(at 177.8 128.27 90)
+		(at 166.37 128.27 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3148,7 +3169,7 @@
 		)
 		(uuid "eb829e80-1508-5ddf-9820-cb510dd1df98")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 166.37 119.9251 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3156,12 +3177,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "PACK-"
 		(shape passive)
-		(at 251.46 135.89 270)
+		(at 240.03 135.89 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3171,7 +3193,7 @@
 		)
 		(uuid "ebb7a4f9-5ee6-53b4-8960-a5dc946959df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 240.03 144.2349 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3179,12 +3201,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "PACK-"
 		(shape passive)
-		(at 177.8 140.97 270)
+		(at 166.37 140.97 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3194,7 +3217,7 @@
 		)
 		(uuid "fa210e69-83d8-5f0b-8290-a4300e070136")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 166.37 149.3149 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3202,6 +3225,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -3217,7 +3241,7 @@
 		)
 		(uuid "fc4d527a-45ff-59d5-b567-b5c471ba8094")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at 121.92 57.5137 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3225,12 +3249,13 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 241.3 132.08 0)
+		(at 229.87 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3240,7 +3265,7 @@
 		(dnp no)
 		(uuid "0f47247f-d37f-5766-a838-6de01297a812")
 		(property "Reference" "TP1"
-			(at 242.8 128.905 0)
+			(at 231.37 128.905 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3251,7 +3276,7 @@
 			)
 		)
 		(property "Value" "PACK+"
-			(at 242.8 130.81 0)
+			(at 231.37 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3262,7 +3287,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 241.3 132.08 0)
+			(at 229.87 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3273,7 +3298,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 241.3 132.08 0)
+			(at 229.87 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3284,7 +3309,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 241.3 132.08 0)
+			(at 229.87 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3299,7 +3324,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "TP1")
 					(unit 1)
 				)
@@ -3308,7 +3333,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 251.46 132.08 0)
+		(at 240.03 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3318,7 +3343,7 @@
 		(dnp no)
 		(uuid "1f6363c1-cd5a-5064-afa2-e007300c2cfc")
 		(property "Reference" "TP2"
-			(at 252.96 128.905 0)
+			(at 241.53 128.905 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3329,7 +3354,7 @@
 			)
 		)
 		(property "Value" "PACK-"
-			(at 252.96 130.81 0)
+			(at 241.53 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3340,7 +3365,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 251.46 132.08 0)
+			(at 240.03 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3351,7 +3376,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 251.46 132.08 0)
+			(at 240.03 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3362,7 +3387,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 251.46 132.08 0)
+			(at 240.03 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3377,7 +3402,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "TP2")
 					(unit 1)
 				)
@@ -3481,7 +3506,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "Q2")
 					(unit 2)
 				)
@@ -3490,7 +3515,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 215.9 127 0)
+		(at 204.47 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3500,7 +3525,7 @@
 		(dnp no)
 		(uuid "2899ed9d-0fa5-5641-b941-e20d9ae34324")
 		(property "Reference" "J1"
-			(at 215.9 122.555 0)
+			(at 204.47 122.555 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3511,7 +3536,7 @@
 			)
 		)
 		(property "Value" "STACK IN (JST PH)"
-			(at 215.9 124.46 0)
+			(at 204.47 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3522,7 +3547,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
-			(at 215.9 127 0)
+			(at 204.47 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3533,7 +3558,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 127 0)
+			(at 204.47 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3544,7 +3569,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 127 0)
+			(at 204.47 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3555,7 +3580,7 @@
 			)
 		)
 		(property "LCSC Part #" "C131337"
-			(at 215.9 127 0)
+			(at 204.47 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3566,7 +3591,7 @@
 			)
 		)
 		(property "FT Rotation Offset" "180"
-			(at 215.9 127 0)
+			(at 204.47 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3584,7 +3609,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "J1")
 					(unit 1)
 				)
@@ -3688,7 +3713,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "U1")
 					(unit 1)
 				)
@@ -3763,7 +3788,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "H1")
 					(unit 1)
 				)
@@ -3867,7 +3892,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "Q1")
 					(unit 1)
 				)
@@ -3957,7 +3982,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "R2")
 					(unit 1)
 				)
@@ -3966,7 +3991,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 177.8 134.62 0)
+		(at 166.37 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3976,7 +4001,7 @@
 		(dnp no)
 		(uuid "4214a58a-4c43-5988-b186-20d075d48ae6")
 		(property "Reference" "C2"
-			(at 180.34 133.35 0)
+			(at 168.91 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3987,7 +4012,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 180.34 135.89 0)
+			(at 168.91 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3998,7 +4023,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 177.8 134.62 0)
+			(at 166.37 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4009,7 +4034,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 134.62 0)
+			(at 166.37 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4020,7 +4045,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 177.8 134.62 0)
+			(at 166.37 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4031,7 +4056,7 @@
 			)
 		)
 		(property "LCSC Part #" "C49678"
-			(at 177.8 134.62 0)
+			(at 166.37 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4049,7 +4074,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "C2")
 					(unit 1)
 				)
@@ -4127,7 +4152,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "#FLG01")
 					(unit 1)
 				)
@@ -4136,7 +4161,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 261.62 132.08 0)
+		(at 250.19 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4146,7 +4171,7 @@
 		(dnp no)
 		(uuid "78b5cbbb-b9d2-58c5-94c8-5f707593b797")
 		(property "Reference" "TP3"
-			(at 263.12 128.905 0)
+			(at 251.69 128.905 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4157,7 +4182,7 @@
 			)
 		)
 		(property "Value" "B-"
-			(at 263.12 130.81 0)
+			(at 251.69 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4168,7 +4193,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 261.62 132.08 0)
+			(at 250.19 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4179,7 +4204,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 132.08 0)
+			(at 250.19 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4190,7 +4215,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 261.62 132.08 0)
+			(at 250.19 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4205,7 +4230,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "TP3")
 					(unit 1)
 				)
@@ -4309,7 +4334,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "Q1")
 					(unit 2)
 				)
@@ -4401,7 +4426,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "F3")
 					(unit 1)
 				)
@@ -4491,7 +4516,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "R1")
 					(unit 1)
 				)
@@ -4595,7 +4620,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "Q2")
 					(unit 1)
 				)
@@ -4670,7 +4695,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "H3")
 					(unit 1)
 				)
@@ -4762,7 +4787,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "F2")
 					(unit 1)
 				)
@@ -4854,7 +4879,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "C1")
 					(unit 1)
 				)
@@ -4929,7 +4954,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "H4")
 					(unit 1)
 				)
@@ -5021,7 +5046,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "F1")
 					(unit 1)
 				)
@@ -5096,7 +5121,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "H2")
 					(unit 1)
 				)
@@ -5200,7 +5225,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "BT1")
 					(unit 1)
 				)
@@ -5209,7 +5234,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 215.9 142.24 0)
+		(at 204.47 142.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5219,7 +5244,7 @@
 		(dnp no)
 		(uuid "fe283f21-5a02-5626-bb5e-1e37c8804e6f")
 		(property "Reference" "W1"
-			(at 215.9 137.795 0)
+			(at 204.47 137.795 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5230,7 +5255,7 @@
 			)
 		)
 		(property "Value" "PIGTAIL 50 mm -> J7"
-			(at 215.9 139.7 0)
+			(at 204.47 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5241,7 +5266,7 @@
 			)
 		)
 		(property "Footprint" "TwinOak:SolderWire_Pigtail_1x02_P4.6mm_D1.0mm_Relief"
-			(at 215.9 142.24 0)
+			(at 204.47 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5252,7 +5277,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 142.24 0)
+			(at 204.47 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5263,7 +5288,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 142.24 0)
+			(at 204.47 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5281,7 +5306,7 @@
 		)
 		(instances
 			(project "battery-module"
-				(path "/87ce8ecc-c0f9-51de-9eb6-d763f7ebb5f9"
+				(path "/f046fec5-6210-4377-a87a-eb74f5d5b12a"
 					(reference "W1")
 					(unit 1)
 				)
@@ -5293,4 +5318,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )
