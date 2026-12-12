@@ -16,11 +16,11 @@ LTE card. **Rev B puts everything on one 120 × 100 mm board** and adds an onboa
 | Panel input | `J1` screw terminal, `D1` SMBJ26A, `D2` SS54, `RS1` 0R10, `D3` SS54 + `R3` 100 k bleed | bottom left |
 | Master switch | `J2` JST XH 4-pin for an external switch, `R1`/`R2` 0 Ω 2512 links | bottom left |
 | MPPT charger | `U1` BQ24650, `Q1`/`Q2` Si4840, `L1` 10 µH IHLP-4040, `RS2` 0R02 — P1's circuit | lower left |
-| Battery | `J3` JST PH + `W1` wire pads (external pack), two onboard 3 × 18650 packs (below), `F7` 3 A PTC, charger NTC `RT1` | bottom, back; `RT1` front, middle |
+| Battery | `J3` JST PH (external pack), two onboard 3 × 18650 packs (below), `F7` 3 A PTC, charger NTC `RT1` | bottom, back; `RT1` front, middle |
 | Telemetry | `U4` INA3221 (0x42), `RS3` 0R02 battery, `RS4` 0R05 load, `U5` MCP1700 always-on 3.3 V | lower middle |
 | LoRa rail | `U6` TPS63001 with kill FET `Q7`, `JP1` PWM-mode jumper | left middle |
 | LoRa | `U7` RAK4630, reset `SW1`, LEDs `D7`/`D8`, USB-C `J5` (top edge) | upper left |
-| Sensor, I²C | `U9` SHT40 (0x44), `J6` Qwiic/STEMMA QT, `J7` 2.54 mm footprint (not fitted) | bottom, between `W1` and the test pads |
+| Sensor, I²C | `U9` SHT40 (0x44), `J6` Qwiic/STEMMA QT, `J7` 2.54 mm footprint (not fitted) | bottom, between `J3` and the test pads |
 | ESP32 supply | `U10` LM66100 from VLOAD+, `D9` Schottky from USB, `U11` TPS63001 3.3 V, `U12` XC6206 1.8 V | middle |
 | ESP32-S3 | `U13` WROOM-1-N16R2, antenna at the top edge; reset `SW2`, boot `SW3`, USB-C `J9` (top edge), recovery `J8` (not fitted) | top middle |
 | Modem | `U15` Sequans **GM02S**, U.FL `J10` at the right edge, nano-SIM `J11`, service test pads `TP18`–`TP24` on the back | right |
@@ -55,14 +55,17 @@ is unchanged from rev A, so the Walter firmware's and the repeater firmware's pi
   a 1 × 4 2.54 mm SMD header footprint beside it (not fitted).
 - **USB-C receptacles horizontal** (HRO TYPE-C-31-M-12, LCSC C165948) at the top edge. The vertical XUNPU
   parts of rev A were about 10.5 mm tall.
+- **Left out (12 December)**: the battery wire pads `W1`; the Walter's DNP capacitor on the modem's RESETN; the
+  Walter's pi-match footprint in the LTE feed (0 Ω + two DNP shunts) — the modem's antenna pad now runs straight to
+  the U.FL; the DNP 0 Ω that forced "SIM present" (not on the Walter). The SIM parts are now `C52`, `R50`–`R52`.
 - **Bulk capacitor on VLOAD+** `C17`: 470 µF 10 V polymer, 6.3 × 7.7 mm (LCSC C46550459), was 8 × 10.5 mm.
 
 ## Batteries
 
 Three ways to run it, all on the same node `BAT_RAW` (pack +) and GND (pack −):
 
-1. **External pack on `J3`** (JST PH 2.0, pin 1 −, pin 2 +, the P1 battery module's pigtail) or the wire pads
-   `W1` beside it. Same as P1 and rev A; the P1 battery module fits unchanged, and so does a larger flat pack.
+1. **External pack on `J3`** (JST PH 2.0, pin 1 −, pin 2 +, the P1 battery module's pigtail). The solder-wire
+   pads of rev A (`W1`) are gone. Same as P1; the P1 battery module fits unchanged, and so does a larger flat pack.
 2. **Onboard cells**: solder one or both holders `BT1`/`BT2` (MYOUNG BH-18650-B5BA016, LCSC C19184086) on the
    back and fit 18650 cells. 1S3P each, 1S6P with both.
 3. Both: the onboard packs and an external pack are in parallel. Only do this with packs at the same state of
@@ -111,11 +114,14 @@ switch sits between the battery connector and the electronics.
 
 ## Mechanics
 
-- Board 120 × 100 mm, 4 layers, 1.6 mm. Mounting holes M3 at (4, 4) (39.25, 4) (60, 4) (116, 4)
-  (4, 96) (60, 96) (116, 96), all on GND. The holders' pegs use four NPTH holes; the holders' own M2.5 screw
+- Board 120 × 100 mm, 4 layers, 1.6 mm. **Six M3 holes in a 2 × 3 pattern**: x 5 / 60 / 115, y 5 / 95, i.e.
+  55 mm and 90 mm pitch, 110 × 90 mm overall, 5 mm from every edge; all on GND (DIN 965 pad, 5.6 mm copper).
+  The holders sit at x 31 and x 89 (1 mm in from a symmetric 30/90) so that the corner standoffs clear their
+  − contacts by about 1 mm; check this with your standoffs (a hex M3 standoff is up to 6.4 mm across corners).
+  The holders' pegs use four NPTH holes each; the holders' own M2.5 screw
   holes were left out of the footprint (the ESP32 sits over one of them), so the holders are held by their
   solder joints and pegs only.
-- Connectors at the bottom edge, left to right: `J1` panel, `J2` switch, `J3` battery, `W1`, `J6` I²C,
+- Connectors at the bottom edge, left to right: `J1` panel, `J2` switch, `J3` battery, `J6` I²C,
   `J7`, test pads `TP9`–`TP13` (GND, PANEL_SNS, VCC, VLOAD+, BAT_RAW). USB-C `J5` (LoRa) and `J9` (ESP32) at the
   top edge. U.FL `J10` at the right edge.
 - **Depth**: front side up to about 10 mm (screw terminal `J1`, XH `J2`), 7.7 mm `C17`, 6 mm the PH connectors.
@@ -146,16 +152,16 @@ switch sits between the battery connector and the electronics.
 
 | Check | Result |
 |---|---|
-| Netlist exported from the schematic equals the design data (pins compared) | 643 pins, 0 differ |
+| Netlist exported from the schematic equals the design data (pins compared) | 631 pins, 0 differ |
 | ERC | 0 errors, 0 warnings |
 | DRC with schematic parity: errors / unconnected | 0 / 0 |
-| DRC warnings | 45 silkscreen (overlaps, clipped by mask or edge), 2 "NPTH inside courtyard" (SIM pegs under `BT2`, deliberate) |
+| DRC warnings | 41 silkscreen (overlaps, clipped by mask or edge), 2 "NPTH inside courtyard" (SIM pegs under `BT2`, deliberate) |
 | Placement check (`tools/chkplace.py`): overlaps, off board, through-hole under a holder, parts on holes | none |
-| Parts / fitted by JLCPCB / BOM lines / nets | 198 / 162 / 72 / 129 |
-| Tracks / vias | 5835 / 781 |
+| Parts / fitted by JLCPCB / BOM lines / nets | 192 / 161 / 71 / 128 |
+| Tracks / vias | 4443 / 674 |
 
-Not fitted (DNP): `BT1`, `BT2` (holders), `R6`/`C8` (charger snubber, as on P1), `C52` (modem reset capacitor),
-`C53`/`C54` (antenna matching shunts), `R54` (forces "SIM present"), `J7`, `J8`. Not in the BOM: test pads, `W1`, `JP1` (solder jumper).
+Not fitted (DNP): `BT1`, `BT2` (holders), `R6`/`C8` (charger snubber, as on P1), `J7`, `J8`. Not in the BOM: test
+pads and `JP1` (solder jumper).
 
 ## Sourcing (JLCPCB stock, looked up 12 December 2026)
 
@@ -195,7 +201,7 @@ Standard PCBA with X-ray inspection.
    Sequans' current drawing.
 4. **ESP32 antenna** is at the top edge, directly above holder BT2's − contact (metal) on the back. Expect reduced
    Wi-Fi/BLE range when a holder is fitted. Irrelevant if the firmware never uses the radio. No holder position
-   avoids it: the gaps between the − contacts are 11–16 mm, the antenna keep-out is 18 mm wide. The module's
+   avoids it: the gaps between the − contacts are 11–14 mm, the antenna keep-out is 18 mm wide. The module's
    keep-out still forbids tracks, vias and copper pours; it allows pads and footprints so that this holder pad is
    not a DRC error.
 5. **Holder footprint** (`BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650`, from the battery module) without its
@@ -203,7 +209,6 @@ Standard PCBA with X-ray inspection.
 6. **Holders on the back are a second-side through-hole/SMD part**: they are DNP, so JLCPCB places nothing on
    the back. If JLCPCB should solder them later, that is double-sided assembly.
 7. **SIM card-detect polarity** of the SHOU HAN holder `J11` (C7529384) is from the Walter's circuit, not measured.
-   `R54` (unfitted 0 Ω) forces "card present".
 8. **Reset filter**: 2k2 + 220 nF needs a reset pulse of 2–3 ms or longer from the Walter firmware.
 9. **1.8 V modem outputs into 3.3 V ESP32 inputs**: as on the Walter, thin margin on paper.
 10. **SIM holder pegs under the battery holder**: `J11`'s two 0.8 mm peg holes lie under `BT2`. KiCad's

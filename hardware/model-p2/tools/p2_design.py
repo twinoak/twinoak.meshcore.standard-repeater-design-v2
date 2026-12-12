@@ -12,6 +12,8 @@ three-board P2 (rev A, git history) joined, with these changes:
   and two 0R links close the circuit when no switch is used;
 - the modem service header is replaced by test pads TP18-TP24 on the back, behind the modem;
 - no NTC connector: the charger's NTC RT1 is fitted on the board (front, between the holders);
+- the battery wire pads W1, the modem's DNP reset capacitor, the 0R/DNP pi footprint in the LTE feed and the
+  DNP 'SIM present' link are left out (12 Dec 2026);
 - an I2C expansion connector (Qwiic / STEMMA QT) and a 2.54 mm footprint beside it;
 - USB-C receptacles are the horizontal HRO TYPE-C-31-M-12 (the vertical ones were too tall for the 30 mm depth);
 - the bulk capacitor on VLOAD+ is a 6.3 x 7.7 mm polymer part (was 8 x 10.5 mm electrolytic).
@@ -87,7 +89,6 @@ def repeater():
     R(d,n('R'),'2k','VREF','LED_DONE'); d.add(n('D'),'Device:LED','DONE (GRN)','LED_SMD:LED_0805_2012Metric',{'A':'LED_DONE','K':'STAT2'},lcsc='C2297')
     d.block='Battery: external pack, onboard cells and NTC'
     d.add(n('J'),'Connector_Generic:Conn_01x02','BATTERY (PH)','Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical',{'1':'GND','2':'BAT_RAW'},lcsc='C131337',fields={'FT Rotation Offset':'180'})
-    d.add(n('W'),'Connector_Generic:Conn_01x02','BATTERY wires','TwinOak:SolderWire_Pigtail_1x02_P4.6mm_D1.0mm_Relief',{'1':'GND','2':'BAT_RAW'},in_bom=False)
     n('J')      # J4 was the NTC connector; removed 12 Dec 2026, the number is left unused so the other connectors keep theirs
     d.add('RT1','Device:Thermistor_NTC','10k B3450','Resistor_SMD:R_0805_2012Metric',{'1':'TS','2':'GND'},lcsc='C316395',
           fields={'MPN':'Sunlord SDNT2012X103F3450FTF','Note':'Charger NTC on the board, front, between the two holders'})
@@ -160,12 +161,10 @@ def repeater():
        'SIM0_VCC':'VSIM','SIM0_RSTN':'SIM_RST','SIM0_CLK':'SIM_CLK','SIM0_IO':'SIM_IO','SIM0_DETECT':'SIM_DETECT'}
     d.add(n('U'),'TwinOak:GM02S','GM02S','TwinOak:Sequans_GM02S_LGA-120_16.3x17.0mm',g,lcsc='C5749178',rest=NC,fields={'Sourcing':'Not stocked at JLCPCB (12 Dec 2026): buy and consign, e.g. DigiKey GM02S or GM02SP-GP02RBAQRx (pin compatible)'})
     C(d,n('C'),'100n/0603','VSYS'); C(d,n('C'),'10u','VSYS'); C(d,n('C'),'100n/0603','1V8_LTE')
-    d.add(n('C'),'Device:C','100n DNP',C0603,{'1':'LTE_RST','2':'GND'},dnp=True)
     R(d,n('R'),'100k/0603','LTE_WAKE','GND'); R(d,n('R'),'100k/0603','+3V3','LTE_RTS0'); R(d,n('R'),'100k/0603','+1V8','LTE_CTS0')
     R(d,n('R'),'100k/0603','+3V3','LTE_RTS1'); R(d,n('R'),'100k/0603','+1V8','LTE_CTS1'); R(d,n('R'),'100k/0603','LTE_PS_STATUS','GND'); R(d,n('R'),'100k/0603','LTE_FFF','GND')
-    R(d,n('R'),'0R/0603','LTE_ANT','ANT_OUT')
-    d.add(n('C'),'Device:C','DNP',C0603,{'1':'LTE_ANT','2':'GND'},dnp=True); d.add(n('C'),'Device:C','DNP',C0603,{'1':'ANT_OUT','2':'GND'},dnp=True)
-    d.add(n('J'),'Connector:Conn_Coaxial','LTE ANT (U.FL)','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',{'In':'ANT_OUT','Ext':'GND'},lcsc='C88374')
+    # the Walter's 0R + two DNP shunts (pi-match footprint) in the feed are left out: the modem pad runs straight to the U.FL
+    d.add(n('J'),'Connector:Conn_Coaxial','LTE ANT (U.FL)','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',{'In':'LTE_ANT','Ext':'GND'},lcsc='C88374')
     # modem service port (UART1, UART2, 1.8 V reference) as test pads on the back, behind the modem: a header
     # running to the board edge could not be routed out of the modem's pin field
     for t,net,v in [('TP18','LTE_TX1','TX1'),('TP19','LTE_RX1','RX1'),('TP20','LTE_RTS1','RTS1'),('TP21','LTE_CTS1','CTS1'),('TP22','LTE_TX2','TX2'),('TP23','LTE_RX2','RX2'),('TP24','1V8_LTE','1V8')]: tp(d,t,net,v,'TwinOak:TestPoint_Pad_D1.5mm_NoCourtyard')
@@ -174,7 +173,6 @@ def repeater():
     d.add(n('J'),'TwinOak:NanoSIM_7P_CD','NANO SIM','TwinOak:SIM_Nano_SHOUHAN_7P_H1.37',{'VCC':'VSIM','RST':'SIM_RST','CLK':'SIM_CLK','I/O':'SIM_IO','VPP':NC,'GND':'GND','CD':'SIM_CD','SH':'GND'},lcsc='C7529384')
     C(d,n('C'),'100n/0603','VSIM'); R(d,n('R'),'4k7/0603','VSIM','SIM_IO'); R(d,n('R'),'100k/0603','SIM_DETECT','GND'); R(d,n('R'),'100k/0603','1V8_LTE','SIM_CD')
     d.add(n('Q'),'Transistor_FET:Q_PMOS_GSD','SI2301','Package_TO_SOT_SMD:SOT-23',{'G':'SIM_CD','S':'1V8_LTE','D':'SIM_DETECT'},lcsc='C10487')
-    R(d,n('R'),'0R/0603','1V8_LTE','SIM_DETECT',dnp=True)
     # test points
     d.block='Panel input and master switch'
     for t,net in [('TP9','GND'),('TP10','PANEL_SNS'),('TP11','VCC'),('TP12','VLOAD+'),('TP13','BAT_RAW')]: tp(d,t,net)

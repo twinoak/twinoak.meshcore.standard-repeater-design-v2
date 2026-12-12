@@ -32,7 +32,12 @@ with a plain A* search after taking LTE_RX1 out and putting it back. `prune.py` 
 tracks where another track of the net ends on them (KiCad counts such ends as dangling); `p2.sh` runs it after
 the router.
 
-The NTC change of 12 December (connector `J4` removed, `RT1` moved to the front) was made on the stored routes
+After the hole and holder change of 12 December the board was routed again from scratch (`router.py rep`, via cost
+30): it left one modem ground pad (U15.52) without a via, joined with `REPAIR_FROM=U15.52 REPAIR_TO=copper repair.py
+... GND`. By hand in `p2-repeater.routes.json`: two same-net via pairs pushed 0.1 mm apart (drill spacing), and a GND
+stub at U6's exposed pad joined to the pad.
+
+Before that, the NTC change of 12 December (connector `J4` removed, `RT1` moved to the front) was made on the stored routes
 instead of routing again: `prune.py <routes.json> TS` with `PRUNE_ANCHOR` removed the dead branch to `J4`, and
 `repair.py` with `REPAIR_FROM=RT1.1 REPAIR_TO=copper` (and the same for `RT1.2` on GND) joined the moved part
 to the copper already there.

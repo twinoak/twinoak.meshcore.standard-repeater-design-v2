@@ -68,7 +68,7 @@ txt+='\n'.join(syms)+'\n'+nm_txt+'\n)\n'
 open(P2+'/lib/TwinOak.kicad_sym','w',encoding='utf-8').write(txt)
 print('symbols kept from P1:',[s[1] for s in kept],'+ GM02S NanoSIM_7P_CD NMOS_SOIC8')
 # ---------------- footprints
-for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','SolderWire_Pigtail_1x02_P4.6mm_D1.0mm_Relief','BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650']:
+for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650']:
     t=open(P1+'/lib/TwinOak.pretty/%s.kicad_mod'%f,encoding='utf-8').read().replace('\r\n','\n')
     if f.startswith('BatteryHolder'):
         # P2: no optional M2.5 screw holes under the holder floor (they would land under the parts on the front);

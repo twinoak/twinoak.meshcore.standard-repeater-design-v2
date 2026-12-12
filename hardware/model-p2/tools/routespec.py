@@ -20,13 +20,13 @@ def rep():
     w.update({n:[0.4,0.25,0.2] for n in ['3V3_AON','REGN','BTST','HIDRV','LODRV','VREF','VBUS','VBUS_L']})
     w['+3V3']=dict(heavy=[0.6,0.4,0.25],thin=[0.3,0.2])
     w.update({n:[0.3,0.2] for n in ['+1V8','1V8_LTE','VSIM']})
-    w['LTE_ANT']=[0.35]; w['ANT_OUT']=[0.35]
+    w['LTE_ANT']=[0.35]
     heavy={'PANEL_IN':['J1','D1','D2'],'PANEL_RAW':['D2','J2','R1'],'PANEL+':['J2','R1','RS1'],'PANEL_SNS':['RS1','D3'],'VIN':['D3','Q1','C1','C2','C3','C4'],
            'PH':['Q1','Q2','L1'],'SRP':['L1','C9','C10','RS2'],'VCC':['RS2','C12','RS3','RS4'],'VBAT':['F7','RS3'],'BAT+':['J2','R2','F7'],
-           'BAT_RAW':['J3','W1','J2','R2','F1','F2','F3','F4','F5','F6'],'VLOAD+':['RS4','C17','U6','C24','U10'],'3V3_LORA':['U6','C22','C23','U7','C30','C31'],
+           'BAT_RAW':['J3','J2','R2','F1','F2','F3','F4','F5','F6'],'VLOAD+':['RS4','C17','U6','C24','U10'],'3V3_LORA':['U6','C22','C23','U7','C30','C31'],
            '+3V3':['U11','C40','C41','U13','C45'],'B1-':['BT1','Q3','Q4'],'B2-':['BT2','Q5','Q6']}
-    return dict(name='p2-repeater',dir='p2-repeater',widths=w,heavy=heavy,default_width=0.2,first=['LTE_ANT','ANT_OUT'],via_cost=30,
-        layers={'LTE_ANT':(0,),'ANT_OUT':(0,)},
+    return dict(name='p2-repeater',dir='p2-repeater',widths=w,heavy=heavy,default_width=0.2,first=['LTE_ANT'],via_cost=30,
+        layers={'LTE_ANT':(0,)},
         planes={'GND':{},'VSYS':dict(incl=VSYS_R)},     # B1-/B2- are routed; their back pours only add copper
         fan_skip=['BT1','BT2'],
         clusters={'VSYS':[dict(pads=['U11.5','U11.6','U11.8','C38.1','C39.1'],vias=2),dict(pads=['U15.60','U15.62','U15.63','C49.1','C50.1'],vias=3),dict(pads=['U10.3','U10.6','D9.1','C35.1'],vias=2)],
