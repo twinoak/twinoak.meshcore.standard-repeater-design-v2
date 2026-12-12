@@ -6,7 +6,7 @@ W='/opt/kc/root/work'; P2=W+'/p2'
 from build_sch_plan import PLAN
 def build(which=None):
     res={}
-    for f in (p2_design.baseboard,p2_design.card_lora,p2_design.card_lte):
+    for f in (p2_design.repeater,):
         d=f()
         if which and d.name not in which: continue
         folder,sheets,paper=PLAN[d.name]; out=os.path.join(P2,folder)

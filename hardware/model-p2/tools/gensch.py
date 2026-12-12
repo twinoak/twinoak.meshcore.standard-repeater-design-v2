@@ -181,6 +181,9 @@ def write_project(d,outdir,template_pro):
     pro=json.load(open(template_pro))
     pro['meta']['filename']=d.name+'.kicad_pro'
     pro['board']['design_settings']['rules']['min_resolved_spokes']=1   # header pins next to each other leave one spoke on the outer layers; the inner planes carry the rest
+    # the SIM holder's 0.8 mm peg holes lie under the unfitted battery holder on the back (its courtyard covers almost the whole board)
+    pro['board']['design_settings']['rule_severities']['npth_inside_courtyard']='warning'
+    pro['board']['design_settings']['rules']['solder_mask_to_copper_clearance']=0.005   # set by Thomas in KiCad, 12 Dec 2026
     open(os.path.join(outdir,d.name+'.kicad_pro'),'w').write(json.dumps(pro,indent=2))
     open(os.path.join(outdir,'fp-lib-table'),'w').write('(fp_lib_table\n\t(version 7)\n\t(lib (name "TwinOak") (type "KiCad") (uri "${KIPRJMOD}/../lib/TwinOak.pretty") (options "") (descr "TwinOak shared footprints"))\n)\n')
     open(os.path.join(outdir,'sym-lib-table'),'w').write('(sym_lib_table\n\t(version 7)\n\t(lib (name "TwinOak") (type "KiCad") (uri "${KIPRJMOD}/../lib/TwinOak.kicad_sym") (options "") (descr "TwinOak shared symbols"))\n)\n')

@@ -32,7 +32,7 @@ def box_symbol(name,units,ref='U',descr='',fp='',ds=''):
     out.append('\t\t(embedded_fonts no)\n\t)')
     return '\n'.join(out)
 # ---------------- symbols
-GM_NAMES={1:'GND',2:'GPIO9/SPI_CLK',3:'GPIO7/SPI_SDI',4:'GPIO8/SPI_SDO',5:'GPIO10/SPI_CS1',6:'GND',7:'GPIO11/SPI_CS2',8:'1V8',9:'GPIO33/TX_IND',10:'GPIO34/ANT_TUNE0',11:'GPIO35/ANT_TUNE1',12:'GPIO1/STATUS_LED',13:'GPIO2/PS_STATUS',14:'GPIO28/DTR0',15:'RESERVED',16:'RING0',17:'RESERVED',18:'GPIO32/PWM1',19:'GPIO31/PWM0',20:'RES/FFF_FFH',21:'GPIO21/CTS3',22:'GPIO20/RXD3',23:'GPIO22/RTS3',24:'GPIO19/TXD3',25:'GPIO18/RTS2',26:'GPIO16/RXD2',27:'GPIO17/CTS2',28:'GPIO15/TXD2',29:'RTS1',30:'RXD1',31:'CTS1',32:'TXD1',33:'RTS0',34:'GPIO13/RXD0',35:'GPIO14/CTS0',36:'GPIO12/TXD0',37:'GND',38:'GND',39:'GPIO25/SIM1_IO',40:'GPIO26/SIM1_CLK',41:'GPIO27/SIM1_RSTN',42:'SIM0_CLK',43:'SIM0_RSTN',44:'SIM0_IO',45:'SIM0_DETECT',46:'RESETN',47:'WAKE1',48:'WAKE0',49:'WAKE2',50:'GND',51:'GND',52:'GND',53:'RESERVED',54:'GND',55:'WAKE3',56:'GND',57:'WAKE4',58:'GND',59:'GND',60:'VBAT',61:'GND',62:'VBAT',63:'VBAT',64:'GND',65:'GND',66:'JTAG_TMS',67:'JTAG_TDI',68:'JTAG_TDO',69:'JTAG_TCK',70:'JTAG_TRSTN',71:'GND',72:'ADC',73:'SIM0_VCC',74:'RESERVED',75:'RESERVED',76:'RESERVED',77:'RESERVED',90:'LTE_ANT',94:'GNSS_RF',95:'GPIO23/I2C_SDA',96:'GPIO4/PCM_CLK',97:'GPIO24/I2C_SCL',98:'GPIO3/PCM_RXD',99:'GPIO5/PCM_FS',100:'GPIO6/PCM_TXD'}
+GM_NAMES={1:'GND',2:'GPIO9/SPI_CLK',3:'GPIO7/SPI_SDI',4:'GPIO8/SPI_SDO',5:'GPIO10/SPI_CS1',6:'GND',7:'GPIO11/SPI_CS2',8:'1V8',9:'GPIO33/TX_IND',10:'GPIO34/ANT_TUNE0',11:'GPIO35/ANT_TUNE1',12:'GPIO1/STATUS_LED',13:'GPIO2/PS_STATUS',14:'GPIO28/DTR0',15:'RESERVED',16:'RING0',17:'RESERVED',18:'GPIO32/PWM1',19:'GPIO31/PWM0',20:'RES/FFF_FFH',21:'GPIO21/CTS3',22:'GPIO20/RXD3',23:'GPIO22/RTS3',24:'GPIO19/TXD3',25:'GPIO18/RTS2',26:'GPIO16/RXD2',27:'GPIO17/CTS2',28:'GPIO15/TXD2',29:'RTS1',30:'RXD1',31:'CTS1',32:'TXD1',33:'RTS0',34:'GPIO13/RXD0',35:'GPIO14/CTS0',36:'GPIO12/TXD0',37:'GND',38:'GND',39:'GPIO25/SIM1_IO',40:'GPIO26/SIM1_CLK',41:'GPIO27/SIM1_RSTN',42:'SIM0_CLK',43:'SIM0_RSTN',44:'SIM0_IO',45:'SIM0_DETECT',46:'RESETN',47:'WAKE1',48:'WAKE0',49:'WAKE2',50:'GND',51:'GND',52:'GND',53:'RESERVED',54:'GND',55:'WAKE3',56:'GND',57:'WAKE4',58:'GND',59:'GND',60:'VBAT',61:'GND',62:'VBAT',63:'VBAT',64:'GND',65:'GND',66:'JTAG_TMS',67:'JTAG_TDI',68:'JTAG_TDO',69:'JTAG_TCK',70:'JTAG_TRSTN',71:'GND',72:'ADC',73:'SIM0_VCC',74:'RESERVED',75:'RESERVED',76:'RESERVED',77:'RESERVED',90:'LTE_ANT',94:'GNSS_RF(SP)',95:'GPIO23/I2C_SDA',96:'GPIO4/PCM_CLK',97:'GPIO24/I2C_SCL',98:'GPIO3/PCM_RXD',99:'GPIO5/PCM_FS',100:'GPIO6/PCM_TXD'}
 for n in list(range(78,90))+[91,92,93]+list(range(101,121)): GM_NAMES[n]='GND'
 assert len(GM_NAMES)==120
 gnd=[n for n in range(1,121) if GM_NAMES[n]=='GND']
@@ -42,7 +42,7 @@ rest=[n for n in range(1,121) if n not in gnd+left+right]
 u1=dict(left=[(str(n),GM_NAMES[n]) for n in left]+[(str(n),GM_NAMES[n]) for n in rest[:len(rest)//2]],right=[(str(n),GM_NAMES[n]) for n in right]+[(str(n),GM_NAMES[n]) for n in rest[len(rest)//2:]])
 u2=dict(left=[(str(n),'GND') for n in gnd[:25]],right=[(str(n),'GND') for n in gnd[25:]])
 syms=[]
-syms.append(box_symbol('GM02SP',[u1,u2],descr='Sequans Monarch 2 GM02SP LTE-M/NB-IoT module with GNSS, LGA-120 16.3x17 mm (pads as on the Walter schematic v1.6 and JLCPCB C48868554)',fp='TwinOak:Sequans_GM02SP_LGA-120_16.3x17.0mm',ds='https://sequans.com/products/monarch-2-gm02sp/'))
+syms.append(box_symbol('GM02S',[u1,u2],descr='Sequans Monarch 2 GM02S LTE-M/NB-IoT module, LGA-120 16.3x17 mm. Pin compatible with the GM02SP (pad 94 is the GNSS input on the SP; left open here). Pads as on the Walter schematic v1.6 and JLCPCB C48868554',fp='TwinOak:Sequans_GM02S_LGA-120_16.3x17.0mm',ds='https://sequans.com/products/monarch-2-gm02s/'))
 syms.append(box_symbol('NanoSIM_7P_CD',[dict(left=[('C1','VCC'),('C2','RST'),('C3','CLK'),('C7','I/O'),('C6','VPP')],right=[('C5','GND'),('CD','CD'),('8','SH'),('9','SH'),('10','SH'),('11','SH')])],ref='J',descr='Nano SIM holder with card-detect contact, SHOU HAN NANO SIM 7P H1.37 (JLCPCB C7529384)',fp='TwinOak:SIM_Nano_SHOUHAN_7P_H1.37'))
 # NMOS SO-8 from connector board B's cached symbols
 nm=symlib.get('solar_charger:NMOS_SOIC8',{'solar_charger':P1+'/connector-board-b/connector-board-b.kicad_sch'})
@@ -54,12 +54,10 @@ usb=symlib.get('adapter:USB_C_Receptacle_USB2.0',{'adapter':P1+'/adapter-rak4630
 usb[1]=sx.Q('USB_C_Receptacle_USB2.0_S1')
 for sub in sx.find(usb,'symbol'):
     sub[1]=sx.Q(sub[1].replace('adapter:','').replace('USB_C_Receptacle_USB2.0','USB_C_Receptacle_USB2.0_S1'))
-nm_txt+='\n\t'+sx.dump(usb,1)
-syms.append(box_symbol('SW_DPDT_6P',[dict(left=[('1','A1'),('2','COM1'),('3','B1')],right=[('4','A2'),('5','COM2'),('6','B2')])],ref='SW',descr='DPDT toggle, six pins: 1-2-3 one pole (2 common), 4-5-6 the other (5 common)'))
 src=open(P1+'/lib/TwinOak.kicad_sym',encoding='utf-8').read().replace('\r\n','\n').rstrip()
 assert src.endswith(')')
 body=src[:-1].rstrip()
-keep_drop=['Platform_interface','Platform_LoRa','Platform_LTE','8-215570-0','DPT_Walter','WiFi_LoRa_32_V3','BatteryHolder_3x18650_1S3P','FS8205A_SOT-23-6','LM66100']
+keep_drop=['Platform_interface','Platform_LoRa','Platform_LTE','8-215570-0','DPT_Walter','WiFi_LoRa_32_V3','LM66100','RV-3028-C7']
 # drop P1-only symbols by parsing
 root=sx.parse(src)
 kept=[s for s in sx.find(root,'symbol') if s[1] not in keep_drop]
@@ -68,11 +66,22 @@ txt='(kicad_symbol_lib\n'+''.join('\t'+sx.dump(x,1)+'\n' for x in hdr[1:])
 txt+=''.join('\t'+sx.dump(s,1)+'\n' for s in kept)
 txt+='\n'.join(syms)+'\n'+nm_txt+'\n)\n'
 open(P2+'/lib/TwinOak.kicad_sym','w',encoding='utf-8').write(txt)
-print('symbols kept from P1:',[s[1] for s in kept],'+ GM02SP NanoSIM_7P_CD NMOS_SOIC8')
+print('symbols kept from P1:',[s[1] for s in kept],'+ GM02S NanoSIM_7P_CD NMOS_SOIC8')
 # ---------------- footprints
-for f in ['RAK4630','RV-3028-C7','CPH3225A','SW_Push_Kinghelm_KH-6X6X5H-STM','USB_C_Receptacle_XUNPU_TYPEC-303-ACP16_Vertical','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','SolderWire_Pigtail_1x02_P4.6mm_D1.0mm_Relief']:
+for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','SolderWire_Pigtail_1x02_P4.6mm_D1.0mm_Relief','BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650']:
     t=open(P1+'/lib/TwinOak.pretty/%s.kicad_mod'%f,encoding='utf-8').read().replace('\r\n','\n')
+    if f.startswith('BatteryHolder'):
+        # P2: no optional M2.5 screw holes under the holder floor (they would land under the parts on the front);
+        # the four peg holes stay, so the holder still seats either way round
+        t=re.sub(r'\t\(pad "" np_thru_hole circle\s*\(at [-0-9.]+ [-0-9.]+\)\s*\(size 3 3\)[^\n]*\n(?:\t\t[^\n]*\n)*?\t\)\n','',t)
+        t=t.replace('four 3.0 mm holes under the holder floor holes for optional M2.5 screws','P2: no screw holes under the holder floor')
     open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%f,'w',encoding='utf-8').write(t)
+# test pad without courtyard: the modem service pads sit on the back under the (unfitted) holder BT2, flat under its floor
+_t=open('/opt/kc/root/usr/share/kicad/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod' if os.path.exists('/opt/kc/root/usr') else '/usr/share/kicad/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod',encoding='utf-8').read()
+_t=re.sub(r'\t\(fp_circle\s*\(center[^\n]*\n(?:\t\t[^\n]*\n)*?\t\t\(layer "F.CrtYd"\)\n(?:\t\t[^\n]*\n)*?\t\)\n','',_t)
+assert 'CrtYd' not in _t
+_t=_t.replace('"TestPoint_Pad_D1.5mm"','"TestPoint_Pad_D1.5mm_NoCourtyard"',1).replace('(descr "','(descr "No courtyard (P2: may lie under the battery holder). ',1)
+open(P2+'/lib/TwinOak.pretty/TestPoint_Pad_D1.5mm_NoCourtyard.kicad_mod','w',encoding='utf-8').write(_t)
 def fp_head(name,descr,tags,attr,refy,valy):
     return ('(footprint "%s"\n\t(version 20260206)\n\t(generator "pcbnew")\n\t(generator_version "10.0")\n\t(layer "F.Cu")\n\t(descr "%s")\n\t(tags "%s")\n'
      '\t(property "Reference" "REF**" (at 0 %.2f 0) (layer "F.SilkS") (uuid "%s") (effects (font (size 1 1) (thickness 0.15))))\n'
@@ -85,7 +94,7 @@ def rect(x1,y1,x2,y2,layer,w=0.12): return '\t(fp_rect (start %.3f %.3f) (end %.
 def circ(x,y,r,layer,w=0.12,fill='yes'): return '\t(fp_circle (center %.3f %.3f) (end %.3f %.3f) (stroke (width %.2f) (type solid)) (fill %s) (layer "%s") (uuid "%s"))\n'%(x,y,x+r,y,w,fill,layer,U('c%s%s%s%s'%(x,y,r,layer)))
 def smd(num,x,y,w,h,name): return '\t(pad "%s" smd rect (at %.3f %.3f) (size %.3f %.3f) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "%s"))\n'%(num,x,y,w,h,U(name+'p%s%s%s'%(num,x,y)))
 # GM02SP
-N='Sequans_GM02SP_LGA-120_16.3x17.0mm'
+N='Sequans_GM02S_LGA-120_16.3x17.0mm'
 t=fp_head(N,'Sequans Monarch 2 GM02S/GM02SP LGA-120, body 16.3 x 17.0 x 1.85 mm, 0.8 mm pitch staggered double row, pads 0.5 x 0.7 mm, 20 centre ground pads 0.8 x 0.8 mm. Pad positions from the JLCPCB/EasyEDA footprint LGA-120_L17.0-W16.3_GM02SP-GP02RBAQRF (C48868554), agreeing with the pad and pitch values of Sequans data sheet rev 12, table 26. Check against the land pattern of the current data sheet before ordering.','LTE-M NB-IoT modem LGA Sequans GM02S GM02SP','smd',-9.6,9.6)
 pads=[]
 for i,n in enumerate([1,2,3,4,6,8,10,12,14,16,18,19,20]): pads.append((n,-4.8+0.8*i,-6.7,0.5,0.7))
@@ -115,18 +124,6 @@ for num,x,y in [('8',6.5,-5.26),('9',-6.5,-5.26),('10',-6.5,6.74),('11',6.5,6.74
 for x in (-5.0,3.5): t+='\t(pad "" np_thru_hole circle (at %.3f 5.49) (size 0.8 0.8) (drill 0.8) (layers "*.Cu" "*.Mask") (uuid "%s"))\n'%(x,U(N+'h%s'%x))
 t+=rect(-6.15,-6.23,6.15,7.49,'F.Fab',0.1)+rect(-7.1,-7.6,7.1,8.2,'F.CrtYd',0.05)
 t+=line(-6.15,-3.8,-6.15,5.3,'F.SilkS')+line(6.15,-3.8,6.15,5.3,'F.SilkS')+line(-5.6,7.6,5.6,7.6,'F.SilkS')
-t+='\t(embedded_fonts no)\n)\n'
-open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
-# toggle switch, corrected
-N='SW_Toggle_CAX_MTS202C3D1_RightAngle'
-t=fp_head(N,'CAX MTS-202 C3D1 right-angle DPDT paddle toggle (JLCPCB/LCSC C55159901), through hole. P2 revision of the footprint: the six pins are as in P1 (2 x 3, 4.70 mm along a row, rows 3.80 mm apart); the two frame tabs are now slots at 12.65 mm from the inner pin row and 5.00 mm apart, as the data sheet has them (P1 had them 13.5 mm away and 10 mm apart, and the switch could not seat). Paddle towards -X. Check with a switch on a 1:1 print before ordering.','toggle switch DPDT right angle MTS-202 CAX C55159901','through_hole',-8.3,8.3)
-for num,x,y,shape in [('1',0,-4.7,'rect'),('2',0,0,'circle'),('3',0,4.7,'circle'),('4',3.8,-4.7,'circle'),('5',3.8,0,'circle'),('6',3.8,4.7,'circle')]:
-    t+='\t(pad "%s" thru_hole %s (at %.2f %.2f) (size 2.6 2.6) (drill 1.8) (layers "*.Cu" "*.Mask") (uuid "%s"))\n'%(num,shape,x,y,U(N+num))
-for y in (-2.5,2.5):
-    t+='\t(pad "MP" thru_hole oval (at -12.65 %.2f) (size 2.0 2.6) (drill oval 1.2 1.8) (layers "*.Cu" "*.Mask") (uuid "%s"))\n'%(y,U(N+'mp%s'%y))
-t+=rect(-13.5,-6.4,-4.6,6.4,'F.Fab',0.1)+rect(-13.5,-6.4,-4.6,6.4,'F.SilkS')
-t+=line(-13.5,-3.0,-24.0,-3.0,'F.Fab',0.1)+line(-24.0,-3.0,-24.0,3.0,'F.Fab',0.1)+line(-24.0,3.0,-13.5,3.0,'F.Fab',0.1)
-t+=rect(-14.0,-7.0,5.6,7.0,'F.CrtYd',0.05)
 t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
 import mkfp_esp32; mkfp_esp32.build(P2+'/lib/TwinOak.pretty')

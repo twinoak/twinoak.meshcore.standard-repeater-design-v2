@@ -24,7 +24,12 @@ def build(outdir):
                 pts[1:]=[sx.parse('(xy %s %s)'%(x,y)) for x,y in ((-9,-6.75),(9,-6.75),(9,-12.75),(-9,-12.75))]
         out.append(it)
     out[1]=sx.Q(NAME) if hasattr(sx,'Q') else NAME
-    open(os.path.join(outdir,NAME+'.kicad_mod'),'w',newline='\n').write(sx.dump(out)+'\n')
+    t=sx.dump(out)
+    # P2 rev B: the holder BT2 on the back has a contact pad under the antenna end. The keep-out still forbids
+    # tracks, vias and pours there; pads and footprints are allowed so that the (unfitted) holder is not a DRC error.
+    # The RF consequence is in the README.
+    t=t.replace('(pads not_allowed)','(pads allowed)').replace('(footprints not_allowed)','(footprints allowed)')
+    open(os.path.join(outdir,NAME+'.kicad_mod'),'w',newline='\n').write(t+'\n')
     return NAME
 if __name__=='__main__':
     W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

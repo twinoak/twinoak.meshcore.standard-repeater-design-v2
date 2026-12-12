@@ -321,7 +321,7 @@ class Router:
             s.conn[net]=c
         return s.conn[net]
     def fan_pads(s,net):
-        smd=[p for p in s.pads_by_net[net] if p['drill'][0]==0 and s.pad_layers(p)]
+        smd=[p for p in s.pads_by_net[net] if p['drill'][0]==0 and s.pad_layers(p) and p['ref'] not in s.spec.get('fan_skip',())]
         smd.sort(key=lambda p:(p['bbox'][2]-p['bbox'][0])*(p['bbox'][3]-p['bbox'][1]))
         return smd
     def fan_pad(s,net,p,k=0):
@@ -441,18 +441,28 @@ class Router:
                     if x not in q: q.append(x)
                 s.pending=[]
             log('   round %d: %d open, %d rip-ups, %.0f s'%(rnd+1,sum(len(v) for v in s.fail.values()),s.nrip,time.time()-t0)); sys.stdout.flush()
+            cur=s._failed()                       # rounds can get worse again: the best one is kept
+            if s.snap is None or len(cur)<len(s.snap[1]): s.snap=(json.loads(json.dumps(s._result())),list(cur),rnd+1)
             if not s.fail or time.time()-t0>s.spec.get('time_limit',240) or rnd==s.spec.get('rounds',4)-1: break
             # what is still open gets another go, with the rip counts reset and the cost history kept
             s.rips.clear(); q.extend(list(s.fail.keys()))
+        failed=s.snap[1] if s.snap and len(s.snap[1])<len(s._failed()) else s._failed()
+        if s.snap and failed is s.snap[1]: log('   kept the result of round %d'%s.snap[2])
+        else: s.snap=None
+        log('%s: %d objects routed, %d taken out and redone, %d connections failed, %.0f s'%(s.spec['name'],n,s.nrip,len(failed),time.time()-t0)); sys.stdout.flush()
+        return failed
+    def _failed(s):
         failed=[f for v in s.fail.values() for f in v]
         for net in s.planes:                      # every surface pad of a plane net must sit on copper that has a via
             conn=s.conn_of(net)
             for p in s.fan_pads(net):
                 l=s.pad_layers(p)[0]; cv=conn[l][int(round(p['y']/RES)),int(round(p['x']/RES))]
                 if (cv==0 or (cv>0 and not s.objs[cv].alive)) and (net,p['ref'],p['num']) not in failed: failed.append((net,p['ref'],p['num']))
-        log('%s: %d objects routed, %d taken out and redone, %d connections failed, %.0f s'%(s.spec['name'],n,s.nrip,len(failed),time.time()-t0)); sys.stdout.flush()
         return failed
+    snap=None
     def result(s):
+        return s.snap[0] if s.snap else s._result()
+    def _result(s):
         tr=[t for o in s.objs.values() if o.alive for t in o.tracks]; vi=[v for o in s.objs.values() if o.alive for v in o.vias]
         return tr,vi
 def default_order(r,spec):
@@ -473,17 +483,21 @@ def route_board(which,log=print):
     path='%s/p2/%s/%s'%(W,spec['dir'],spec['name'])
     dump=json.load(open(path+'.pads.json'))
     best=None
-    for ov in [{}]+list(spec.get('variants',[])):      # the first setting that routes everything wins
+    vs=[{}]+list(spec.get('variants',[]))
+    if os.environ.get('RVAR'): vs=[json.loads(os.environ['RVAR'])]   # one setting only, e.g. to run settings side by side
+    out=path+os.environ.get('ROUT','')
+    for ov in vs:      # the first setting that routes everything wins
         sp=dict(spec); sp.update(ov)
         r=Router(json.loads(json.dumps(dump)),sp)
         failed=r.solve(default_order(r,sp),log)
-        if best is None or len(failed)<len(best[1]): best=(r,failed,ov)
-        if not failed: break
+        for f in failed: log('   failed:',f)
+        if best is None or len(failed)<len(best[1]):
+            best=(r,failed,ov)                         # written at once, so a run cut short still leaves the best result
+            tr,vi=r.result()
+            json.dump(dict(tracks=tr,vias=vi,failed=failed,variant=ov),open(out+'.routes.json','w'))
+        if not failed or os.environ.get('ONEVARIANT'): break
     r,failed,ov=best
     if ov: log('   used variant',ov)
-    for f in failed: log('   failed:',f)
-    tr,vi=r.result()
-    json.dump(dict(tracks=tr,vias=vi,failed=failed),open(path+'.routes.json','w'))
     return r
 if __name__=='__main__':
     route_board(sys.argv[1])

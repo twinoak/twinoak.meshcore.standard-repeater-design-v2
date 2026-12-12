@@ -5,6 +5,12 @@ import routespec
 def run(which,show=6):
     spec=routespec.SPECS[which](); rel='p2/%s/%s'%(spec['dir'],spec['name'])
     out='/work/tmp/drc-%s.json'%which
+    # pcbnew rewrites the project file when it saves the board; put the one deliberate severity change back
+    # (the SIM holder's peg holes under the unfitted battery holder: see gensch.write_project)
+    pp='/opt/kc/root/work/%s.kicad_pro'%rel; pro=json.load(open(pp))
+    if pro['board']['design_settings']['rules'].get('solder_mask_to_copper_clearance')!=0.005 or pro['board']['design_settings']['rule_severities'].get('npth_inside_courtyard')!='warning':
+        pro['board']['design_settings']['rules']['solder_mask_to_copper_clearance']=0.005
+        pro['board']['design_settings']['rule_severities']['npth_inside_courtyard']='warning'; open(pp,'w').write(json.dumps(pro,indent=2))
     r=subprocess.run(['chroot','/opt/kc/root','kicad-cli','pcb','drc','--schematic-parity','--severity-all','--format','json','--units','mm','-o',out,'/work/%s.kicad_pcb'%rel],capture_output=True,text=True)
     j=json.load(open('/opt/kc/root'+out))
     cnt=collections.Counter(); ex=collections.defaultdict(list)
