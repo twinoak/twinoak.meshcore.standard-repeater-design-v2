@@ -17,10 +17,11 @@ including the battery module's holder footprint, which it copies without the M2.
 | 3 | `run_mkboard.py` (`mkboard.py`, `boards.py`) | board with outline, footprints, nets; `p2-repeater.pads.json` for the router |
 | 4 | `router.py rep` (`rcore.c`, `routespec.py`) | `p2-repeater.routes.json` |
 | 5 | `finish.py rep` | tracks, vias, planes and keep-outs in the board, zones filled |
+| 5b | `center.py <board>` | board moved to the middle of its A4 sheet (corner at 88.5, 55 mm); drill/place and grid origin on the board's top-left corner |
 | 6 | `drc.py rep` | KiCad DRC with schematic parity, summary |
 | 7 | `docs.sh` | `docs/`: schematic PDF, layout PDF, front and back views |
 
-`p2.sh rep` runs steps 3 to 6; `p2.sh rep nr` reuses the stored routes. Helpers: `chkplace.py` lists
+`p2.sh rep` runs steps 3 to 6 (with 5b); `p2.sh rep nr` reuses the stored routes. Helpers: `chkplace.py` lists
 courtyard overlaps per side, parts off the board, through-hole pads under the holders and parts on mounting
 holes; `fpsize.py` prints each part's courtyard size; `plotroute.py x0 y0 x1 y1 out.png` draws pads, routed
 tracks and the connections the router could not make in a window of the board. `rcore.c` is compiled with
@@ -57,5 +58,6 @@ A connection that finds no way is routed across what is in its way; the nets it 
 routed again, and places that had to give way become more expensive so that the nets spread out.
 
 It keeps the clearances and widths in `routespec.py`. It does not match lengths, does not know about
-impedance or return paths, and does not tidy its tracks. Edits made to a board in KiCad are lost when
+impedance or return paths, and does not tidy its tracks. All generator data (`boards.py`, `*.pads.json`, `*.routes.json`) is in board coordinates with the origin at the
+board's top-left corner; `center.py` moves only the finished `.kicad_pcb`. Edits made to a board in KiCad are lost when
 `finish.py` runs again: it removes all tracks and zones and puts the stored routes back.
