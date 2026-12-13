@@ -32,7 +32,10 @@ with a plain A* search after taking LTE_RX1 out and putting it back. `prune.py` 
 tracks where another track of the net ends on them (KiCad counts such ends as dangling); `p2.sh` runs it after
 the router.
 
-After the hole and holder change of 12 December the board was routed again from scratch (`router.py rep`, via cost
+After the vertical USB-C and the holders' move to the board's centre line (12 December, evening) the board was
+routed from scratch again with via cost 45 (`RVAR='{"via_cost":45}'`): everything routed, no repair needed.
+
+Earlier, after the hole and holder change of 12 December the board was routed again from scratch (`router.py rep`, via cost
 30): it left one modem ground pad (U15.52) without a via, joined with `REPAIR_FROM=U15.52 REPAIR_TO=copper repair.py
 ... GND`. By hand in `p2-repeater.routes.json`: two same-net via pairs pushed 0.1 mm apart (drill spacing), and a GND
 stub at U6's exposed pad joined to the pad.

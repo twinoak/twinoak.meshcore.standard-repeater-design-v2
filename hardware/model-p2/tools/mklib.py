@@ -128,3 +128,29 @@ t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
 import mkfp_esp32; mkfp_esp32.build(P2+'/lib/TwinOak.pretty')
 print(sorted(os.listdir(P2+'/lib/TwinOak.pretty')))
+# ---------------- vertical USB-C, through-hole (P2 rev B, 12 Dec 2026)
+# Korean Hroparts TYPE-C-31-D-16 series (D-16B: 10.0 mm above the board), LCSC C22464500. All 12 contacts and the 4 shell
+# legs are through-hole with 1.5-2.2 mm long legs, so the part suits a 1.6 mm board (the 6.4 mm SMD types used on P1
+# have 0.95 mm legs and are drawn for 0.8 mm boards). Land pattern from the HRO drawing (2023-10-27), top view:
+# 8 round pins hole 0.50 / pad 0.80 at x -1.5..1.5 (1.0 pitch), y -/+0.825 (rows 1.65 apart, measured off the drawing);
+# 4 oval pins hole 0.50 x 0.70 / pad 0.80 x 1.00 at x -3.5, -2.5, 2.5, 3.5, y 0; 4 shell slots hole 1.30 x 0.60 /
+# pad 1.80 x 1.00 at x -/+4.225, y -/+1.43. A combined contact (A1/B12, A4/B9, A9/B4, A12/B1) gets two stacked pads.
+def tht(num,x,y,w,h,dw,dh,name,shape='oval'):
+    drill=('(drill %.3f)'%dw) if abs(dw-dh)<1e-6 else ('(drill oval %.3f %.3f)'%(dw,dh))
+    return '\t(pad "%s" thru_hole %s (at %.3f %.3f) (size %.3f %.3f) %s (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "%s"))\n'%(num,shape,x,y,w,h,drill,U(name+'t%s%s%s'%(num,x,y)))
+N='USB_C_Receptacle_HRO_TYPE-C-31-D-16_Vertical_THT'
+t=fp_head(N,'USB-C receptacle, USB 2.0, vertical (plug from above), all through-hole: Korean Hroparts TYPE-C-31-D-16 series (D-16B 10.0 mm high, LCSC C22464500; D-16A 9.3 mm). Land pattern from the HRO drawing of 2023-10-27; row spacing measured off the drawing. Suits 1.6 mm boards (legs 1.5-2.2 mm).','USB C Type-C receptacle vertical through-hole HRO TYPE-C-31-D-16','through_hole',-3.6,3.6)
+P=[]
+for i,(a,b) in enumerate([('A5','B8'),('A6','B7'),('A7','B6'),('A8','B5')]):
+    x=-1.5+i
+    P.append(tht(a,x,-0.825,0.8,0.8,0.5,0.5,N,'circle')); P.append(tht(b,x,0.825,0.8,0.8,0.5,0.5,N,'circle'))
+for x,nums in [(-3.5,('A1','B12')),(-2.5,('A4','B9')),(2.5,('A9','B4')),(3.5,('A12','B1'))]:
+    for n in nums: P.append(tht(n,x,0,0.8,1.0,0.5,0.7,N))
+for sx_ in (-1,1):
+    for sy_ in (-1,1): P.append(tht('SH',sx_*4.225,sy_*1.43,1.8,1.0,1.3,0.6,N))
+t+=''.join(P)
+t+=rect(-6.0,-2.5,6.0,2.5,'F.Fab',0.1)+rect(-4.17,-1.58,4.17,1.58,'F.Fab',0.1)+rect(-6.25,-2.75,6.25,2.75,'F.CrtYd',0.05)
+t+=line(-6.12,-2.62,6.12,-2.62,'F.SilkS')+line(-6.12,2.62,6.12,2.62,'F.SilkS')+line(-6.12,-2.62,-6.12,-2.0,'F.SilkS')+line(6.12,-2.62,6.12,-2.0,'F.SilkS')+line(-6.12,2.62,-6.12,2.0,'F.SilkS')+line(6.12,2.62,6.12,2.0,'F.SilkS')
+t+=circ(-4.3,-0.2,0.15,'F.SilkS')
+t+='\t(embedded_fonts no)\n)\n'
+open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)

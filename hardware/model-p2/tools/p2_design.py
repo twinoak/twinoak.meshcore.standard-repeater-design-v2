@@ -15,7 +15,7 @@ three-board P2 (rev A, git history) joined, with these changes:
 - the battery wire pads W1, the modem's DNP reset capacitor, the 0R/DNP pi footprint in the LTE feed and the
   DNP 'SIM present' link are left out (12 Dec 2026);
 - an I2C expansion connector (Qwiic / STEMMA QT) and a 2.54 mm footprint beside it;
-- USB-C receptacles are the horizontal HRO TYPE-C-31-M-12 (the vertical ones were too tall for the 30 mm depth);
+- USB-C receptacles are vertical and fully through-hole: HRO TYPE-C-31-D-16B (10 mm high), made for 1.6 mm boards;
 - the bulk capacitor on VLOAD+ is a 6.3 x 7.7 mm polymer part (was 8 x 10.5 mm electrolytic).
 """
 import sys,os
@@ -24,7 +24,7 @@ from design import *
 WROOT='/work' if os.path.exists('/work/p2') else '/opt/kc/root/work'
 LIB={'TwinOak':WROOT+'/p2/lib/TwinOak.kicad_sym'}
 TP='TestPoint:TestPoint_Pad_D1.5mm'
-USBC='Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12'
+USBC='TwinOak:USB_C_Receptacle_HRO_TYPE-C-31-D-16_Vertical_THT'   # HRO TYPE-C-31-D-16B, 10 mm high, LCSC C22464500
 RES['0R/2512']=('Resistor_SMD:R_2512_6332Metric','C25469'); RES['330R']=(R0805,'C17630')
 CAP['470u 10V']=('Capacitor_SMD:CP_Elec_6.3x7.7','C46550459'); CAP['220n/0603']=(C0603,'C21120')
 NAME='p2-repeater'
@@ -36,7 +36,7 @@ def tp(d,ref,net,val=None,fp=TP):
     d.add(ref,'Connector:TestPoint',val or net,fp,{'1':net},in_bom=False)
 def usb_c(d,n,j,vbus,cc1,cc2,dp,dn,p,m):
     """USB-C receptacle, 5k1 on CC, ESD array, VBUS capacitor."""
-    J=n('J'); d.add(J,'Connector:USB_C_Receptacle_USB2.0_16P','USB-C '+j,USBC,{'VBUS':vbus,'GND':'GND','SHIELD':'GND','CC1':cc1,'CC2':cc2,'D+':dp,'D-':dn,'SBU1':NC,'SBU2':NC},lcsc='C165948')
+    J=n('J'); d.add(J,'Connector:USB_C_Receptacle_USB2.0_16P','USB-C '+j,USBC,{'VBUS':vbus,'GND':'GND','SHIELD':'GND','CC1':cc1,'CC2':cc2,'D+':dp,'D-':dn,'SBU1':NC,'SBU2':NC},lcsc='C22464500')
     R(d,n('R'),'5k1',cc1,'GND'); R(d,n('R'),'5k1',cc2,'GND'); C(d,n('C'),'4u7',vbus)
     d.add(n('U'),'Power_Protection:USBLC6-2SC6','USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6',{'1':dp,'6':p,'3':dn,'4':m,'2':'GND','5':vbus},lcsc='C7519',fields={'FT Rotation Offset':'90'})
     return J

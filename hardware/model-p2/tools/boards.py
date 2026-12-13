@@ -6,7 +6,7 @@ along the bottom edge. Through-hole parts and the mounting holes are only there.
 """
 HOLE='MountingHole_3.2mm_M3_DIN965_Pad'
 W,H=120.0,100.0
-BT_X=(31.0,89.0); BT_Y=47.5            # holder centres; pads span BT_Y +-44.05, bodies +-38.8
+BT_X=(31.0,89.0); BT_Y=50.0            # holder centres; pads span BT_Y +-44.05, bodies +-38.8
 PADCOL=[x+dx for x in BT_X for dx in (-18.5,0.0,18.5)]   # x of the cell pad columns
 def repeater():
     P={}
@@ -15,7 +15,7 @@ def repeater():
     p('RT1',60.0,49.0,90,'F')
     p('BT1',BT_X[0],BT_Y,270,'B'); p('BT2',BT_X[1],BT_Y,270,'B')
     # ---------------- top edge: USB-C (LoRa), ESP32 antenna, USB-C (ESP32); mounting holes
-    p('J5',21.75,3.8,180); p('U13',75.5,13.04,0); p('J9',98.25,3.8,180)
+    p('J5',21.75,5.0,0); p('U13',75.5,13.04,0); p('J9',98.25,5.0,0)
     holes=[(x,y,HOLE,'GND') for y in (5.0,95.0) for x in (5.0,60.0,115.0)]   # 2 x 3, pitch 55 x 90 mm
     # ---------------- bottom edge: connectors
     p('J1',11.7,95.6,0); p('J2',24.5,95.8,0); p('J3',39.0,96.6,0)
@@ -47,7 +47,7 @@ def repeater():
     p('D1',20.75,84.0,0); p('D2',20.75,79.2,0); p('R1',39.25,83.5,0); p('R2',39.25,79.2,0)
     p('RS1',53.5,79.0,90); p('D3',43.5,73.5,0); p('R3',49.0,76.5,0)
     # cell fuses above the '+' pads
-    for i,f in enumerate(['F1','F2','F3','F4','F5','F6']): p(f,PADCOL[i],81.0,270)
+    for i,f in enumerate(['F1','F2','F3','F4','F5','F6']): p(f,PADCOL[i],83.5,270)
     # ---------------- battery path, telemetry (lower right)
     p('F7',65.3,78.0,0); p('RS3',67.0,73.0,0); p('RS4',67.0,68.5,0); p('C17',57.5,73.0,0); p('C18',71.5,70.0,90)
     p('U4',78.0,69.0,0); p('U5',86.0,66.5,0); p('C19',86.0,70.0,0); p('C20',86.0,72.5,0); p('C21',82.0,74.0,0)
@@ -64,16 +64,16 @@ def repeater():
     # USB (ESP32)
     p('R41',92.0,11.0,90); p('C48',96.0,12.5,0); p('U14',100.0,13.0,0); p('R42',106.0,11.0,90)
     # protection pack 2 (top right)
-    p('Q5',110.0,10.5,0); p('Q6',110.0,15.0,0); p('U3',114.5,15.5,0); p('C15',117.0,19.0,90); p('R15',114.5,19.0,90); p('R16',110.5,19.0,0); p('C16',106.0,15.5,90)
+    p('Q5',110.0,10.5,0); p('Q6',110.0,15.0,0); p('U3',114.5,16.4,0); p('C15',117.0,19.0,90); p('R15',114.5,19.6,90); p('R16',110.5,19.0,0); p('C16',106.0,15.5,90)
     # ---------------- modem (right), turned so the antenna pad faces the U.FL at the right edge
     p('U15',101.0,32.0,180)
     p('C49',99.0,21.5,0); p('C50',102.5,21.5,0); p('C51',100.0,42.0,0)
     for i,r in enumerate(['R43','R44','R45','R46','R47']): p(r,89.5,26.0+2.2*i,0)
     p('R48',103.5,42.0,0); p('R49',107.0,42.0,0)
     p('J10',116.5,34.0,0)
-    p('TP2',95.0,43.5); p('TP3',111.0,43.5); p('TP4',88.5,21.5); p('TP5',91.5,21.5); p('TP6',94.5,21.5); p('TP7',106.5,21.6); p('TP8',113.5,22.6)
+    p('TP2',95.0,43.5); p('TP3',111.0,43.5); p('TP4',88.5,21.5); p('TP5',91.5,21.5); p('TP6',94.5,21.5); p('TP7',106.5,21.6); p('TP8',113.5,23.1)
     # SIM below the modem, its detect circuit to the right
     p('J11',101.0,55.0,90); p('Q8',91.0,53.5,90); p('R50',91.0,57.5,0); p('R51',91.0,60.0,0); p('R52',91.0,62.5,0); p('C52',91.0,65.0,0)
     texts=[(60.0,81.0,'TwinOak repeater P2-B',1.2,'F'),(39.0,92.6,'- BAT +',0.9,'F'),(13.7,90.6,'+ PANEL -',0.9,'F'),(28.5,91.8,'P- P+ B- B+',0.8,'F'),
-           (79.0,92.0,'I2C',0.9,'F'),(31.0,47.5,'3 x 18650: - top, + bottom',1.5,'B'),(89.0,47.5,'3 x 18650: - top, + bottom',1.5,'B')]
+           (79.0,92.0,'I2C',0.9,'F'),(31.0,50.0,'3 x 18650: - top, + bottom',1.5,'B'),(89.0,50.0,'3 x 18650: - top, + bottom',1.5,'B')]
     return dict(name='p2-repeater',dir='p2-repeater',size=(W,H),place=P,holes=holes,layers=4,texts=texts)

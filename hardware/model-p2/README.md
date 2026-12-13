@@ -19,10 +19,10 @@ LTE card. **Rev B puts everything on one 120 × 100 mm board** and adds an onboa
 | Battery | `J3` JST PH (external pack), two onboard 3 × 18650 packs (below), `F7` 3 A PTC, charger NTC `RT1` | bottom, back; `RT1` front, middle |
 | Telemetry | `U4` INA3221 (0x42), `RS3` 0R02 battery, `RS4` 0R05 load, `U5` MCP1700 always-on 3.3 V | lower middle |
 | LoRa rail | `U6` TPS63001 with kill FET `Q7`, `JP1` PWM-mode jumper | left middle |
-| LoRa | `U7` RAK4630, reset `SW1`, LEDs `D7`/`D8`, USB-C `J5` (top edge) | upper left |
+| LoRa | `U7` RAK4630, reset `SW1`, LEDs `D7`/`D8`, USB-C `J5` (vertical, near the top edge) | upper left |
 | Sensor, I²C | `U9` SHT40 (0x44), `J6` Qwiic/STEMMA QT, `J7` 2.54 mm footprint (not fitted) | bottom, between `J3` and the test pads |
 | ESP32 supply | `U10` LM66100 from VLOAD+, `D9` Schottky from USB, `U11` TPS63001 3.3 V, `U12` XC6206 1.8 V | middle |
-| ESP32-S3 | `U13` WROOM-1-N16R2, antenna at the top edge; reset `SW2`, boot `SW3`, USB-C `J9` (top edge), recovery `J8` (not fitted) | top middle |
+| ESP32-S3 | `U13` WROOM-1-N16R2, antenna at the top edge; reset `SW2`, boot `SW3`, USB-C `J9` (vertical, near the top edge), recovery `J8` (not fitted) | top middle |
 | Modem | `U15` Sequans **GM02S**, U.FL `J10` at the right edge, nano-SIM `J11`, service test pads `TP18`–`TP24` on the back | right |
 
 The circuits are those of P1 and rev A; the changes are listed below. Pin use of the ESP32 and the RAK4630
@@ -53,8 +53,13 @@ is unchanged from rev A, so the Walter firmware's and the repeater firmware's pi
   board edge; the holders leave about 12 mm strips). See "Master switch".
 - **I²C expansion**: `J6` Qwiic / STEMMA QT (JST SH 4-pin, SM04B-SRSS-TB, LCSC C160404, fitted) and `J7`,
   a 1 × 4 2.54 mm SMD header footprint beside it (not fitted).
-- **USB-C receptacles horizontal** (HRO TYPE-C-31-M-12, LCSC C165948) at the top edge. The vertical XUNPU
-  parts of rev A were about 10.5 mm tall.
+- **USB-C receptacles vertical and fully through-hole**: Korean Hroparts **TYPE-C-31-D-16B** (LCSC C22464500,
+  10.0 mm above the board, USB 2.0 with CC and both D+/D- pairs). The cable plugs in from above, which is easier in
+  the field. All 12 contacts and the 4 shell legs go through the board with 1.5–2.2 mm legs, so it suits a 1.6 mm
+  board. The vertical part used on P1 (XUNPU TYPEC-303-ACP16, and its look-alikes HRO TYPE-C-31-D-06 and XYECONN
+  TYPE-C-F08-2TDW) has 0.95 mm shell legs and a land pattern drawn for **0.8 mm** boards — that is why it did not sit
+  right on P1. Other heights in the same series: D-16 8.8 mm, D-16A 9.3 mm (C22464499), D-16C 10.5 mm, up to 18.5 mm.
+  The footprint `TwinOak:USB_C_Receptacle_HRO_TYPE-C-31-D-16_Vertical_THT` is drawn from HRO's drawing (2023-10-27).
 - **Left out (12 December)**: the battery wire pads `W1`; the Walter's DNP capacitor on the modem's RESETN; the
   Walter's pi-match footprint in the LTE feed (0 Ω + two DNP shunts) — the modem's antenna pad now runs straight to
   the U.FL; the DNP 0 Ω that forced "SIM present" (not on the Walter). The SIM parts are now `C52`, `R50`–`R52`.
@@ -116,15 +121,15 @@ switch sits between the battery connector and the electronics.
 
 - Board 120 × 100 mm, 4 layers, 1.6 mm. **Six M3 holes in a 2 × 3 pattern**: x 5 / 60 / 115, y 5 / 95, i.e.
   55 mm and 90 mm pitch, 110 × 90 mm overall, 5 mm from every edge; all on GND (DIN 965 pad, 5.6 mm copper).
-  The holders sit at x 31 and x 89 (1 mm in from a symmetric 30/90) so that the corner standoffs clear their
-  − contacts by about 1 mm; check this with your standoffs (a hex M3 standoff is up to 6.4 mm across corners).
+  The holders sit centred on the board's height (y 50, so the cells are symmetric top to bottom) and at x 31 and
+  x 89 (1 mm in from a symmetric 30/90) so that the corner standoffs clear their − contacts by about 1 mm; check this with your standoffs (a hex M3 standoff is up to 6.4 mm across corners).
   The holders' pegs use four NPTH holes each; the holders' own M2.5 screw
   holes were left out of the footprint (the ESP32 sits over one of them), so the holders are held by their
   solder joints and pegs only.
 - Connectors at the bottom edge, left to right: `J1` panel, `J2` switch, `J3` battery, `J6` I²C,
-  `J7`, test pads `TP9`–`TP13` (GND, PANEL_SNS, VCC, VLOAD+, BAT_RAW). USB-C `J5` (LoRa) and `J9` (ESP32) at the
-  top edge. U.FL `J10` at the right edge.
-- **Depth**: front side up to about 10 mm (screw terminal `J1`, XH `J2`), 7.7 mm `C17`, 6 mm the PH connectors.
+  `J7`, test pads `TP9`–`TP13` (GND, PANEL_SNS, VCC, VLOAD+, BAT_RAW). Vertical USB-C `J5` (LoRa) and `J9` (ESP32) near the top edge,
+  in the gaps between the holders' − contacts. U.FL `J10` at the right edge.
+- **Depth**: front side up to about 10 mm (screw terminal `J1`, XH `J2`, the vertical USB-C), 7.7 mm `C17`, 6 mm the PH connectors.
   Back side: nothing taller than an 0805 without the holders; with holders and cells about 21 mm.
   - External pack only: about 12 mm plus standoffs under the board.
   - Onboard cells: about 21 + 1.6 + 10 ≈ **33 mm**, i.e. 3 mm over the 30 mm wish. The tallest front parts are
@@ -155,10 +160,10 @@ switch sits between the battery connector and the electronics.
 | Netlist exported from the schematic equals the design data (pins compared) | 631 pins, 0 differ |
 | ERC | 0 errors, 0 warnings |
 | DRC with schematic parity: errors / unconnected | 0 / 0 |
-| DRC warnings | 41 silkscreen (overlaps, clipped by mask or edge), 2 "NPTH inside courtyard" (SIM pegs under `BT2`, deliberate) |
+| DRC warnings | 36 silkscreen (overlaps, clipped by mask or edge), 2 "NPTH inside courtyard" (SIM pegs under `BT2`, deliberate) |
 | Placement check (`tools/chkplace.py`): overlaps, off board, through-hole under a holder, parts on holes | none |
 | Parts / fitted by JLCPCB / BOM lines / nets | 192 / 161 / 71 / 128 |
-| Tracks / vias | 4443 / 674 |
+| Tracks / vias | 3539 / 558 |
 
 Not fitted (DNP): `BT1`, `BT2` (holders), `R6`/`C8` (charger snubber, as on P1), `J7`, `J8`. Not in the BOM: test
 pads and `JP1` (solder jumper).
@@ -175,7 +180,7 @@ Every fitted part has an LCSC number in the field `LCSC Part #`. Stock seen toda
 | 3 A PTC 1812 | C702820 | 6,629 (7 per board) |
 | Holder BH-18650-B5BA016 (DNP) | C19184086 | 1,124 |
 | NTC 10 k B3450 0805 (`RT1`) | C316395 | 53,302 |
-| HRO TYPE-C-31-M-12 | C165948 | 191,717 |
+| HRO TYPE-C-31-D-16B (vertical USB-C, 2 per board) | C22464500 | 500 (about $0.53 each at 10+) |
 | SM04B-SRSS-TB | C160404 | 109,500 |
 | JST XH B4B-XH-A | C594232 | 17,192 |
 | 0 Ω 2512 | C25469 | 91,433 |
@@ -199,7 +204,8 @@ Standard PCBA with X-ray inspection.
    (0.21 mm prepreg). Check with their impedance calculator.
 3. **GM02S land pattern** is JLCPCB's own (EasyEDA C9900161376), entered by hand in `tools/mklib.py`. Compare with
    Sequans' current drawing.
-4. **ESP32 antenna** is at the top edge, directly above holder BT2's − contact (metal) on the back. Expect reduced
+4. **ESP32 antenna** is at the top edge, just above holder BT2's − contact (metal) on the back (now about 0.5 mm
+   further away since the holders moved down). Expect reduced
    Wi-Fi/BLE range when a holder is fitted. Irrelevant if the firmware never uses the radio. No holder position
    avoids it: the gaps between the − contacts are 11–14 mm, the antenna keep-out is 18 mm wide. The module's
    keep-out still forbids tracks, vias and copper pours; it allows pads and footprints so that this holder pad is
@@ -217,7 +223,10 @@ Standard PCBA with X-ray inspection.
 11. **Rotation offsets**: `FT Rotation Offset` is set for `U1`, `J3` and the USBLC6/LM66100 parts; check
     every polarised part in JLCPCB's placement preview.
 12. **Depth** with onboard cells (about 33 mm) against the enclosure.
-13. No production files are exported. After review, export with Fabrication Toolkit as for P1.
+13. **Vertical USB-C `J5`/`J9`**: the land pattern is drawn from HRO's drawing; the row spacing of the round pins
+    (1.65 mm) is measured off the drawing, not printed on it. Check against a part before ordering. JLCPCB lists the
+    part under "SMD" but all its pins are through-hole: it is soldered like `J1`–`J3` (through-hole assembly).
+14. No production files are exported. After review, export with Fabrication Toolkit as for P1.
 
 Known cosmetic points: the schematics are generated — one label per pin, no drawn wires, not the
 datasheet-like style of P1. Designators of resistors, capacitors and test pads are on the fabrication layer,
