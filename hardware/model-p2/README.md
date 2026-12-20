@@ -1,9 +1,30 @@
 # Model P2 — single board (rev C, for the Gainta HQ011EMS)
 
-Status 20 December 2026: **placed and routed by machine, not reviewed.** Schematic and board are in
-`p2-repeater/`. The board is routed by the generator's own router (the one that routed rev B); see "Routing".
-KiCad's DRC with schematic parity reports no error, no open connection and no parity difference. Nothing is
-reviewed by a person, nothing ordered. Read "Check before ordering" before spending money.
+Status 20 December 2026, evening: **placed and routed by machine, then changed on the saved files and not
+routed again: four connections are open** (the master switch `SW4`, see below). Schematic and board are in
+`p2-repeater/`. Thomas routes the open connections, and adjusts the board, by hand in KiCad. KiCad's DRC with
+schematic parity reports those four open connections, two vias left from the removed connector `J3`, and otherwise
+no error and no parity difference. Nothing is reviewed by a person, nothing ordered. Read "Check before ordering"
+before spending money.
+
+Changed on the saved files in the evening of 20 December (without re-routing; `tools/README.md`, "Working on the
+saved files"):
+- **No external battery**: the connector `J3` is gone; the onboard cells are the only battery.
+- **Master switch on the board**: `SW4`, a DPDT toggle switch (CAX MTS202YB-10.8, LCSC C56132233), in the place of
+  the connector `J2` for an external switch, with OFF and ON on the silkscreen. The links `R1`/`R2` are not fitted
+  any more. **Not routed.** See "Master switch".
+- **Three support holes** `H11`–`H13` (M3, for 8 mm standoffs) at the left ends of the holders. See "Enclosure and
+  mounting".
+- **One value per part number** in the BOM, so that JLCPCB's BOM tool no longer stops at "multiple lines matched to
+  the same part": the LEDs are `RED`/`GRN`/`BLU`, the push buttons `KH-6X6X5H-STM`, both USB sockets `USB-C`, both
+  kinds of PTC `3A PTC`. What a part is for (CHG, DONE, RESET LoRa, RESET ESP, BOOT, USB-C LoRa, USB-C ESP32,
+  MASTER) is the field `Function`, shown on the sheet under the value and on the fabrication layer instead of it.
+
+Changed later on 20 December, after the routing: the two cell holders `BT1` and `BT2` are **fitted by the
+assembler** (they were DNP), and their footprint has **one hole for the holder's one locating peg** instead of
+four, so that the holder has one direction on the board. See "Batteries" and item 9 of "Check before ordering".
+Only the two footprints and the ground fill around the six holes that went have changed on the board; no part
+and no track has moved.
 
 P1 (`../model-p1`) is the socketed design: platform board, connector boards, RAK adapter and a Walter
 module. P2 rev A (28 November, in git history) was the same repeater as a baseboard with a LoRa card and an
@@ -25,10 +46,10 @@ Positions are from the front, origin at the board's top-left corner (the corner 
 | Modem | `U15` Sequans **GM02S**, U.FL `J10`, service pads `TP18`–`TP24`, nano-SIM `J11` (card goes in from below) | right of the ESP32 |
 | I²C expansion | `J6` Qwiic/STEMMA QT (opens to the right), `J7` 2.54 mm footprint (not fitted) | open middle |
 | Panel input | `J1` screw terminal (wire comes in from the left), `D1` SMBJ26A, `D2` SS54, `RS1` 0R10, `D3` SS54 + `R3` | bottom, left part |
-| Master switch | `J2` JST XH 4-pin for an external switch, `R1`/`R2` 0 Ω 2512 links | bottom |
+| Master switch | `SW4` DPDT toggle switch (not routed), `R1`/`R2` 0 Ω 2512 links (not fitted) | bottom |
 | MPPT charger | `U1` BQ24650, `Q1`/`Q2` Si4840, `L1` 10 µH IHLP-4040, `RS2` 0R02 — P1's circuit | bottom |
-| Battery path, telemetry | `J3` JST PH (external pack), `F7` 3 A PTC, `RS3` 0R02, `RS4` 0R05, `U4` INA3221 (0x42), `U5` MCP1700, `U10` LM66100 to VSYS | bottom, right part |
-| Onboard cells | holders `BT1`, `BT2` (not fitted), fuses `F1`–`F6`, protection `U2`/`U3`, `Q3`–`Q6`, NTC `RT1` | right |
+| Battery path, telemetry | `F7` 3 A PTC, `RS3` 0R02, `RS4` 0R05, `U4` INA3221 (0x42), `U5` MCP1700, `U10` LM66100 to VSYS | bottom, right part |
+| Onboard cells | holders `BT1`, `BT2` (fitted, hand-soldered by JLCPCB), fuses `F1`–`F6`, protection `U2`/`U3`, `Q3`–`Q6`, NTC `RT1` | right |
 
 The circuit, the parts list and every net are those of rev B: the schematic did not change apart from the
 revision in the title block. Pin use of the ESP32 and the RAK4630 is unchanged, so the firmware's pin
@@ -78,8 +99,7 @@ Not measured on an enclosure.
   drawing shows ten): two on each long wall, 7.0 mm from the wall, 34.9 mm from the short walls; three on each
   short wall, 10.9 mm from it, 37.4 mm from the long walls, 38.1 mm apart.
 - **Four corner posts**, 10 × 10 mm, 4.5 mm hole for M5 × 10, centres 5 mm from both walls.
-- The height of the bosses is not dimensioned. It scales to about 8 mm above the floor; bosses and posts look
-  equally high. General tolerance ±0.3 mm.
+- The bosses are 8 mm high (the drawing's side view). General tolerance ±0.3 mm.
 
 The board is the cavity less 2 mm all round. Holes, board coordinates in mm:
 
@@ -91,6 +111,14 @@ The board is the cavity less 2 mm all round. Holes, board coordinates in mm:
 | `H4` | 215.1 | 142.0 | | `H8` | 239.1 | 35.4 |
 | | | | | `H9` | 239.1 | 73.5 |
 | | | | | `H10` | 239.1 | 111.6 |
+
+**Support under the holders** (20 December): the board rests on the bosses at its edges only, and the left ends of
+the holders are 70–100 mm from the nearest boss, so pushing a cell in would bend the board. Three M3 holes
+(3.2 mm, 6.4 mm GND pad) for **8 mm standoffs** standing on the enclosure floor, screwed from the front:
+`H11` (140.0, 33.5), `H12` (140.0, 76.5), `H13` (140.0, 113.5), between the holders' contact tabs. `H12` is 3 mm
+below the board's middle because the NTC's track (TS, back) crosses the gap between the holders at y 72.45; its
+pad keeps 0.75 mm from that track. Every cell end is within 13 mm of a support. 8 mm is the bosses' height from the
+drawing; standoff and boss both stand on the floor, so the board lies flat if the floor is flat under the holders.
 
 - **Hole 4.3 mm in an 8.6 mm pad on GND**, both sides. 4.2 mm is ISO 273's coarse clearance hole for M3.5; with
   ten cast bosses at ±0.3 mm a closer fit would not go on. The same hole takes M4, if the 3.2 mm cast holes are
@@ -127,16 +155,12 @@ screws), 220 g, four M3 threads in the base on a 48 × 48 mm square, two SMA soc
 
 ## Batteries
 
-Three ways to run it, all on the same node `BAT_RAW` (pack +) and GND (pack −):
-
-1. **External pack on `J3`** (JST PH 2.0, pin 1 −, pin 2 +, the P1 battery module's pigtail).
-2. **Onboard cells**: solder one or both holders `BT1`/`BT2` (MYOUNG BH-18650-B5BA016, LCSC C19184086) on the
-   front and fit 18650 cells. 1S3P each, 1S6P with both.
-3. Both: the onboard packs and an external pack are in parallel. Only do this with packs at the same state of
-   charge when they are connected (as with any parallel Li-ion packs).
+The battery is the onboard cells only (the connector `J3` for an external pack was removed on 20 December): the
+holders `BT1`/`BT2` (MYOUNG BH-18650-B5BA016, LCSC C19184086) on the front, fitted by the assembler, with 18650
+cells in one or both, 1S3P each, 1S6P with both, on the node `BAT_RAW` (pack +) and GND (pack −).
 
 Each onboard pack has the protection of the battery module (P1 battery module rev 1.2), all parts fitted by
-JLCPCB whether or not the holder is soldered:
+JLCPCB:
 
 | | Pack 1 (`BT1`, upper) | Pack 2 (`BT2`, lower) |
 |---|---|---|
@@ -151,39 +175,55 @@ middle boss of the right wall level with the gap. `+` is at the left, `−` at t
 holder: "3 x 18650: + left, − right"). A front copper area on B1− and on B2− joins the three − pads of a holder
 and reaches pin 1 of its two FETs.
 
+**The holder's direction** (20 December): the holder has one locating peg, 1.5 mm across, 36.00 mm from its
+centre along the cells and 25.85 mm across them (MYOUNG's data sheet). The footprint has one 1.8 mm hole for
+it, beside pad 1: the upper left corner at 0°, and the lower right corner on this board, where both holders stand
+at 180° — (220, 68.65) for `BT1` and (220, 130.05) for `BT2`. A silkscreen ring is drawn round the hole and a dot
+outside the body at that corner. Electrically the direction does not matter: the holder has six terminals of one
+kind and no polarity of its own, and the `+`/`−` on the silkscreen are for the cells. The one hole is there so
+that the assembler has one answer: P1's battery module has holes at all four mirror positions, and JLCPCB held
+that order on 19 November to ask which way round the holder goes (`../model-p1/BATTERY-MODULE.md` §7). The
+corner is taken from the data sheet (its bottom view, end view and front view agree) and is the corner where
+JLCPCB's own footprint for C19184086 has its hole; it has not been tried on a part (item 9 of "Check before
+ordering"). The footprint in P1's library is unchanged: four holes.
+
 **NTC**: the charger's TS input has one NTC, `RT1`, on the board: 10 k ±1 %, B 3450 K, 0805 (Sunlord
 SDNT2012X103F3450FTF, LCSC C316395). It sits at (150, 73.5) in the gap between the two holders, so it reads the
-board between the two packs. With an external pack only, the charger sees the board's temperature, not the
-pack's. The TS divider (`R10` 5k23, `R11` 30k1) is P1's, calculated for B 3435; B 3450 shifts the thresholds by
+board between the two packs. The TS divider (`R10` 5k23, `R11` 30k1) is P1's, calculated for B 3435; B 3450 shifts the thresholds by
 well under 1 °C.
 
-**Unpopulated holders**: with no holder fitted, each BQ29700 is still powered from BAT_RAW through its 330 Ω
+**Empty holders**: with no cells in a holder, its BQ29700 is still powered from BAT_RAW through its 330 Ω
 and returns through the FETs' body diode to GND, so each empty pack circuit draws the protector's supply current
-(a few µA, datasheet value, not measured). That is harmless; for an external-pack-only batch the pack parts
-(`U2`/`U3`, `Q3`–`Q6`, `R13`–`R16`, `C13`–`C16`, `F1`–`F6`) can be ordered as not fitted.
+(a few µA, datasheet value, not measured). That is harmless.
 
 ## Master switch
 
-`J2` (JST XH 4-pin, vertical): pin 1 PANEL_RAW, 2 PANEL+, 3 BAT_RAW, 4 BAT+. A DPDT switch wired to it breaks
-the panel path (1–2) and the battery path (3–4) at once, as the toggle switch on P1 did.
+`SW4` (20 December; it was the connector `J2` for an external switch): a DPDT toggle switch on the board, CAX
+MTS202YB-10.8 (LCSC C56132233; 137 in stock at JLCPCB on 20 December, $0.99; through-hole, wave soldered). From
+CAX's drawing: ON-ON, 5 A 125 VAC / 2 A 250 VAC, body 12.8 × 11.5 mm, lever 3 mm across, 28.4 mm above the board;
+six flat pins 0.7 × 2.0 mm, 4.7 mm apart in a row, rows 4.8 mm apart. One pole breaks the panel path (pin 2 PANEL+
+to pin 1 PANEL_RAW), the other the battery path (pin 5 BAT+ to pin 4 BAT_RAW); pins 3 and 6, the second position,
+stay open, so that position is off. It stands at (73.0, 140.5), where `J2` and `J3` were, lever moving left–right;
+the silkscreen says **OFF** at the left and **ON** at the right.
 
-- **No switch**: fit the links `R1` (panel) and `R2` (battery), 0 Ω 2512. They are in the BOM and fitted by
-  JLCPCB, so a board works out of the box.
-- **With a switch**: remove `R1` and `R2` (or order with them not fitted) and wire the switch to `J2`.
-  The switch must carry the charge current (2 A) and the panel voltage (up to 26 V).
+- **Which way is ON** is taken from the usual toggle switch rule (the lever pushed towards one end closes the
+  common to the pin at the other end: lever right closes 1–2 and 4–5), not from CAX's drawing, which does not show
+  it. Check it on a part with a meter before ordering; if it is the other way, swap the two texts.
+- **Not routed**: PANEL_RAW, PANEL+, BAT_RAW and BAT+ to `SW4` are open (four in KiCad's DRC). The old tracks to
+  `J2` and `J3` were taken off back to where they branch; two BAT_RAW vias near (79, 133) are left from `J3`'s track.
+  Width as before: 1.5 mm for these paths (they carry the 2 A charge current).
+- `R1`/`R2` (0 Ω 2512 across the two poles) are kept on the board but **not fitted**: fitted, they would bridge the
+  switch. Fit them only on a board without `SW4`.
 
 The onboard packs connect to BAT_RAW, i.e. *before* the switch's battery path. The switch breaks the battery to
 the electronics, not the cells to the PTCs and protection; that is the same as P1.
 
-Rev B took the switch off the board because it did not fit beside the holders. Rev C has the room for it again;
-it was left as it is.
-
 ## Mechanics
 
 - Board 248 × 147 mm, 4 layers, 1.6 mm, corners cut 10 × 10 mm. Drawn on an A3 sheet in KiCad, in the middle.
-- Heights above the board: filter 45 mm (SMA sockets at 26 mm), holders with cells about 20 mm, `J1`, `J2` and the
-  vertical USB-C about 10 mm, `C17` 7.7 mm, tactile switches 5 mm.
-- Vertical connectors (plug from above): USB-C `J5`, `J9`; `J2`, `J3`; U.FL `J10`. From the side: `J1` (wire from
+- Heights above the board: filter 45 mm (SMA sockets at 26 mm), master switch `SW4` 28.4 mm to the lever's tip,
+  holders with cells about 20 mm, `J1` and the vertical USB-C about 10 mm, `C17` 7.7 mm, tactile switches 5 mm.
+- Vertical connectors (plug from above): USB-C `J5`, `J9`; U.FL `J10`. From the side: `J1` (wire from
   the left), `J6` (plug from the right), SIM card (from below, in the picture).
 - The top and bottom strips beside the holders (x 140…228, 14 mm high) and the lower left corner are empty.
 
@@ -227,7 +267,7 @@ it did with the nets that matter:
 
 | Net | Routed | Note |
 |---|---|---|
-| BAT_RAW | 181 mm; 1.5 mm between the fuses and the connectors | bus down the fuse column (pin 1 of `F1`–`F6`), then to `J3`/`R2`/`J2` along the bottom edge |
+| BAT_RAW | 181 mm; 1.5 mm between the fuses and the connectors | bus down the fuse column (pin 1 of `F1`–`F6`), then to `R2`/`SW4` along the bottom edge (to `SW4`: not routed) |
 | Charger and battery path (PANEL…, VIN, PH, SRP, VCC, VBAT, BAT+) | 1.5 mm between the power parts; PANEL+ 1.0 mm for 11 mm | thin branches (0.2–0.4 mm) only to sense pins, dividers and the INA3221 |
 | VLOAD+ | 1.0 mm for 100 mm, mostly on the front | feed from `RS4` up to the LoRa converter's input capacitors `C22`/`C23`; 0.4 mm for the last millimetre into `U10`'s and `U6`'s pins |
 | 3V3_LORA | 0.8 mm to the module's bulk capacitors and pins 20/21 | **0.25 mm for about 10 mm** between `U6` with its output capacitors and the module's pins 43/44, through the column `R27`–`R34` (about 20 mΩ: a few millivolts at the module's transmit current). 0.4 mm to `J6`/`J7` |
@@ -258,20 +298,20 @@ Known weak points of this routing:
 
 | Check | Result |
 |---|---|
-| Netlist exported from the schematic equals the design data (pins compared) | 631 pins, 0 differ |
+| Netlist exported from the schematic equals the design data (pins compared) | 629 pins, 0 differ |
 | ERC | 0 errors, 0 warnings |
 | DRC with schematic parity: parity differences | 0 |
 | DRC errors (clearances, courtyards, holes, edge, rule areas) | 0 |
-| DRC open connections | 0 |
-| DRC warnings | 26 silkscreen (overlaps, clipped by mask) |
+| DRC open connections | 4 (`SW4`, not routed) |
+| DRC warnings | 24 silkscreen (overlaps, clipped by mask), 2 vias left from `J3`'s track |
 | The same DRC with the project file and schematic sheets as they are in the repository | same result |
 | Back tracks or vias on a boss tab | none |
 | Front tracks or vias under the filter or within 1.5 mm of it | none |
 | Narrowest track on each supply path between its power parts (`tools/widen.py`, table above) | as listed under "Routing" |
 | Placement check (`tools/chkplace.py`): overlaps, off board or in a cut corner, parts on the back, parts on mounting holes, through-hole pins over a boss, anything in the SIM card's way | none |
-| Parts / fitted by JLCPCB / BOM lines / nets | 192 / 161 / 71 / 128 |
+| Parts / fitted by JLCPCB / BOM lines / nets | 191 / 160 / 65 / 127 |
 
-Not fitted (DNP): `BT1`, `BT2` (holders), `R6`/`C8` (charger snubber, as on P1), `J7`, `J8`. Not in the BOM: test
+Not fitted (DNP): `R6`/`C8` (charger snubber, as on P1), `J7`, `J8`, `R1`/`R2` (links across the master switch). Not in the BOM: test
 pads, `JP1` (solder jumper), the mounting holes and `FL1`.
 
 ## Sourcing (JLCPCB stock, looked up 12 December 2026)
@@ -284,11 +324,11 @@ Every fitted part has an LCSC number in the field `LCSC Part #`. Stock seen on 1
 | BQ29700DSER | C183096 | 422 (2 per board: 20 boards' worth) |
 | FS8205A | C2830320 | 128,657 |
 | 3 A PTC 1812 | C702820 | 6,629 (7 per board) |
-| Holder BH-18650-B5BA016 (DNP) | C19184086 | 1,124 |
+| Holder BH-18650-B5BA016 (2 per board) | C19184086 | 1,124 (1,090 on 20 December, $2.31; "Standard only", assembly difficulty "high") |
 | NTC 10 k B3450 0805 (`RT1`) | C316395 | 53,302 |
 | HRO TYPE-C-31-D-16B (vertical USB-C, 2 per board) | C22464500 | 500 (about $0.53 each at 10+) |
 | SM04B-SRSS-TB | C160404 | 109,500 |
-| JST XH B4B-XH-A | C594232 | 17,192 |
+| Toggle switch CAX MTS202YB-10.8 (`SW4`) | C56132233 | 137 (20 December) |
 | 0 Ω 2512 | C25469 | 91,433 |
 | 470 µF 10 V polymer | C46550459 | 54,748 |
 | RAK4630 | C32315253 | 214 |
@@ -325,18 +365,33 @@ was not looked up.
 8. **ESP32 antenna** lies along the top edge, 2 mm from the enclosure wall. The Walter firmware never starts
    Wi-Fi or Bluetooth (`sdkconfig.defaults` in the firmware repository), so this does not matter today; it would
    if that changes.
-9. **Holder footprint** (`BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650`, from the battery module) without its
-   M2.5 screw holes: the holders are held by their solder joints and four pegs. They are DNP; soldered later they
-   are on the same side as everything else.
+9. **Holders `BT1`, `BT2`, assembled by JLCPCB** (C19184086; DNP until 20 December). Three things:
+   - *Hand soldering and its limit.* On the battery module's order JLCPCB first held this part as "not
+     heat-resistant" and then offered to hand-solder it, with the remark that hand soldering is not for more than
+     20 pieces (`../model-p1/BATTERY-MODULE.md` §7). This board has two: ask JLCPCB whether that means ten boards
+     an order before ordering more than ten. Alternative for a larger batch: order the holders as not fitted and
+     solder them here (six pads of 5.2 × 7.4 mm each).
+   - *The peg's corner.* The footprint has one peg hole (see "Batteries"). If it were at the wrong corner the
+     holder could not lie flat at all, so check it on a part before ordering: looking down into the holder with
+     the cells lying left–right, the peg must be under the upper left corner (or, turned half round, the lower
+     right), never under the other two. A battery module shows the same thing: which of its four holes the peg
+     is in.
+   - *Placement preview.* The footprint has the origin and 0° orientation of JLCPCB's own, so it carries no
+     `FT Rotation Offset`; in the preview the holder's model must cover its outline with the peg at the hole.
+   No M2.5 screw holes under the holders: they are held by their solder joints and the peg.
 10. **Reset filter**: 2k2 + 220 nF needs a reset pulse of 2–3 ms or longer from the Walter firmware.
 11. **1.8 V modem outputs into 3.3 V ESP32 inputs**: as on the Walter, thin margin on paper.
-12. **Rotation offsets**: `FT Rotation Offset` is set for `U1`, `J3` and the USBLC6/LM66100 parts; check
+12. **Rotation offsets**: `FT Rotation Offset` is set for `U1` and the USBLC6/LM66100 parts; check
     every polarised part in JLCPCB's placement preview. Many parts changed their rotation in rev C.
 13. **Vertical USB-C `J5`/`J9`**: the land pattern is drawn from HRO's drawing; the row spacing of the round pins
     (1.65 mm) is measured off the drawing, not printed on it. Check against a part before ordering. JLCPCB lists the
-    part under "SMD" but all its pins are through-hole: it is soldered like `J1`–`J3` (through-hole assembly).
-14. **`p2-repeater/production/` is rev B's export** (12 December) and does not match this board. Export again
-    with Fabrication Toolkit, with "Exclude DNP" ticked.
+    part under "SMD" but all its pins are through-hole: it is soldered like `J1` and `SW4` (through-hole assembly).
+14. **`p2-repeater/production/` must be exported again** with Fabrication Toolkit ("Exclude DNP" ticked) after
+    the changes of 20 December (holders fitted, one value per part, `SW4` in for `J2`/`J3`, `R1`/`R2` not fitted,
+    three support holes) and after `SW4` is routed. An export made before that does not match this board.
+15. **Master switch `SW4`**: which lever position is ON (see "Master switch"), the land pattern against a part
+    (slots 1.1 × 2.5 mm for 0.7 × 2.0 mm pins, from CAX's drawing), and that 28.4 mm to the lever's tip fits under
+    the lid.
 
 Schematic style: the sheets are generated by `tools/gensch2.py`. Within each functional block the parts are
 joined by drawn wires — pull-ups, decoupling capacitors, test pads and series parts hang off the pin they serve,
@@ -355,7 +410,7 @@ p2-repeater/   p2-repeater.kicad_pro/.kicad_sch/.kicad_pcb, sheets power, lora, 
                p2-repeater.pads.json is the generator's list of pads and courtyards;
                p2-repeater.routes.json is the router's result (tracks and vias) that the generator puts
                into the board;
-               production/ is rev B's export
+               production/ is the Fabrication Toolkit export: make it again after any change
 lib/           TwinOak.kicad_sym, TwinOak.pretty (P1's parts plus GM02S, nano-SIM, ESP32 variant, holder,
                vertical USB-C, the filter's mounting pattern)
 docs/          schematic and layout PDFs, front and back views, placement with the nets as straight lines
@@ -364,4 +419,9 @@ tools/         the generator (see tools/README.md)
 
 **The board file is rebuilt from `tools/boards.py` and `p2-repeater.routes.json` every time the generator runs.
 Tracks drawn or moved in KiCad are not kept by it:** once the routing is touched up in KiCad, change the board in
-KiCad from then on, not in the generator.
+KiCad from then on, not in the generator. For a change that starts in `tools/p2_design.py` or in the library
+after that point there are three scripts that work on the saved files and leave everything else in them as it
+is: `tools/updatefp.py` (named footprints of the board brought up to the library and the design),
+`tools/fitted.py` (the fitted flag of named symbols in a saved sheet) and `tools/chkrepo.py` (saved sheets and
+board checked against the design: netlist, fitted flags, ERC, DRC with parity). The holder change of 20 December
+was made with them.

@@ -13721,7 +13721,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RESET LoRa"
+		(property "Value" "KH-6X6X5H-STM"
 			(at 260.99 84.46 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13774,6 +13774,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "RESET LoRa"
+			(at 260.99 87.01 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -15561,7 +15572,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "USB-C LoRa"
+		(property "Value" "USB-C"
 			(at 217.17 212.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15614,6 +15625,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "USB-C LoRa"
+			(at 217.17 214.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "A1"

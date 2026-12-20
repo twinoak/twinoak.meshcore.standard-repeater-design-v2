@@ -30,9 +30,9 @@ def rep():
     w['+3V3']=dict(heavy=[0.6,0.4,0.25],thin=[0.3,0.2])
     w.update({n:[0.3,0.2] for n in ['+1V8','1V8_LTE','VSIM']})
     w['LTE_ANT']=[0.35]
-    heavy={'PANEL_IN':['J1','D1','D2'],'PANEL_RAW':['D2','J2','R1'],'PANEL+':['J2','R1','RS1'],'PANEL_SNS':['RS1','D3'],'VIN':['D3','Q1','C1','C2','C3','C4'],
-           'PH':['Q1','Q2','L1'],'SRP':['L1','C9','C10','RS2'],'VCC':['RS2','C12','RS3','RS4'],'VBAT':['F7','RS3'],'BAT+':['J2','R2','F7'],
-           'BAT_RAW':['J3','J2','R2','F1','F2','F3','F4','F5','F6'],'VLOAD+':['RS4','C17','C22','C23','U10'],'3V3_LORA':['U6','C24','C25','C26','U7','C30','C31'],
+    heavy={'PANEL_IN':['J1','D1','D2'],'PANEL_RAW':['D2','SW4','R1'],'PANEL+':['SW4','R1','RS1'],'PANEL_SNS':['RS1','D3'],'VIN':['D3','Q1','C1','C2','C3','C4'],
+           'PH':['Q1','Q2','L1'],'SRP':['L1','C9','C10','RS2'],'VCC':['RS2','C12','RS3','RS4'],'VBAT':['F7','RS3'],'BAT+':['SW4','R2','F7'],
+           'BAT_RAW':['SW4','R2','F1','F2','F3','F4','F5','F6'],'VLOAD+':['RS4','C17','C22','C23','U10'],'3V3_LORA':['U6','C24','C25','C26','U7','C30','C31'],
            '+3V3':['U11','C40','C41','U13','C45'],'B1-':['BT1','Q3','Q4'],'B2-':['BT2','Q5','Q6']}
     # VLOAD+: the converter's input capacitors C22/C23 are the heavy end of the long feed from RS4; U6's own pins hang on
     # them with a thin piece (a wide track cannot end on a 0.25 mm pin, and the whole feed would be drawn thin).

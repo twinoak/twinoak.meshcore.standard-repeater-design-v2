@@ -953,380 +953,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x02"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x02"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x02_1_1"
-				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Connector_Generic:Conn_01x04"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x04"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x04_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -4189,6 +3815,27 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "TwinOak:SW_DPDT_Toggle"
+			(pin_names (offset 1.016))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "SW" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "SW_DPDT_Toggle" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "TwinOak:SW_Toggle_CAX_MTS202_DPDT" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Description" "DPDT toggle switch used as a double-pole on/off switch: COM A to ON A and COM B to ON B in the ON position; the OFF throws are not connected. CAX MTS202YB-10.8 (LCSC C56132233)" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+			(symbol "SW_DPDT_Toggle_1_1"
+				(rectangle (start -10.16 5.08) (end 10.16 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+				(pin passive line (at -12.70 2.54 0) (length 2.54) (name "ON A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -12.70 0.00 0) (length 2.54) (name "COM A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -12.70 -2.54 0) (length 2.54) (name "ON B" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+				(pin passive line (at -12.70 -5.08 0) (length 2.54) (name "COM B" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+				(pin no_connect line (at 12.70 2.54 180) (length 2.54) (name "OFF A" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+				(pin no_connect line (at 12.70 0.00 180) (length 2.54) (name "OFF B" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Panel input and master switch"
 		(exclude_from_sim no)
@@ -4315,12 +3962,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "50641619-4877-53cd-8040-dd75b7d5a5a9")
-	)
-	(junction
-		(at 215.9 223.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "53d9d316-797e-5a90-89fe-5cd721db4716")
 	)
 	(junction
 		(at 133.35 125.73)
@@ -4922,16 +4563,6 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 223.52) (xy 227.33 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5804109f-ab92-596c-bb3a-9730c8020ffb")
-	)
-	(wire
-		(pts
 			(xy 198.12 101.6) (xy 208.28 101.6)
 		)
 		(stroke
@@ -5529,16 +5160,6 @@
 			(type default)
 		)
 		(uuid "d3fc0b43-15ae-5df3-a876-773bf47553cb")
-	)
-	(wire
-		(pts
-			(xy 227.33 220.98) (xy 224.79 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d57a1301-309b-58e6-9f83-96787d74ece4")
 	)
 	(wire
 		(pts
@@ -8168,7 +7789,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "06ff19ec-8bea-5b90-a338-677c9182e77c")
 		(property "Reference" "R1"
 			(at 50.17 34.92 0)
@@ -8226,6 +7847,17 @@
 			)
 		)
 		(property "LCSC Part #" "C25469"
+			(at 52.07 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Not fitted: would bridge the master switch SW4"
 			(at 52.07 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -9642,7 +9274,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "286a2087-6772-576d-a605-af4208fe0c4a")
 		(property "Reference" "BT1"
 			(at 297.18 67.31 0)
@@ -9710,7 +9342,7 @@
 				)
 			)
 		)
-		(property "Note" "Not fitted: hand-solder if onboard cells are wanted"
+		(property "Note" "One locating peg, beside pad 1: fits one way round only. JLCPCB hand-soldered this holder on the battery module (model-p1/BATTERY-MODULE.md, section 7)"
 			(at 278.13 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -11078,7 +10710,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "40f75d6d-5808-5984-ba43-bf5b72629d50")
 		(property "Reference" "R2"
 			(at 50.17 84.45 0)
@@ -11136,6 +10768,17 @@
 			)
 		)
 		(property "LCSC Part #" "C25469"
+			(at 52.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Not fitted: would bridge the master switch SW4"
 			(at 52.07 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -12013,7 +11656,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CHG (RED)"
+		(property "Value" "RED"
 			(at 120.02 139.07 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12066,6 +11709,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "CHG"
+			(at 120.02 141.62 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -15097,7 +14751,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DONE (GRN)"
+		(property "Value" "GRN"
 			(at 104.78 139.07 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15150,6 +14804,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "DONE"
+			(at 104.78 141.62 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -15590,107 +15255,6 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#FLG205")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 232.41 220.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9c626312-dae8-5eaa-95a4-e5ba65695e9e")
-		(property "Reference" "J3"
-			(at 232.41 217.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BATTERY (PH)"
-			(at 232.41 224.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
-			(at 232.41 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 232.41 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 232.41 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C131337"
-			(at 232.41 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "FT Rotation Offset" "180"
-			(at 232.41 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eda6d203-6e0a-5435-9011-0fc43f23d43b")
-		)
-		(pin "2"
-			(uuid "b32e87c7-531d-54d1-8280-5cb5e0547612")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -16195,7 +15759,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "PTC 3A"
+		(property "Value" "3A PTC"
 			(at 221.61 250.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17905,7 +17469,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d27e6af1-dbba-5c5c-a477-6ae7737d1c93")
 		(property "Reference" "BT2"
 			(at 297.18 179.07 0)
@@ -17973,7 +17537,7 @@
 				)
 			)
 		)
-		(property "Note" "Not fitted: hand-solder if onboard cells are wanted"
+		(property "Note" "One locating peg, beside pad 1: fits one way round only. JLCPCB hand-soldered this holder on the battery module (model-p1/BATTERY-MODULE.md, section 7)"
 			(at 278.13 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -19546,85 +19110,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 224.79 220.98 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "eb6ec4e7-0bb3-5727-9836-083f7423c46e")
-		(property "Reference" "#PWR1042"
-			(at 224.79 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 219.79 220.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 224.79 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 224.79 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 224.79 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e4cc22d8-658f-50d8-91a2-6d4a443200e2")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "#PWR1042")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 73.66 58.42 0)
+		(lib_id "TwinOak:SW_DPDT_Toggle")
+		(at 81.28 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19633,8 +19120,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ec11c6c5-46ad-5fdb-baa7-c317e1544656")
-		(property "Reference" "J2"
-			(at 71.12 50.58 0)
+		(property "Reference" "SW4"
+			(at 78.74 50.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19644,8 +19131,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MASTER SWITCH (ext.)"
-			(at 71.12 52.58 0)
+		(property "Value" "CAX-MTS202YB-10.8"
+			(at 78.74 52.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19655,8 +19142,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
-			(at 73.66 58.42 0)
+		(property "Footprint" "TwinOak:SW_Toggle_CAX_MTS202_DPDT"
+			(at 81.28 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19667,7 +19154,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 58.42 0)
+			(at 81.28 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19678,7 +19165,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 73.66 58.42 0)
+			(at 81.28 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19688,8 +19175,8 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C594232"
-			(at 73.66 58.42 0)
+		(property "LCSC Part #" "C56132233"
+			(at 81.28 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19697,24 +19184,41 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "MASTER"
+			(at 78.74 54.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
-			(uuid "a023acb9-0b1f-59d1-a7ec-0a1c99716204")
+			(uuid "7a899b28-4d37-52cc-a4b3-1b8a8103fb5b")
 		)
 		(pin "2"
-			(uuid "21172a2d-f375-5670-a54d-605a4c5279ec")
-		)
-		(pin "3"
-			(uuid "01e3edf5-ef05-5c81-8c65-25b60c5eeb28")
+			(uuid "1df3f94f-c872-5572-8d57-afe12808fcc0")
 		)
 		(pin "4"
-			(uuid "f08e8022-93bb-5849-8fbf-69a321f982a0")
+			(uuid "88d1a78e-d7f1-5085-9d85-e47a6136b3ab")
+		)
+		(pin "5"
+			(uuid "7a4e28c2-5f68-516e-9b60-06ba6c486861")
+		)
+		(pin "3"
+			(uuid "8eadee2f-e1fc-5224-a7f3-17d6e6f01d72")
+		)
+		(pin "6"
+			(uuid "9d73f9b2-5bc7-524a-b1f6-cae0a6216109")
 		)
 		(instances
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "J2")
+					(reference "SW4")
 					(unit 1)
 				)
 			)

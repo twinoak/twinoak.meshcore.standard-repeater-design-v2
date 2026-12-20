@@ -8,7 +8,8 @@ tool.
 They ran on Linux with KiCad 10.0.6 installed in a separate root (`/opt/kc/root`, seen from inside as
 `/`, work directory `/work`). The paths `/opt/kc/root/work` and `/work` are written into several
 scripts and have to be changed to run them elsewhere. `mklib.py` also reads P1's library (`hardware/pcb/lib`),
-including the battery module's holder footprint, which it copies without the M2.5 screw holes.
+including the battery module's holder footprint, which it copies without the M2.5 screw holes and with one peg
+hole instead of four (see "Working on the saved files").
 
 | Step | Script | Result |
 |---|---|---|
@@ -45,6 +46,47 @@ inner 2 and the B1−/B2− areas on the front.
 **The generator rebuilds `p2-repeater.kicad_pcb` from scratch**, from `boards.py` and the stored routes. Once
 tracks are drawn or moved in KiCad it must not be run on that file again (`finish.py` removes all tracks and
 zones and puts the stored ones back).
+
+### Working on the saved files (20 December 2026, the holders)
+
+Once the board is touched in KiCad the generator cannot be run on it again, and it also writes every identifier
+in the board anew and the footprints in another order, so even an untouched board comes out as a different file.
+A change that starts in the design or in the library is therefore brought into the saved files by three
+scripts, which change what they are told to and nothing else:
+
+| Script | What it does |
+|---|---|
+| `updatefp.py <board> REF …` | Brings the named footprints of an existing board up to the library and to `p2_design.py`, in place: pads the library no longer has are taken off, new drawings put on, description, value, fields and the fitted / in-BOM flags set; the footprint keeps its identifier, position, rotation and designator, the remaining pads keep their identifiers and nets. Zones are filled again. A pad the board does not have yet is refused (it would need a net). Loading and saving a board that pcbnew wrote leaves every other line as it was. |
+| `fitted.py <sheet> <out> REF=yes\|no … [--note OLD NEW]` | Sets the "do not populate" flag of the named symbols in a sheet saved by KiCad and replaces a field text, byte for byte (line endings included). |
+| `chkrepo.py <project folder>` | Checks saved sheets and board against `p2_design.py` without writing: netlist pin by pin, the fitted flag of every part, ERC, DRC with schematic parity. |
+| `updatesym.py <sheet> <out> REF …` | Brings named symbols of a saved sheet up to `p2_design.py`: value, footprint, fields. A new field `Function` is shown one line beyond the value; other new fields are hidden. Byte for byte. |
+| `sheetedit.py replace <sheet> <out> OLD NEW LIB_ID DX DY` | Puts another symbol in the place of `OLD`, moved by DX, DY, as `NEW`; its pins must land on `OLD`'s pins (or on nothing). Adds it to the sheet's library cache. |
+| `sheetedit.py remove <sheet> <out> REF …` | Takes symbols out, with the wires, power symbols, labels and junctions that then lead nowhere; stops if more would go than a removed part can explain. |
+| `addholes.py <board>` | Puts on the board the holes of `boards.py` it does not have yet (`H11`…), on their net; never moves a hole. |
+| `placeparts.py <board> [--remove REF …] [--drop-text TEXT …] [--add REF …] [--texts]` | Takes parts off (and the tracks and vias that then lead nowhere), takes silkscreen texts off, puts new parts on at `boards.py`'s place with nets and fields, and `boards.py`'s new texts. Not routed. |
+
+The holder change: `mklib.py` (footprint with the one hole at −36.0 / −25.85, a silkscreen ring round it, a dot
+outside the body, the peg on the fabrication layer), `p2_design.py` (holders fitted), then
+`updatefp.py p2-repeater.kicad_pcb BT1 BT2` and `fitted.py power.kicad_sch … BT1=yes BT2=yes --note …`.
+Result in the board file: the two footprints (three holes off, three circles on, description, note, flag) and
+the fill of the four GND zones; in `power.kicad_sch` four lines. `chkrepo.py`: 631 pins, no mismatch; 192 parts'
+flags as in the design; ERC clean; DRC no error, no open connection, no parity difference, the same 26
+silkscreen warnings as before. `p2-repeater.pads.json` has the six holes less. `p2.sh rep nr` on a scratch copy
+gives a board with the same DRC result, so the generator and the saved board still describe the same thing.
+
+Where the peg is, and how that was found, is in the comment at the holder in `mklib.py` and in `../README.md`
+("Batteries").
+
+The changes of 20 December, evening, were made the same way, on the saved files and without routing:
+`p2_design.py` (one value per part number and the field `Function`; `SW4` for `J2`; `J3` gone; `R1`/`R2` not
+fitted), `boards.py` (`SW4`'s place, the ON/OFF texts, the support holes `SUPPORT`), `mklib.py` (`SW_DPDT_Toggle`
+symbol, `SW_Toggle_CAX_MTS202_DPDT` footprint), `mkboard.py` and `gensch2.py` (the field `Function` shown where the
+value is), then `updatesym.py` on the three sheets, `sheetedit.py replace … J2 SW4 TwinOak:SW_DPDT_Toggle 7.62 0`
+and `sheetedit.py remove … J3` on `power.kicad_sch`, `fitted.py … R1=no R2=no`, and on the board `updatefp.py`
+(the eight parts with new values, `R1`, `R2`), `addholes.py`, and `placeparts.py --remove J2 J3 --drop-text
+"P- P+ B- B+" "- BAT +" --add SW4 --texts`. `chkrepo.py`: 629 pins, no mismatch; flags as in the design; ERC clean;
+DRC no error but the four open connections to `SW4`, no parity difference. The generator (`p2.sh rep nr`) is no
+longer in step with the board: its stored routes run where `SW4` now stands.
 
 ### Rev C's routing (20 December 2026)
 

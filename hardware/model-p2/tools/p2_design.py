@@ -23,6 +23,13 @@ holes on the enclosure's M3.5 bosses). Nothing changes in the netlist or the par
 (tools/boards.py): the holders are on the front, because the back lies on the enclosure floor, the modem service pads
 TP18-TP24 are on the front too, and a sysmocom cf866.5-kt30 cavity filter is screwed onto the board beside the
 RAK4630 (a mechanical footprint, FL1, not in the schematic: the radio reaches it by a U.FL to SMA lead).
+
+20 December 2026, on rev C: the two holders BT1 and BT2 are fitted by the assembler (LCSC C19184086; they were DNP),
+and their footprint has one hole for the holder's one locating peg instead of four (tools/mklib.py), so that it has
+one orientation. The same evening: one value text per part number (see BUTTON below), and three M3 holes for
+8 mm standoffs at the left ends of the holders (tools/boards.py, SUPPORT); the external battery connector J3 is
+gone (the onboard cells are the only battery), and the master switch is on the board: SW4, a DPDT toggle switch in
+the place of the connector J2 (the links R1, R2 are not fitted any more).
 """
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
@@ -40,17 +47,23 @@ class Refs:
         s.n[p]=s.n.get(p,0)+1; return '%s%d'%(p,s.n[p])
 def tp(d,ref,net,val=None,fp=TP):
     d.add(ref,'Connector:TestPoint',val or net,fp,{'1':net},in_bom=False)
+# One value text per part number (20 Dec 2026). The production BOM has one line per value, footprint and part
+# number, and JLCPCB stops at every part number that stands on more than one line ("multiple lines matched to the
+# same part"). So a part's value says what the part is, and what it is for goes into the field "Function", which is
+# shown where the value was (on the sheet beside the value, on the board's fabrication layer in its place).
+BUTTON='KH-6X6X5H-STM'
 def usb_c(d,n,j,vbus,cc1,cc2,dp,dn,p,m):
     """USB-C receptacle, 5k1 on CC, ESD array, VBUS capacitor."""
-    J=n('J'); d.add(J,'Connector:USB_C_Receptacle_USB2.0_16P','USB-C '+j,USBC,{'VBUS':vbus,'GND':'GND','SHIELD':'GND','CC1':cc1,'CC2':cc2,'D+':dp,'D-':dn,'SBU1':NC,'SBU2':NC},lcsc='C22464500')
+    J=n('J'); d.add(J,'Connector:USB_C_Receptacle_USB2.0_16P','USB-C',USBC,{'VBUS':vbus,'GND':'GND','SHIELD':'GND','CC1':cc1,'CC2':cc2,'D+':dp,'D-':dn,'SBU1':NC,'SBU2':NC},lcsc='C22464500',fields={'Function':'USB-C '+j})
     R(d,n('R'),'5k1',cc1,'GND'); R(d,n('R'),'5k1',cc2,'GND'); C(d,n('C'),'4u7',vbus)
     d.add(n('U'),'Power_Protection:USBLC6-2SC6','USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6',{'1':dp,'6':p,'3':dn,'4':m,'2':'GND','5':vbus},lcsc='C7519',fields={'FT Rotation Offset':'90'})
     return J
 def pack(d,n,k):
-    """One 3 x 18650 holder with the battery module's protection (P1 battery-module rev 1.2). PACK+ is BAT_RAW, PACK- is GND."""
+    """One 3 x 18650 holder with the battery module's protection (P1 battery-module rev 1.2). PACK+ is BAT_RAW, PACK- is GND.
+    From 20 Dec 2026 the holder is fitted by the assembler (it was DNP) and its footprint has one peg hole (tools/mklib.py)."""
     bm='B%d-'%k
     d.add(n('BT'),'TwinOak:BatteryHolder_3x18650_1S3P','3x 18650 (BH-18650-B5BA016)','TwinOak:BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650',
-          {'1-':bm,'2-':bm,'3-':bm,'1+':'CELL%d_1'%k,'2+':'CELL%d_2'%k,'3+':'CELL%d_3'%k},lcsc='C19184086',dnp=True,fields={'Note':'Not fitted: hand-solder if onboard cells are wanted'})
+          {'1-':bm,'2-':bm,'3-':bm,'1+':'CELL%d_1'%k,'2+':'CELL%d_2'%k,'3+':'CELL%d_3'%k},lcsc='C19184086',fields={'Note':'One locating peg, beside pad 1: fits one way round only. JLCPCB hand-soldered this holder on the battery module (model-p1/BATTERY-MODULE.md, section 7)'})
     for i in (1,2,3):
         d.add(n('F'),'Device:Polyfuse','3A PTC','Fuse:Fuse_1812_4532Metric',{'1':'BAT_RAW','2':'CELL%d_%d'%(k,i)},lcsc='C702820')
     d.add(n('U'),'Battery_Management:BQ297xy','BQ29700DSER','Package_SON:WSON-6_1.5x1.5mm_P0.5mm',{'NC':NC,'Cout':'CHG%d'%k,'Dout':'DSG%d'%k,'VSS':bm,'BAT':'PVDD%d'%k,'V-':'PVM%d'%k},lcsc='C183096')
@@ -69,9 +82,16 @@ def repeater():
     # ================================================================== power
     d.block='Panel input and master switch'
     d.add(n('J'),'Connector:Screw_Terminal_01x02','PANEL 18V','TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm',{'1':'PANEL_IN','2':'GND'},lcsc='C5188434')
-    d.add(n('J'),'Connector_Generic:Conn_01x04','MASTER SWITCH (ext.)','Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical',{'1':'PANEL_RAW','2':'PANEL+','3':'BAT_RAW','4':'BAT+'},lcsc='C594232')
+    # Master switch on the board (20 Dec 2026; was the connector J2 for an external switch): a DPDT toggle switch,
+    # CAX MTS202YB-10.8 (LCSC C56132233, ON-ON, 5 A 125 VAC, PC pins), one pole in the panel path and one in the
+    # battery path. Pins 1/2/3 and 4/5/6 are the two poles, 2 and 5 the commons; 3 and 6 stay open, so the switch's
+    # second position is "off". The number J2 is left unused, so the other connectors keep theirs.
+    n('J')
+    d.add('SW4','TwinOak:SW_DPDT_Toggle','CAX-MTS202YB-10.8','TwinOak:SW_Toggle_CAX_MTS202_DPDT',{'1':'PANEL_RAW','2':'PANEL+','3':NC,'4':'BAT_RAW','5':'BAT+','6':NC},lcsc='C56132233',fields={'Function':'MASTER'})
+    # the links that closed the circuit when no switch was wired to J2: not fitted now (fitted, they would bridge SW4)
     R(d,n('R'),'0R/2512','PANEL_RAW','PANEL+').value='LINK 0R'
     R(d,n('R'),'0R/2512','BAT_RAW','BAT+').value='LINK 0R'
+    for r in ('R1','R2'): d.comps[r].dnp=True; d.comps[r].fields['Note']='Not fitted: would bridge the master switch SW4'
     d.add(n('D'),'Device:D_Zener','SMBJ26A','Diode_SMD:D_SMB',{'K':'PANEL_IN','A':'GND'},lcsc='C123820')
     d.add(n('D'),'Device:D_Schottky','SS54','Diode_SMD:D_SMA',{'A':'PANEL_IN','K':'PANEL_RAW'},lcsc='C22452')
     R(d,'RS1','0R10 1%','PANEL+','PANEL_SNS')
@@ -93,15 +113,15 @@ def repeater():
     R(d,'RS2','0R02 1%','SRP','VCC'); C(d,n('C'),'10u/1206','VCC')
     R(d,n('R'),'499k 1%','VCC','VFB'); R(d,n('R'),'499k 1%','VFB','GND')
     R(d,n('R'),'5k23 1%','VREF','TS'); R(d,n('R'),'30k1 1%','TS','GND')
-    R(d,n('R'),'2k','VREF','LED_CHG'); d.add(n('D'),'Device:LED','CHG (RED)','LED_SMD:LED_0805_2012Metric',{'A':'LED_CHG','K':'STAT1'},lcsc='C84256')
-    R(d,n('R'),'2k','VREF','LED_DONE'); d.add(n('D'),'Device:LED','DONE (GRN)','LED_SMD:LED_0805_2012Metric',{'A':'LED_DONE','K':'STAT2'},lcsc='C2297')
+    R(d,n('R'),'2k','VREF','LED_CHG'); d.add(n('D'),'Device:LED','RED','LED_SMD:LED_0805_2012Metric',{'A':'LED_CHG','K':'STAT1'},lcsc='C84256',fields={'Function':'CHG'})
+    R(d,n('R'),'2k','VREF','LED_DONE'); d.add(n('D'),'Device:LED','GRN','LED_SMD:LED_0805_2012Metric',{'A':'LED_DONE','K':'STAT2'},lcsc='C2297',fields={'Function':'DONE'})
     d.block='Battery: external pack, onboard cells and NTC'
-    d.add(n('J'),'Connector_Generic:Conn_01x02','BATTERY (PH)','Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical',{'1':'GND','2':'BAT_RAW'},lcsc='C131337',fields={'FT Rotation Offset':'180'})
+    n('J')      # J3 was the external battery connector; removed 20 Dec 2026 (the onboard cells are the only battery)
     n('J')      # J4 was the NTC connector; removed 12 Dec 2026, the number is left unused so the other connectors keep theirs
     d.add('RT1','Device:Thermistor_NTC','10k B3450','Resistor_SMD:R_0805_2012Metric',{'1':'TS','2':'GND'},lcsc='C316395',
           fields={'MPN':'Sunlord SDNT2012X103F3450FTF','Note':'Charger NTC on the board, front, between the two holders'})
     pack(d,n,1); pack(d,n,2)
-    d.add(n('F'),'Device:Polyfuse','PTC 3A','Fuse:Fuse_1812_4532Metric',{'1':'VBAT','2':'BAT+'},lcsc='C702820')
+    d.add(n('F'),'Device:Polyfuse','3A PTC','Fuse:Fuse_1812_4532Metric',{'1':'VBAT','2':'BAT+'},lcsc='C702820')
     R(d,'RS3','0R02 1%','VCC','VBAT'); R(d,'RS4','0R05 1%','VCC','VLOAD+')
     C(d,n('C'),'470u 10V','VLOAD+'); C(d,n('C'),'100n','VLOAD+')
     # ================================================================== telemetry, LoRa
@@ -125,7 +145,7 @@ def repeater():
     C(d,n('C'),'100n','3V3_LORA'); C(d,n('C'),'10u','3V3_LORA'); C(d,n('C'),'100u 6.3V','3V3_LORA'); C(d,n('C'),'100u 6.3V','3V3_LORA')
     R(d,n('R'),'2k2','3V3_LORA','I2C_SCL'); R(d,n('R'),'2k2','3V3_LORA','I2C_SDA')
     C(d,n('C'),'220n/0603','LORA_nRESET')
-    d.add(n('SW'),'Switch:SW_Push','RESET LoRa','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'LORA_nRESET'},lcsc='C2837531')
+    d.add(n('SW'),'Switch:SW_Push',BUTTON,'TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'LORA_nRESET'},lcsc='C2837531',fields={'Function':'RESET LoRa'})
     R(d,n('R'),'1k','LED1','LED1_A'); d.add(n('D'),'Device:LED','GRN','LED_SMD:LED_0805_2012Metric',{'A':'LED1_A','K':'GND'},lcsc='C2297')
     R(d,n('R'),'1k','LED2','LED2_A'); d.add(n('D'),'Device:LED','BLU','LED_SMD:LED_0805_2012Metric',{'A':'LED2_A','K':'GND'},lcsc='C2293')
     usb_c(d,n,'LoRa','VBUS_L','CC1_L','CC2_L','USB_L_DP','USB_L_DN','USB_L_P','USB_L_N')
@@ -154,8 +174,8 @@ def repeater():
        'USB_D-':'USB_N','USB_D+':'USB_P','TXD0':'ESP_TXD0','RXD0':'ESP_RXD0','IO39':'LED'}
     d.add(n('U'),'RF_Module:ESP32-S3-WROOM-1','ESP32-S3-WROOM-1-N16R2','TwinOak:ESP32-S3-WROOM-1_EdgeAntenna_NoVias',e,lcsc='C2913205',rest=NC)
     C(d,n('C'),'10u','+3V3'); C(d,n('C'),'100n/0603','+3V3')
-    R(d,n('R'),'10k/0603','+3V3','ESP_EN'); C(d,n('C'),'1u/0603','ESP_EN'); d.add(n('SW'),'Switch:SW_Push','RESET ESP','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_EN'},lcsc='C2837531')
-    R(d,n('R'),'10k/0603','+3V3','ESP_IO0'); d.add(n('SW'),'Switch:SW_Push','BOOT','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_IO0'},lcsc='C2837531')
+    R(d,n('R'),'10k/0603','+3V3','ESP_EN'); C(d,n('C'),'1u/0603','ESP_EN'); d.add(n('SW'),'Switch:SW_Push',BUTTON,'TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_EN'},lcsc='C2837531',fields={'Function':'RESET ESP'})
+    R(d,n('R'),'10k/0603','+3V3','ESP_IO0'); d.add(n('SW'),'Switch:SW_Push',BUTTON,'TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_IO0'},lcsc='C2837531',fields={'Function':'BOOT'})
     R(d,n('R'),'10k/0603','I2C_PU','MGMT_SDA'); R(d,n('R'),'10k/0603','I2C_PU','MGMT_SCL')
     R(d,n('R'),'1k','LED','LED_A'); d.add(n('D'),'Device:LED','GRN','LED_SMD:LED_0805_2012Metric',{'A':'LED_A','K':'GND'},lcsc='C2297')
     d.add(n('J'),'Connector_Generic:Conn_01x06','RECOVERY','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left',{'1':'VSYS','2':'ESP_TXD0','3':'ESP_RXD0','4':'ESP_EN','5':'ESP_IO0','6':'GND'},in_bom=False,dnp=True)

@@ -34,6 +34,15 @@ NOTCH=10.0                              # corner cut: the 10 x 10 posts end 8 mm
 def _b(x,y): return (round(x-EDGE,3),round(y-EDGE,3))      # cavity coordinates -> board coordinates
 BOSS=[_b(34.9,7.0),_b(217.1,7.0),_b(34.9,144.0),_b(217.1,144.0)]+[_b(x,y) for x in (10.9,241.1) for y in (37.4,75.5,113.6)]
 HOLE_BOSS='MountingHole_4.3mm_M4_Pad'   # hole 4.3, pad 8.6
+# Support under the left ends of the holders (20 Dec 2026): the board rests on the enclosure's bosses at its edges
+# only, and the left ends of the holders are 70 to 100 mm from the nearest one, so pushing a cell in would bend the
+# board. Three M3 holes for 8 mm standoffs screwed on from the front and standing on the enclosure floor (the bosses
+# are 8 mm high: Gainta's side view). At x 140.0, between the holders' contact tabs: the outer two 40 mm either side
+# of the board's middle, the middle one 3 mm below it, because the NTC's track (TS, back, y 72.45) crosses the gap
+# between the holders there; its pad keeps 0.75 mm from that track. Every cell end is within 13 mm of a support.
+# Hole 3.2, pad 6.4 on GND like the boss holes (a hexagonal M3 standoff is 6.35 mm across its corners).
+HOLE_SUPPORT='MountingHole_3.2mm_M3_Pad'
+SUPPORT=[(140.0,33.5),(140.0,76.5),(140.0,113.5)]
 OUTLINE=[(NOTCH,0),(W-NOTCH,0),(W-NOTCH,NOTCH),(W,NOTCH),(W,H-NOTCH),(W-NOTCH,H-NOTCH),(W-NOTCH,H),(NOTCH,H),(NOTCH,H-NOTCH),(0,H-NOTCH),(0,NOTCH),(NOTCH,NOTCH)]
 def boss_tabs():
     """the cast tabs under the board (8 mm wide; 11 mm long on the long walls, 16 mm on the short ones), board coordinates"""
@@ -122,7 +131,9 @@ def repeater():
     b('U10',65.5,63.5,0); b('C37',69.5,63.3,270); b('TP16',61.5,63.5,0); b('TP15',86.0,62.5,0)
     # ---------------- connectors: 4 mm in from where they were, so that a hand gets between plug and wall;
     # the panel terminal turned so that its wire comes in from the free area at the left, not from the wall
-    b('J1',8.0,88.0,270); b('J2',24.5,91.8,0); b('J3',39.0,92.6,0)
+    # SW4 (master switch, toggle) where the connectors J2 and J3 were (20 Dec 2026): lever moving left-right, pin 1 at
+    # the upper left; ON at the right (lever towards pins 3/6 closes 1-2 and 4-5), OFF at the left
+    b('J1',8.0,88.0,270); b('SW4',30.0,93.5,0)
     # test pads at their nets: GND, PANEL_SNS, VCC, VLOAD+, BAT_RAW
     b('TP9',50.5,92.6); b('TP10',57.5,79.5); b('TP11',71.5,74.3); b('TP12',72.7,65.7); b('TP13',46.5,92.6)
     # ================================================================ batteries (board coordinates)
@@ -138,11 +149,13 @@ def repeater():
         p(q1,231.6,y,0); p(q2,231.6,y+4.5,0); p(u,236.6,y+2.25,0); p(r,237.6,y-0.8,0); p(c,239.2,y+2.5,270)
     # ---------------- I2C expansion: in the open middle, the Qwiic socket opening to the right
     p('J7',76.0,76.0,180); p('J6',84.5,76.0,90)
-    holes=[(x,y,HOLE_BOSS,'GND','M3.5') for x,y in BOSS]
+    holes=[(x,y,HOLE_BOSS,'GND','M3.5') for x,y in BOSS]+[(x,y,HOLE_SUPPORT,'GND','M3 standoff 8 mm') for x,y in SUPPORT]   # H11-H13
     mech=[('FL1',FILTER_FP[0],FILTER_FP[1],FILTER[0],FILTER[1],FILTER_ROT,'cf866.5-kt30',{'1':'GND'})]
     texts=[(190.0,7.0,'TwinOak repeater P2-C',1.5,'F'),(184.0,BT_Y[0],'3 x 18650: + left, - right',1.5,'F'),(184.0,BT_Y[1],'3 x 18650: + left, - right',1.5,'F'),
            (B[0]+8.4,B[1]+81.6,'PANEL',0.9,'F'),(B[0]+1.9,B[1]+88.0,'+',1.2,'F'),(B[0]+1.9,B[1]+93.0,'-',1.2,'F'),
-           (B[0]+28.25,B[1]+87.9,'P- P+ B- B+',0.8,'F'),(B[0]+40.0,B[1]+88.9,'- BAT +',0.8,'F'),(80.0,69.2,'I2C',0.9,'F')]
+           # the pin labels of J2 ('P- P+ B- B+') and J3 ('- BAT +') went with the connectors (20 Dec 2026)
+(80.0,69.2,'I2C',0.9,'F'),
+           (B[0]+30.0-8.6,B[1]+93.5,'OFF',1.2,'F'),(B[0]+30.0+8.2,B[1]+93.5,'ON',1.2,'F')]
     # reference drawing of the enclosure and of what stands above the board (Dwgs.User)
     dr=[('rect',-EDGE,-EDGE,W+EDGE,H+EDGE,'cavity 252 x 151 (HQ011EMS floor)')]
     for cx,cy in ((-EDGE,-EDGE),(W+EDGE-10,-EDGE),(-EDGE,H+EDGE-10),(W+EDGE-10,H+EDGE-10)): dr.append(('rect',cx,cy,cx+10,cy+10,''))

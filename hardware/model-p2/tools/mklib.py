@@ -44,6 +44,14 @@ u2=dict(left=[(str(n),'GND') for n in gnd[:25]],right=[(str(n),'GND') for n in g
 syms=[]
 syms.append(box_symbol('GM02S',[u1,u2],descr='Sequans Monarch 2 GM02S LTE-M/NB-IoT module, LGA-120 16.3x17 mm. Pin compatible with the GM02SP (pad 94 is the GNSS input on the SP; left open here). Pads as on the Walter schematic v1.6 and JLCPCB C48868554',fp='TwinOak:Sequans_GM02S_LGA-120_16.3x17.0mm',ds='https://sequans.com/products/monarch-2-gm02s/'))
 syms.append(box_symbol('NanoSIM_7P_CD',[dict(left=[('C1','VCC'),('C2','RST'),('C3','CLK'),('C7','I/O'),('C6','VPP')],right=[('C5','GND'),('CD','CD'),('8','SH'),('9','SH'),('10','SH'),('11','SH')])],ref='J',descr='Nano SIM holder with card-detect contact, SHOU HAN NANO SIM 7P H1.37 (JLCPCB C7529384)',fp='TwinOak:SIM_Nano_SHOUHAN_7P_H1.37'))
+# master switch SW4 (20 Dec 2026): DPDT toggle switch, used as a double-pole on/off switch. Pins 1, 2, 4, 5 on the left
+# in the order of the connector J2 it replaces (so that the sheet's wires meet them), 3 and 6 (the open throws) on the
+# right and of the type "not connected"
+_sw=box_symbol('SW_DPDT_Toggle',[dict(left=[('1','ON A'),('2','COM A'),('4','ON B'),('5','COM B')],right=[('3','OFF A'),('6','OFF B')])],ref='SW',
+               descr='DPDT toggle switch used as a double-pole on/off switch: COM A to ON A and COM B to ON B in the ON position; the OFF throws are not connected. CAX MTS202YB-10.8 (LCSC C56132233)',
+               fp='TwinOak:SW_Toggle_CAX_MTS202_DPDT')
+_sw,_k=re.subn(r'\(pin passive line (\(at [-0-9.]+ [-0-9.]+ 180\) \(length 2.54\) \(name "OFF [AB]")',r'(pin no_connect line \1',_sw); assert _k==2
+syms.append(_sw)
 # NMOS SO-8 from connector board B's cached symbols
 nm=symlib.get('solar_charger:NMOS_SOIC8',{'solar_charger':P1+'/connector-board-b/connector-board-b.kicad_sch'})
 nm[1]=sx.Q('NMOS_SOIC8')
@@ -72,10 +80,35 @@ for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP
     t=open(P1+'/lib/TwinOak.pretty/%s.kicad_mod'%f,encoding='utf-8').read().replace('\r\n','\n')
     if f.startswith('BatteryHolder'):
         # P2: no optional M2.5 screw holes under the holder floor (rev B: they would have landed under the parts on the
-        # other side; rev C: the screw heads would sit under the board, against the enclosure floor);
-        # the four peg holes stay, so the holder still seats either way round
+        # other side; rev C: the screw heads would sit under the board, against the enclosure floor)
         t=re.sub(r'\t\(pad "" np_thru_hole circle\s*\(at [-0-9.]+ [-0-9.]+\)\s*\(size 3 3\)[^\n]*\n(?:\t\t[^\n]*\n)*?\t\)\n','',t)
-        t=t.replace('four 3.0 mm holes under the holder floor holes for optional M2.5 screws','P2: no screw holes under the holder floor')
+        # P2 from 20 Dec 2026: ONE peg hole, where the holder has its one locating peg, so that the holder goes on one way
+        # only and the assembler is not left to choose (P1's battery module has holes at all four mirror positions, and
+        # JLCPCB held that order to ask which way round). The peg, from MYOUNG's data sheet (third-angle views:
+        # bottom view, end view and front view agree): 1.5 mm, 36.00 mm from the centre along the cells and 25.85 mm
+        # across, at the upper left when the holder is seen from above as this footprint is drawn = beside pad 1.
+        # JLCPCB's own footprint for C19184086 has its hole at the same corner, and this footprint has its origin, pad
+        # numbers and 0 degree orientation, so no rotation offset.
+        PEG=(-36.0,-25.85)
+        n0=t.count('np_thru_hole')
+        for (hx,hy) in ((-36,25.85),(36,-25.85),(36,25.85)):
+            t,k=re.subn(r'\t\(pad "" np_thru_hole circle\s*\(at %s %s\)\s*\(size 1\.8 1\.8\)[^\n]*\n(?:\t\t[^\n]*\n)*?\t\)\n'%(re.escape('%g'%hx),re.escape('%g'%hy)),'',t)
+            assert k==1,(hx,hy,k)
+        assert t.count('np_thru_hole')==1 and n0==4 and '(at -36 -25.85)' in t
+        d0=t[t.index('(descr "')+8:t.index('")',t.index('(descr "'))]
+        d1=('MYOUNG BH-18650-B5BA016 (LCSC C19184086): SMT holder for three 18650 cells, 18.5 mm pitch, one pair of contacts per cell. '
+            'Body 77.6 x 56.8 mm, 14.8 mm high; a fitted cell stands about 20 mm above the board. Odd pads = left ends, even pads = right ends. '
+            'Origin, pad numbers and 0 degree orientation as in the LCSC/EasyEDA footprint. One 1.8 mm hole for the holder\'s one locating peg '
+            '(1.5 mm, 36.00 / 25.85 mm from the centre, beside pad 1): the holder fits one way round only. No screw holes under the holder floor.')
+        t=t.replace(d0,d1); assert d1 in t
+        def circ(layer,r,w,tag,fill='no'):
+            return ('\t(fp_circle\n\t\t(center %g %g)\n\t\t(end %g %g)\n\t\t(stroke\n\t\t\t(width %g)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill %s)\n\t\t(layer "%s")\n\t\t(uuid "%s")\n\t)\n'
+                    %(PEG[0],PEG[1],PEG[0]+r,PEG[1],w,fill,layer,U('holder-peg '+tag)))
+        # where the peg is: a ring round its hole on the silkscreen (seen before the holder is on), a dot outside the
+        # body at that corner (seen with the holder on), and the peg itself on the fabrication layer
+        mark=circ('F.SilkS',1.6,0.15,'ring')+circ('F.Fab',0.75,0.1,'peg')
+        mark+=('\t(fp_circle\n\t\t(center -40.2 -27.6)\n\t\t(end -39.85 -27.6)\n\t\t(stroke\n\t\t\t(width 0.1)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "F.SilkS")\n\t\t(uuid "%s")\n\t)\n'%U('holder-peg dot'))
+        i=t.index('\t(pad "" np_thru_hole'); t=t[:i]+mark+t[i:]
     open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%f,'w',encoding='utf-8').write(t)
 # test pad without courtyard: rev B's modem service pads sat on the back under the (unfitted) holder BT2, flat under its
 # floor. Rev C has them on the front; the footprint stays because the schematic names it.
@@ -154,6 +187,21 @@ t+=''.join(P)
 t+=rect(-6.0,-2.5,6.0,2.5,'F.Fab',0.1)+rect(-4.17,-1.58,4.17,1.58,'F.Fab',0.1)+rect(-6.25,-2.75,6.25,2.75,'F.CrtYd',0.05)
 t+=line(-6.12,-2.62,6.12,-2.62,'F.SilkS')+line(-6.12,2.62,6.12,2.62,'F.SilkS')+line(-6.12,-2.62,-6.12,-2.0,'F.SilkS')+line(6.12,-2.62,6.12,-2.0,'F.SilkS')+line(-6.12,2.62,-6.12,2.0,'F.SilkS')+line(6.12,2.62,6.12,2.0,'F.SilkS')
 t+=circ(-4.3,-0.2,0.15,'F.SilkS')
+t+='\t(embedded_fonts no)\n)\n'
+open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
+# ---------------- master switch SW4: CAX MTS202YB-10.8 toggle switch, DPDT ON-ON (LCSC C56132233; 20 Dec 2026)
+# From CAX's drawing (C56132233.pdf on LCSC): body 12.8 x 11.5 mm, 8.9 mm high, bushing 6 mm, lever 3 mm across and
+# 28.4 mm above the board; six flat PC pins 0.7 x 2.0 mm in two rows: 4.7 mm apart along a row (9.4 mm over three),
+# rows 4.8 mm apart, the 2.0 mm side across the rows. Circuit diagram: pins 1-2-3 one pole, 4-5-6 the other, 2 and 5
+# the commons. The lever moves along the rows (the 24 degree view is the one with three pins in a row). Slotted
+# holes 1.1 x 2.5 mm across the rows. JLCPCB solders it as a wave-soldered through-hole part.
+N='SW_Toggle_CAX_MTS202_DPDT'
+t=fp_head(N,'Toggle switch DPDT ON-ON, CAX MTS202YB-10.8 (LCSC C56132233): body 12.8 x 11.5 mm, lever 28.4 mm above the board, moving along the pin rows. Pins 4.7 mm apart in a row, rows 4.8 mm apart, 0.7 x 2.0 mm flat pins in 1.1 x 2.5 mm slots. 1-2-3 and 4-5-6 are the poles, 2 and 5 the commons. Pin 1 upper left.',
+          'switch toggle DPDT MTS-202 CAX','through_hole',-7.0,7.0)
+for i,x in enumerate((-4.7,0.0,4.7)):
+    t+=tht(str(i+1),x,-2.4,1.8,3.2,1.1,2.5,N)+tht(str(i+4),x,2.4,1.8,3.2,1.1,2.5,N)
+t+=rect(-6.4,-5.75,6.4,5.75,'F.Fab',0.1)+circ(0,0,3.0,'F.Fab',0.1,'no')+circ(0,0,1.5,'F.Fab',0.1,'no')+rect(-6.65,-6.0,6.65,6.0,'F.CrtYd',0.05)
+t+=rect(-6.52,-5.87,6.52,5.87,'F.SilkS')+circ(-7.2,-2.4,0.25,'F.SilkS')
 t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
 # ---------------- cavity filter on the board (P2 rev C, 20 Dec 2026)

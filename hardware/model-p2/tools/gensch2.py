@@ -442,6 +442,16 @@ class Sheet(gensch.Sheet):
                 fld('Reference',x+dxs,y-0.64,j,fa); fld('Value',x+dxs,y+1.91,j,fa)
             else:
                 fld('Reference',x,y-2.54,'',fa); fld('Value',x,y+2.79,'',fa)
+        # the field "Function" (what the part is for: p2_design.py) is shown one line beyond the value, set like the value
+        if 'Function' in comp.fields:
+            t=s.items[items]
+            def at(name): return re.search(r'\(property "%s" "(?:[^"\\]|\\.)*" \(at ([-\d.]+) ([-\d.]+) (\d+)\)[^\n]*?\(effects \(font \(size 1.27 1.27\)\)((?: \(justify [a-z ]+\))?)\)'%name,t)
+            r_,v_=at('Reference'),at('Value')
+            fx=2*float(v_.group(1))-float(r_.group(1)); fy=2*float(v_.group(2))-float(r_.group(2))
+            t,k=re.subn(r'(\(property "Function" "(?:[^"\\]|\\.)*" )\(at [-\d.]+ [-\d.]+ \d+\) \(hide yes\)([^\n]*?)\(effects \(font \(size 1.27 1.27\)\)\)',
+                lambda m:'%s(at %.2f %.2f %s)%s(effects (font (size 1.27 1.27))%s)'%(m.group(1),fx,fy,v_.group(3),m.group(2),v_.group(4)),t,count=1)
+            assert k==1,comp.ref
+            s.items[items]=t
         # drop the no-connect flags place() adds; the wired generator draws its own
         s.items[items:]=[i for i in s.items[items:] if not i.startswith('\t(no_connect')]
         s.label=keep

@@ -9,6 +9,12 @@ MM=pcbnew.FromMM
 def V(x,y): return pcbnew.VECTOR2I(MM(x),MM(y))
 FPROOT='/usr/share/kicad/footprints'
 def fp_path(lib): return '/work/p2/lib/TwinOak.pretty' if lib=='TwinOak' else '%s/%s.pretty'%(FPROOT,lib)
+SHOWN_FOR_VALUE=('Function',)     # fields that say what a part is for: drawn where the value was, the value hidden
+def show_for_value(f,fld):
+    """put the field's text where the footprint's value text is, with the same size and direction, and hide the value"""
+    v=f.Value()
+    fld.SetAttributes(v.GetAttributes()); fld.SetLayer(v.GetLayer()); fld.SetPosition(v.GetPosition())
+    fld.SetVisible(True); v.SetVisible(False)
 def build(d,spec,sheet_of,out):
     b=pcbnew.BOARD()
     b.SetCopperLayerCount(spec.get('layers',4))
@@ -62,6 +68,7 @@ def build(d,spec,sheet_of,out):
         f.SetAttributes(attrs)
         for k,v in (fields or {}).items():
             fld=pcbnew.PCB_FIELD(f,pcbnew.FIELD_T_USER,k); fld.SetText(v); fld.SetVisible(False); fld.SetLayer(pcbnew.F_Fab if side!='B' else pcbnew.B_Fab); fld.SetPosition(V(x,y)); f.Add(fld)
+            if k in SHOWN_FOR_VALUE: show_for_value(f,fld)
         if path: f.SetPath(pcbnew.KIID_PATH(path))
         # keep reference text small and on silk; value on fab
         f.Reference().SetTextSize(pcbnew.VECTOR2I(MM(0.8),MM(0.8))); f.Reference().SetTextThickness(MM(0.12))
