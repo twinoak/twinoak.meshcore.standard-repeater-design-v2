@@ -27,7 +27,8 @@ def build(outdir):
     t=sx.dump(out)
     # P2 rev B: the holder BT2 on the back has a contact pad under the antenna end. The keep-out still forbids
     # tracks, vias and pours there; pads and footprints are allowed so that the (unfitted) holder is not a DRC error.
-    # The RF consequence is in the README.
+    # The RF consequence is in the README. Rev C has nothing under the antenna end (the holders are on the front, at
+    # the other end of the board); the footprint is left as it is.
     t=t.replace('(pads not_allowed)','(pads allowed)').replace('(footprints not_allowed)','(footprints allowed)')
     open(os.path.join(outdir,NAME+'.kicad_mod'),'w',newline='\n').write(t+'\n')
     return NAME

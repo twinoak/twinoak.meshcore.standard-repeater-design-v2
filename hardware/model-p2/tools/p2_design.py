@@ -17,6 +17,12 @@ three-board P2 (rev A, git history) joined, with these changes:
 - an I2C expansion connector (Qwiic / STEMMA QT) and a 2.54 mm footprint beside it;
 - USB-C receptacles are vertical and fully through-hole: HRO TYPE-C-31-D-16B (10 mm high), made for 1.6 mm boards;
 - the bulk capacitor on VLOAD+ is a 6.3 x 7.7 mm polymer part (was 8 x 10.5 mm electrolytic).
+
+P2 rev C (20 December 2026): the same circuit on a board made for the floor of a Gainta HQ011EMS (248 x 147 mm, ten
+holes on the enclosure's M3.5 bosses). Nothing changes in the netlist or the parts list; what moves is on the board
+(tools/boards.py): the holders are on the front, because the back lies on the enclosure floor, the modem service pads
+TP18-TP24 are on the front too, and a sysmocom cf866.5-kt30 cavity filter is screwed onto the board beside the
+RAK4630 (a mechanical footprint, FL1, not in the schematic: the radio reaches it by a U.FL to SMA lead).
 """
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
@@ -54,9 +60,11 @@ def pack(d,n,k):
         d.add(n('Q'),'TwinOak:FS8205A_SOT-23-6','FS8205A','Package_TO_SOT_SMD:SOT-23-6',{'1':bm,'2':'PFET%d'%k,'5':'PFET%d'%k,'6':'DSG%d'%k,'3':'GND','4':'CHG%d'%k},lcsc='C2830320')
 
 def repeater():
-    d=Design(NAME,'TwinOak Standard Repeater P2 - single board','P2-B',LIB,
-        ['Charger, telemetry, RAK4630 LoRa, ESP32-S3 + Sequans GM02S management, onboard 1S6P 18650 option',
-         'Circuits from P1 and P2 rev A joined on one board; changes listed in README.md'])
+    d=Design(NAME,'TwinOak Repeater P2','P2-C',LIB,
+        ['Single board: charger, telemetry, RAK4630 LoRa,',
+         'ESP32-S3 + GM02S management, optional 1S6P 18650 cells',
+         'P1 + P2 rev A on one board; changes in README.md'])
+    d.date='2026-12-20'
     n=Refs()
     # ================================================================== power
     d.block='Panel input and master switch'
@@ -165,8 +173,9 @@ def repeater():
     R(d,n('R'),'100k/0603','+3V3','LTE_RTS1'); R(d,n('R'),'100k/0603','+1V8','LTE_CTS1'); R(d,n('R'),'100k/0603','LTE_PS_STATUS','GND'); R(d,n('R'),'100k/0603','LTE_FFF','GND')
     # the Walter's 0R + two DNP shunts (pi-match footprint) in the feed are left out: the modem pad runs straight to the U.FL
     d.add(n('J'),'Connector:Conn_Coaxial','LTE ANT (U.FL)','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',{'In':'LTE_ANT','Ext':'GND'},lcsc='C88374')
-    # modem service port (UART1, UART2, 1.8 V reference) as test pads on the back, behind the modem: a header
-    # running to the board edge could not be routed out of the modem's pin field
+    # modem service port (UART1, UART2, 1.8 V reference) as test pads (rev B: on the back behind the modem; rev C: a
+    # row on the front between the modem and the SIM holder). The footprint name is rev B's and stays, so that the
+    # schematic does not change.
     for t,net,v in [('TP18','LTE_TX1','TX1'),('TP19','LTE_RX1','RX1'),('TP20','LTE_RTS1','RTS1'),('TP21','LTE_CTS1','CTS1'),('TP22','LTE_TX2','TX2'),('TP23','LTE_RX2','RX2'),('TP24','1V8_LTE','1V8')]: tp(d,t,net,v,'TwinOak:TestPoint_Pad_D1.5mm_NoCourtyard')
     tp(d,'TP2','LTE_PS_STATUS','PS_STATUS'); tp(d,'TP3','LTE_FFF','FFF_FFH'); tp(d,'TP4','LTE_TMS','TMS'); tp(d,'TP5','LTE_TDI','TDI'); tp(d,'TP6','LTE_TDO','TDO'); tp(d,'TP7','LTE_TCK','TCK'); tp(d,'TP8','LTE_TRSTN','TRSTN')
     d.block='SIM'

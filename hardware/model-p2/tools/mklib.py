@@ -71,12 +71,14 @@ print('symbols kept from P1:',[s[1] for s in kept],'+ GM02S NanoSIM_7P_CD NMOS_S
 for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650']:
     t=open(P1+'/lib/TwinOak.pretty/%s.kicad_mod'%f,encoding='utf-8').read().replace('\r\n','\n')
     if f.startswith('BatteryHolder'):
-        # P2: no optional M2.5 screw holes under the holder floor (they would land under the parts on the front);
+        # P2: no optional M2.5 screw holes under the holder floor (rev B: they would have landed under the parts on the
+        # other side; rev C: the screw heads would sit under the board, against the enclosure floor);
         # the four peg holes stay, so the holder still seats either way round
         t=re.sub(r'\t\(pad "" np_thru_hole circle\s*\(at [-0-9.]+ [-0-9.]+\)\s*\(size 3 3\)[^\n]*\n(?:\t\t[^\n]*\n)*?\t\)\n','',t)
         t=t.replace('four 3.0 mm holes under the holder floor holes for optional M2.5 screws','P2: no screw holes under the holder floor')
     open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%f,'w',encoding='utf-8').write(t)
-# test pad without courtyard: the modem service pads sit on the back under the (unfitted) holder BT2, flat under its floor
+# test pad without courtyard: rev B's modem service pads sat on the back under the (unfitted) holder BT2, flat under its
+# floor. Rev C has them on the front; the footprint stays because the schematic names it.
 _t=open('/opt/kc/root/usr/share/kicad/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod' if os.path.exists('/opt/kc/root/usr') else '/usr/share/kicad/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod',encoding='utf-8').read()
 _t=re.sub(r'\t\(fp_circle\s*\(center[^\n]*\n(?:\t\t[^\n]*\n)*?\t\t\(layer "F.CrtYd"\)\n(?:\t\t[^\n]*\n)*?\t\)\n','',_t)
 assert 'CrtYd' not in _t
@@ -152,5 +154,35 @@ t+=''.join(P)
 t+=rect(-6.0,-2.5,6.0,2.5,'F.Fab',0.1)+rect(-4.17,-1.58,4.17,1.58,'F.Fab',0.1)+rect(-6.25,-2.75,6.25,2.75,'F.CrtYd',0.05)
 t+=line(-6.12,-2.62,6.12,-2.62,'F.SilkS')+line(-6.12,2.62,6.12,2.62,'F.SilkS')+line(-6.12,-2.62,-6.12,-2.0,'F.SilkS')+line(6.12,-2.62,6.12,-2.0,'F.SilkS')+line(-6.12,2.62,-6.12,2.0,'F.SilkS')+line(6.12,2.62,6.12,2.0,'F.SilkS')
 t+=circ(-4.3,-0.2,0.15,'F.SilkS')
+t+='\t(embedded_fonts no)\n)\n'
+open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
+# ---------------- cavity filter on the board (P2 rev C, 20 Dec 2026)
+# sysmocom cf866.5-kt30, 863-870 MHz, from its data sheet ("Dimensions"): body 54 x 54 mm, 40 mm high (45 mm with the
+# tuning screws), four M3 threads in the base on a 48 x 48 mm square, two SMA sockets on one face, 32 mm apart and
+# 11 mm from the corners, their centres 26 mm above the base. The footprint is the body and the four screw holes
+# (screws from the back of the board into the filter); the SMA face is the footprint's +y side. The sockets and what
+# plugs into them are 26 mm above the board, so only the body is courtyard. Under the body the front copper may only
+# be a pour: no tracks and no vias against the metal base.
+N='Sysmocom_cf866.5-kt30_Mount'
+t=fp_head(N,'Mounting pattern for the sysmocom cf866.5-kt30 cavity filter (863-870 MHz): body 54 x 54 mm, four M3 threads in the base on 48 x 48 mm, screwed on from the back of the board. SMA sockets on the +y face, 32 mm apart, 26 mm above the board. Dimensions from the sysmocom data sheet; thread depth not given there.',
+          'cavity filter 868 MHz sysmocom mount','through_hole board_only exclude_from_pos_files exclude_from_bom',-28.6,0)
+for sx_ in (-1,1):
+    for sy_ in (-1,1):
+        t+='\t(pad "1" thru_hole circle (at %.3f %.3f) (size 6.4 6.4) (drill 3.2) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (zone_connect 2) (uuid "%s"))\n'%(sx_*24,sy_*24,U(N+'m%s%s'%(sx_,sy_)))
+t+=rect(-27,-27,27,27,'F.Fab',0.1)+rect(-27.25,-27.25,27.25,27.25,'F.CrtYd',0.05)
+for x in (-16,16): t+=rect(x-3.2,27,x+3.2,40,'F.Fab',0.1)
+# silkscreen: the body's outline between the screw pads
+for s_ in (-1,1):
+    t+=line(-19.5,s_*27.12,19.5,s_*27.12,'F.SilkS')+line(s_*27.12,-19.5,s_*27.12,19.5,'F.SilkS')
+for x in (-16,16): t+=line(x-3.2,27.5,x+3.2,27.5,'F.SilkS',0.3)
+def ftext(s,x,y,layer,size=1.0):
+    return '\t(fp_text user "%s" (at %.2f %.2f 0) (layer "%s") (uuid "%s") (effects (font (size %.2f %.2f) (thickness %.2f))))\n'%(s,x,y,layer,U(N+s+layer),size,size,size*0.15)
+t+=ftext('cf866.5-kt30',0,-4,'F.SilkS',2.0)+ftext('868 MHz cavity filter, 4 x M3 from the back',0,0,'F.SilkS',1.2)+ftext('SMA',-16,25,'F.SilkS',1.2)+ftext('SMA',16,25,'F.SilkS',1.2)
+t+=ftext('SMA sockets 26 mm above the board',0,42,'F.Fab',1.0)
+t+=('\t(zone (layers "F.Cu") (uuid "%s") (hatch full 0.508) (connect_pads (clearance 0)) (min_thickness 0.254)\n'
+    '\t\t(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour allowed) (footprints allowed))\n'
+    '\t\t(placement (enabled no) (sheetname ""))\n'
+    '\t\t(fill (thermal_gap 0.508) (thermal_bridge_width 0.508) (island_removal_mode 0))\n'
+    '\t\t(polygon (pts (xy -27 -27) (xy 27 -27) (xy 27 27) (xy -27 27)))\n\t)\n')%U(N+'keepout')
 t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)

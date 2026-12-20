@@ -5,3 +5,5 @@ PLAN={
    ('Management MCU ESP32-S3','mcu.kicad_sch',['ESP32 supply: VSYS, 3.3 V buck-boost and 1.8 V','ESP32-S3']),
    ('Modem GM02S and SIM','modem.kicad_sch',['Modem GM02S','SIM'])],'A2'),
 }
+# supply nets drawn as power symbols in the wired schematic (gensch2); every other net is wired or labelled
+POWER={'p2-repeater':['VCC','VBAT','BAT+','BAT_RAW','VSYS','VLOAD+','3V3_AON','3V3_LORA','+3V3','+1V8','1V8_LTE','VBUS','VBUS_L']}

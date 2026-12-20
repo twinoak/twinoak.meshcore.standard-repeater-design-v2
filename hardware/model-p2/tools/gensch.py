@@ -79,7 +79,7 @@ class Sheet:
         return '\n'.join(out)
 def titleblock(d,sub,page,total):
     c=''.join('\n\t\t(comment %d %s)'%(i+1,q(t)) for i,t in enumerate(d.comments))
-    return '\t(title_block\n\t\t(title %s)\n\t\t(date "2026-11-28")\n\t\t(rev %s)\n\t\t(company "TwinOak")%s\n\t)'%(q(d.title+(' - '+sub if sub else '')),q(d.rev),c)
+    return '\t(title_block\n\t\t(title %s)\n\t\t(date %s)\n\t\t(rev %s)\n\t\t(company "TwinOak")%s\n\t)'%(q(d.title+(' - '+sub if sub else '')),q(getattr(d,'date','2026-11-28')),q(d.rev),c)
 def label_len(comp,side_pins):
     return max([len(str(comp.pins.get(p['number']) or '')) for p in side_pins]+[2])
 def layout_sheet(sh,blocks,by_block):

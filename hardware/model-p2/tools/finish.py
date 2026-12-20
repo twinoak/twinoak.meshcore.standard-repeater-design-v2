@@ -46,7 +46,10 @@ def run(which,nz=False):
         z=pcbnew.ZONE(b); z.SetLayer(L[layer]); z.SetNet(net(netname)); poly(z,rect or (0,0,W,H))
         z.SetLocalClearance(MM(0.25)); z.SetMinThickness(MM(0.2)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
         z.SetThermalReliefGap(MM(0.3)); z.SetThermalReliefSpokeWidth(MM(0.5)); z.SetAssignedPriority(prio)
-        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetZoneName('%s %s'%(netname,layer)); b.Add(z)
+        # an inner-layer region of a net without through-hole pads (VSYS) is an "island" until the first via is set:
+        # keep it, so that the region is there to drop vias into
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER if (layer in ('I1','I2') and netname!='GND') else pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        z.SetZoneName('%s %s'%(netname,layer)); b.Add(z)
     for k in spec.get('keepouts',[]):
         if not k.get('pour',True): continue
         z=pcbnew.ZONE(b); z.SetIsRuleArea(True); ls=pcbnew.LSET()

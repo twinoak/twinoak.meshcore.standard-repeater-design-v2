@@ -17,7 +17,21 @@ def build(d,spec,sheet_of,out):
     ds.m_CopperEdgeClearance=MM(0.5); ds.m_HoleClearance=MM(0.25); ds.m_HoleToHoleMin=MM(0.25); ds.m_ViasMinAnnularWidth=MM(0.1)
     ds.SetBoardThickness(MM(1.6)); ds.m_MinResolvedSpokes=1
     W,H=spec['size']
-    r=pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetStart(V(0,0)); r.SetEnd(V(W,H)); r.SetLayer(pcbnew.Edge_Cuts); r.SetWidth(MM(0.1)); b.Add(r)
+    def seg(x1,y1,x2,y2,layer,w=0.1):
+        l=pcbnew.PCB_SHAPE(b); l.SetShape(pcbnew.SHAPE_T_SEGMENT); l.SetStart(V(x1,y1)); l.SetEnd(V(x2,y2)); l.SetLayer(layer); l.SetWidth(MM(w)); b.Add(l)
+    if spec.get('outline'):
+        o=spec['outline']        # the board's edge as a closed polygon (corner cuts)
+        for i,(x,y) in enumerate(o): seg(x,y,o[(i+1)%len(o)][0],o[(i+1)%len(o)][1],pcbnew.Edge_Cuts)
+    else:
+        r=pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetStart(V(0,0)); r.SetEnd(V(W,H)); r.SetLayer(pcbnew.Edge_Cuts); r.SetWidth(MM(0.1)); b.Add(r)
+    # reference drawing (enclosure, things standing above the board): rectangles with a label on Dwgs.User
+    for d_ in spec.get('drawings',[]):
+        if d_[0]=='rect':
+            _,x0,y0,x1,y1,label=d_
+            for (xa,ya,xb,yb) in ((x0,y0,x1,y0),(x1,y0,x1,y1),(x1,y1,x0,y1),(x0,y1,x0,y0)): seg(xa,ya,xb,yb,pcbnew.Dwgs_User,0.15)
+            if label:
+                t=pcbnew.PCB_TEXT(b); t.SetText(label); t.SetLayer(pcbnew.Dwgs_User); t.SetTextSize(pcbnew.VECTOR2I(MM(1.0),MM(1.0))); t.SetTextThickness(MM(0.15))
+                t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); t.SetPosition(V(min(x0,x1)+0.8,min(y0,y1)+1.4)); b.Add(t)
     for (cx,cy,cw,ch,label) in spec.get('cards',[]):
         r=pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetStart(V(cx,cy)); r.SetEnd(V(cx+cw,cy+ch)); r.SetLayer(pcbnew.Dwgs_User); r.SetWidth(MM(0.15)); b.Add(r)
         t=pcbnew.PCB_TEXT(b); t.SetText(label+' above'); t.SetPosition(V(cx+cw/2,cy+3)); t.SetLayer(pcbnew.Dwgs_User); t.SetTextSize(pcbnew.VECTOR2I(MM(1.5),MM(1.5))); t.SetTextThickness(MM(0.2)); b.Add(t)
@@ -68,8 +82,12 @@ def build(d,spec,sheet_of,out):
         fields.update(c.fields)
         path='/%s/%s'%(gensch.U(d.name,'sheetsym',sheet_of[c.block]),gensch.U(d.name,'sym',ref,1))
         add_fp(ref,lib,name,x,y,rot,side,c.value,c.pins,fields,dnp=c.dnp,in_bom=c.in_bom,path=path)
-    for i,(x,y,fpname,netname) in enumerate(spec.get('holes',[])):
-        add_fp('H%d'%(i+1),'MountingHole',fpname,x,y,0,'F','M3',{'1':netname} if netname else {},board_only=True)
+    for i,h in enumerate(spec.get('holes',[])):
+        x,y,fpname,netname=h[:4]
+        add_fp('H%d'%(i+1),'MountingHole',fpname,x,y,0,'F',h[4] if len(h)>4 else 'M3',{'1':netname} if netname else {},board_only=True)
+    # mechanical parts that are not in the schematic (the cavity filter's mounting pattern)
+    for (ref,lib,name,x,y,rot,value,pins) in spec.get('mech',[]):
+        add_fp(ref,lib,name,x,y,rot,'F',value,pins,board_only=True)
     # pins the schematic leaves open carry KiCad's own "unconnected-(...)" net names; take them from the exported netlist
     import netlist
     nl='/work/tmp/%s.net'%d.name
@@ -89,7 +107,7 @@ def build(d,spec,sheet_of,out):
     b.BuildListOfNets()
     pcbnew.SaveBoard(out,b)
     # dump geometry for the router
-    dump={'size':[W,H],'pads':[],'fps':[],'keepouts':[]}
+    dump={'size':[W,H],'outline':[list(q) for q in spec.get('outline',[])],'pads':[],'fps':[],'keepouts':[]}
     for f in b.GetFootprints():
         for z in f.Zones():
             if z.GetIsRuleArea():

@@ -64,3 +64,25 @@ def bbox(sym,unit=1):
     for p in pins(sym):
         if p['unit'] in (0,unit): xs.append(p['x']); ys.append(p['y'])
     return (min(xs),min(ys),max(xs),max(ys)) if xs else (0,0,0,0)
+def body_bbox(sym,unit=1):
+    """extent of the drawn body (rectangles, circles, polylines, arcs) in library coordinates (y up)"""
+    xs=[];ys=[]
+    for sub in sx.find(sym,'symbol'):
+        u=int(sub[1].rsplit('_',2)[1])
+        if u not in (0,unit): continue
+        for g in sub:
+            if not isinstance(g,list) or not g: continue
+            k=g[0]
+            if k=='rectangle':
+                for t in ('start','end'):
+                    a=sx.first(g,t); xs.append(float(a[1])); ys.append(float(a[2]))
+            elif k=='circle':
+                c=sx.first(g,'center'); r=float(sx.first(g,'radius')[1])
+                xs+=[float(c[1])-r,float(c[1])+r]; ys+=[float(c[2])-r,float(c[2])+r]
+            elif k in ('polyline','bezier'):
+                for p in sx.find(sx.first(g,'pts'),'xy'): xs.append(float(p[1])); ys.append(float(p[2]))
+            elif k=='arc':
+                for t in ('start','mid','end'):
+                    a=sx.first(g,t)
+                    if a: xs.append(float(a[1])); ys.append(float(a[2]))
+    return (min(xs),min(ys),max(xs),max(ys)) if xs else bbox(sym,unit)

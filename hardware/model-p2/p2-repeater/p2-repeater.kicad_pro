@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "P2-B"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -646,13 +646,34 @@
       {
         "filename": "p2-repeater.kicad_sch",
         "name": "p2-repeater",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5",
+      "p2-repeater"
+    ],
+    [
+      "74534f0b-8404-5757-b00d-33f5d4622dc0",
+      "Power: panel, charger, battery"
+    ],
+    [
+      "063bc80e-d534-5fd0-a2be-f918da984191",
+      "Telemetry, LoRa rail and RAK4630"
+    ],
+    [
+      "aa0c69a1-363d-5274-837b-e9e4e723c587",
+      "Management MCU ESP32-S3"
+    ],
+    [
+      "67d75680-bace-5868-a616-6ac6a2fb9a7c",
+      "Modem GM02S and SIM"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
