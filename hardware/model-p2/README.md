@@ -1,9 +1,9 @@
 # Model P2 — single board (rev C, for the Gainta HQ011EMS)
 
-Status 20 December 2026: **placed, planes and pours in, not routed.** The board is laid out to be routed by
-hand in KiCad. Schematic and board are in `p2-repeater/`. KiCad's DRC with schematic parity reports no error
-other than the 319 open connections, and no parity difference. Nothing is reviewed by a person, nothing ordered.
-Read "Check before ordering" before spending money.
+Status 20 December 2026: **placed and routed by machine, not reviewed.** Schematic and board are in
+`p2-repeater/`. The board is routed by the generator's own router (the one that routed rev B); see "Routing".
+KiCad's DRC with schematic parity reports no error, no open connection and no parity difference. Nothing is
+reviewed by a person, nothing ordered. Read "Check before ordering" before spending money.
 
 P1 (`../model-p1`) is the socketed design: platform board, connector boards, RAK adapter and a Walter
 module. P2 rev A (28 November, in git history) was the same repeater as a baseboard with a LoRa card and an
@@ -109,7 +109,9 @@ screws), 220 g, four M3 threads in the base on a 48 × 48 mm square, two SMA soc
 11 mm from the corners, 26 mm above the base.
 
 - `FL1` is the body and four 3.2 mm holes in 6.4 mm ground pads. The body covers x 16…70, y 49…103. Under it
-  the front copper is a ground pour only: a rule area forbids tracks and vias there (inner layers and back are free).
+  and for 1.5 mm around it the front copper is a ground pour only: a rule area forbids tracks and vias there
+  (x 14.5…71.5, y 47.5…104.5; tracks on the back are free). The margin is there because the body sits where its
+  screws let it and solder mask is no insulation against a metal edge.
 - **Screwed on from the back with four M3 screws, before the board goes into the enclosure.** The data sheet
   does not give the thread depth; M3 × 6 leaves about 4.4 mm of thread in the filter.
 - The SMA sockets face right, at y 60 and y 92, and end at about x 83, 26 mm above the board. Nothing taller
@@ -199,34 +201,58 @@ None from rev C. From rev B, still open:
 
 | Layer | Copper |
 |---|---|
-| Front | signals (to be routed); GND pour; **B1−** and **B2−** areas at the holders' − pads; no pour under the RAK4630; pour only (no tracks, no vias) under the filter |
+| Front | tracks; GND pour; **B1−** and **B2−** areas at the holders' − pads; no pour under the RAK4630; pour only (no tracks, no vias) under the filter and 1.5 mm around it |
 | Inner 1 | GND plane, whole board |
 | Inner 2 | **VSYS** under the ESP32 supply and the modem (x 69.5…131.5, y 17…64) with a leg down to `U10` (x 104…116, to y 113); GND elsewhere |
-| Back | GND pour (free for tracks) |
+| Back | tracks; GND pour; no tracks and no vias on the ten boss tabs |
 
-The VSYS region has no pad of its own (every VSYS pad is surface-mount), so until the first via is set KiCad
-reports it as "isolated copper". It is kept filled so that vias can be dropped into it.
+The VSYS region has no pad of its own (every VSYS pad is surface-mount); it is reached through 16 vias at the
+VSYS pads (`U10`, `U11`, the modem, their capacitors, `D9`, `J8`, `TP16`). The inner layers carry no tracks.
 
 Rules, as on rev B: clearance 0.2 mm, tracks from 0.2 mm, vias 0.6/0.3 mm, copper 0.5 mm from the board edge.
-Widths used on rev B: 0.2/0.25 mm signals, 0.35 mm LTE antenna feed, 0.5–1.0 mm rails, 1.0–1.5 mm in the charger
-and battery path, 0.8–1.2 mm per cell.
+Widths: 0.2/0.25 mm signals, 0.35 mm LTE antenna feed, 0.3–1.0 mm rails, 1.5 mm in the charger and battery path,
+0.8–1.2 mm per cell.
 
-## Routing notes
+## Routing
 
-`docs/p2-repeater-placement.png` shows the airwires. 123 nets are left to route, 3.3 m of airwire; the planes
-take GND and VSYS. The long ones, and where they can go:
+Routed on 20 December by `tools/router.py` (front and back layer, 0.05 mm grid, via cost 60): all connections
+made in two rounds, none repaired by hand. 2607 track pieces, 2.27 m on the front and 2.05 m on the back; 443
+vias, all 0.6/0.3 mm: 143 to the ground planes, 16 to VSYS, 284 in tracks. Two steps follow the router
+(`tools/README.md`): `prune.py` leads six track ends that stopped inside the outline of a custom-shaped pad
+(inductors, the solder jumper, exposed pads) but beside or at the edge of its copper on to the pad's centre, and `widen.py` widens the supply paths where there is room (63 pieces) and sets a second
+via at 24 places where a supply path changes layer between wide tracks.
 
-| Net | Airwire | Note |
+It is a machine's routing: it keeps the rules, it is not tidy, and nobody has looked at it track by track. What
+it did with the nets that matter:
+
+| Net | Routed | Note |
 |---|---|---|
-| BAT_RAW | 173 mm | bus down the fuse column (pin 1 of `F1`–`F6`, `R13`, `C14`, `R15`, `C16` at x 134.4), then left to `J3`/`R2`/`J2` along y ≈ 131, the strip that rev B's fuse row left empty. Up to 3 A |
-| I2C_SDA, I2C_SCL | 158 mm each | RAK4630 to the sensor (left), to `J6`/`J7` and on to the INA3221 at the bottom right |
-| 3V3_LORA | 141 mm | short from `U6` to the module; the long part is the thin feed to `J6`/`J7` |
-| VLOAD+ | 132 mm | `RS4` to `U10` is 7 mm; the long part is the feed up to `U6` (under 0.3 A) |
-| TS | 113 mm | `RT1` between the holders to the charger |
-| PVDD1, PVDD2 | 102 mm each | from `R13`/`R15` across (under) the holder to `U2`/`U3`; microamps |
+| BAT_RAW | 181 mm; 1.5 mm between the fuses and the connectors | bus down the fuse column (pin 1 of `F1`–`F6`), then to `J3`/`R2`/`J2` along the bottom edge |
+| Charger and battery path (PANEL…, VIN, PH, SRP, VCC, VBAT, BAT+) | 1.5 mm between the power parts; PANEL+ 1.0 mm for 11 mm | thin branches (0.2–0.4 mm) only to sense pins, dividers and the INA3221 |
+| VLOAD+ | 1.0 mm for 100 mm, mostly on the front | feed from `RS4` up to the LoRa converter's input capacitors `C22`/`C23`; 0.4 mm for the last millimetre into `U10`'s and `U6`'s pins |
+| 3V3_LORA | 0.8 mm to the module's bulk capacitors and pins 20/21 | **0.25 mm for about 10 mm** between `U6` with its output capacitors and the module's pins 43/44, through the column `R27`–`R34` (about 20 mΩ: a few millivolts at the module's transmit current). 0.4 mm to `J6`/`J7` |
+| +3V3 | 0.6 mm from `U11` to the ESP32 | the last 1–2 mm at `U11`'s pins 0.25–0.4 mm |
+| B1−, B2− | 1.2 mm, 0.8 mm at the FET pins | besides the front areas at the holders' − pads |
+| CELLn_m | 1.2 mm | fuse to holder + pad, 2 mm |
+| I2C_SDA, I2C_SCL | 210 and 185 mm, 0.2 mm | RAK4630 to the sensor, to `J6`/`J7` and down to the INA3221; 2k2 pull-ups |
+| TS | 128 mm, 0.2 mm | `RT1` between the holders to the charger, mostly on the back |
+| PVDD1, PVDD2 | 105 mm each, 0.2 mm, front | from `R13`/`R15` across the board under the holder's plastic to `U2`/`U3`; microamps |
+| LTE_ANT | 3.7 mm, 0.35 mm, front only | modem pad to `J10` |
+| USB (both ports) | 7–43 mm a piece, 0.2 mm, up to two vias a line | not length-matched, not impedance-controlled; both ports are full speed (12 Mbit/s) |
 
-The two ESP32 lines from the module's right side to `R27`/`R28` (reset, SWDCLK) and the LEDs `D5`/`D6` of the
-charger are as far from their pins as they were on rev B.
+Known weak points of this routing:
+
+- **Single vias in a supply path** that `widen.py` could not double (no room beside them): VIN at (77.8, 121.9),
+  PH at (66.8, 115.3), VCC at (101.6, 122.0), VBAT at (112.4, 119.5), 3V3_LORA at (28.4, 34.0), board
+  coordinates. One 0.3 mm hole carries the charger's 2 A, but warm; add a via by hand or accept it.
+- The converters' capacitors are joined to the converter pins by tracks as narrow as the pins (0.25 mm) plus
+  their ground vias, not by copper areas. It is the same on rev B, and untested there too.
+- A few thin nets take long ways round: VCC's thin branches (charger IC, INA3221, the always-on regulator, the
+  test pad) add up to 143 mm.
+- Tracks run under the holders on the front (PVDD1, PVDD2) and under the filter on the back. The back is clear:
+  the board stands about 8 mm off the floor on the bosses, and back tracks and vias keep off the boss tabs. Under
+  the holders the tracks are covered by solder mask only; check on a holder that nothing metal of its underside
+  comes down on the board between the pins.
 
 ## What has been checked
 
@@ -235,9 +261,13 @@ charger are as far from their pins as they were on rev B.
 | Netlist exported from the schematic equals the design data (pins compared) | 631 pins, 0 differ |
 | ERC | 0 errors, 0 warnings |
 | DRC with schematic parity: parity differences | 0 |
-| DRC errors other than open connections (courtyards, clearances, holes, edge) | 0 |
-| DRC open connections | 319 (not routed) |
-| DRC warnings | 26 silkscreen (overlaps, clipped by mask), 1 isolated copper (VSYS region, above) |
+| DRC errors (clearances, courtyards, holes, edge, rule areas) | 0 |
+| DRC open connections | 0 |
+| DRC warnings | 26 silkscreen (overlaps, clipped by mask) |
+| The same DRC with the project file and schematic sheets as they are in the repository | same result |
+| Back tracks or vias on a boss tab | none |
+| Front tracks or vias under the filter or within 1.5 mm of it | none |
+| Narrowest track on each supply path between its power parts (`tools/widen.py`, table above) | as listed under "Routing" |
 | Placement check (`tools/chkplace.py`): overlaps, off board or in a cut corner, parts on the back, parts on mounting holes, through-hole pins over a boss, anything in the SIM card's way | none |
 | Parts / fitted by JLCPCB / BOM lines / nets | 192 / 161 / 71 / 128 |
 
@@ -277,9 +307,9 @@ was not looked up.
 
 ## Check before ordering
 
-1. **Not routed.** Rev B's routing was machine-made and is not reused. When routing, look at least at: the
-   charger's switching loop (`Q1`, `Q2`, `C1`–`C4`, `L1`) and its ground return, both TPS63001 stages, the USB
-   pairs, the B1−/B2− paths from the holders through the FETs.
+1. **Routed by a machine and not reviewed.** Look at least at: the charger's switching loop (`Q1`, `Q2`,
+   `C1`–`C4`, `L1`) and its ground return, both TPS63001 stages, the USB pairs, the B1−/B2− paths from the
+   holders through the FETs, and the weak points listed under "Routing".
 2. **Enclosure dimensions are from the drawing, not from an enclosure.** Before ordering boards, check on a real
    HQ011EMS: the ten boss positions, that all bosses are equally high, the cavity at boss height (the board
    leaves 2 mm), and the height of the corner posts.
@@ -306,7 +336,7 @@ was not looked up.
     (1.65 mm) is measured off the drawing, not printed on it. Check against a part before ordering. JLCPCB lists the
     part under "SMD" but all its pins are through-hole: it is soldered like `J1`–`J3` (through-hole assembly).
 14. **`p2-repeater/production/` is rev B's export** (12 December) and does not match this board. Export again
-    with Fabrication Toolkit when the board is routed, with "Exclude DNP" ticked.
+    with Fabrication Toolkit, with "Exclude DNP" ticked.
 
 Schematic style: the sheets are generated by `tools/gensch2.py`. Within each functional block the parts are
 joined by drawn wires — pull-ups, decoupling capacitors, test pads and series parts hang off the pin they serve,
@@ -323,13 +353,15 @@ not on the silkscreen.
 ```
 p2-repeater/   p2-repeater.kicad_pro/.kicad_sch/.kicad_pcb, sheets power, lora, mcu, modem;
                p2-repeater.pads.json is the generator's list of pads and courtyards;
-               p2-repeater.routes.json is empty (rev B's router output is in git history);
+               p2-repeater.routes.json is the router's result (tracks and vias) that the generator puts
+               into the board;
                production/ is rev B's export
 lib/           TwinOak.kicad_sym, TwinOak.pretty (P1's parts plus GM02S, nano-SIM, ESP32 variant, holder,
                vertical USB-C, the filter's mounting pattern)
-docs/          schematic and layout PDFs, front and back views, placement with airwires
+docs/          schematic and layout PDFs, front and back views, placement with the nets as straight lines
 tools/         the generator (see tools/README.md)
 ```
 
-**The board file is rebuilt from `tools/boards.py` every time the generator runs. Tracks drawn in KiCad are not
-kept by it:** once routing has started, change the placement in KiCad, not in the generator.
+**The board file is rebuilt from `tools/boards.py` and `p2-repeater.routes.json` every time the generator runs.
+Tracks drawn or moved in KiCad are not kept by it:** once the routing is touched up in KiCad, change the board in
+KiCad from then on, not in the generator.

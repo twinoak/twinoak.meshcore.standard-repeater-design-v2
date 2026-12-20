@@ -161,8 +161,9 @@ open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
 # tuning screws), four M3 threads in the base on a 48 x 48 mm square, two SMA sockets on one face, 32 mm apart and
 # 11 mm from the corners, their centres 26 mm above the base. The footprint is the body and the four screw holes
 # (screws from the back of the board into the filter); the SMA face is the footprint's +y side. The sockets and what
-# plugs into them are 26 mm above the board, so only the body is courtyard. Under the body the front copper may only
-# be a pour: no tracks and no vias against the metal base.
+# plugs into them are 26 mm above the board, so only the body is courtyard. Under the body, and for 1.5 mm around it
+# (the body sits where its screws let it, and solder mask is no insulation against its edge), the front copper may
+# only be a pour: no tracks and no vias against the metal base.
 N='Sysmocom_cf866.5-kt30_Mount'
 t=fp_head(N,'Mounting pattern for the sysmocom cf866.5-kt30 cavity filter (863-870 MHz): body 54 x 54 mm, four M3 threads in the base on 48 x 48 mm, screwed on from the back of the board. SMA sockets on the +y face, 32 mm apart, 26 mm above the board. Dimensions from the sysmocom data sheet; thread depth not given there.',
           'cavity filter 868 MHz sysmocom mount','through_hole board_only exclude_from_pos_files exclude_from_bom',-28.6,0)
@@ -183,6 +184,6 @@ t+=('\t(zone (layers "F.Cu") (uuid "%s") (hatch full 0.508) (connect_pads (clear
     '\t\t(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour allowed) (footprints allowed))\n'
     '\t\t(placement (enabled no) (sheetname ""))\n'
     '\t\t(fill (thermal_gap 0.508) (thermal_bridge_width 0.508) (island_removal_mode 0))\n'
-    '\t\t(polygon (pts (xy -27 -27) (xy 27 -27) (xy 27 27) (xy -27 27)))\n\t)\n')%U(N+'keepout')
+    '\t\t(polygon (pts (xy -28.5 -28.5) (xy 28.5 -28.5) (xy 28.5 28.5) (xy -28.5 28.5)))\n\t)\n')%U(N+'keepout')
 t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)

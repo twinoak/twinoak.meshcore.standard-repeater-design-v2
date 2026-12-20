@@ -15,13 +15,15 @@ including the battery module's holder footprint, which it copies without the M2.
 | 1 | `mklib.py`, `mkfp_esp32.py` | `lib/TwinOak.kicad_sym`, `lib/TwinOak.pretty` |
 | 2 | `build_sch.py` (`gensch2.py`, `gensch.py`, `build_sch_plan.py`, `design.py`, `symlib.py`) | schematic sheets, project file, library tables; exports the netlist and compares it pin by pin, by net name, with `p2_design.py`; runs ERC. `gensch2.py` draws the wired style: each IC is a hub whose small parts hang off its pin lanes, supplies listed in `POWER` (`build_sch_plan.py`) are power symbols, other nets that leave a block get global labels; blocks are shelf-packed and the smallest paper (A3…A0) that fits is chosen. `gensch.py` (the older label-per-pin style) still provides the shared sheet and project writer |
 | 3 | `run_mkboard.py` (`mkboard.py`, `boards.py`) | board with outline (a polygon: the cut corners), footprints, nets, mounting holes, the mechanical footprint of the cavity filter, the reference drawing of the enclosure on `User.Drawings`; `p2-repeater.pads.json` (pads and courtyards, for the checks and the router) |
-| 4 | `router.py rep` (`rcore.c`, `routespec.py`) | `p2-repeater.routes.json` — **not run for rev C** (the file is empty; the board is routed by hand) |
-| 5 | `finish.py rep` | stored tracks and vias (none), planes, pours and keep-outs from `routespec.py` in the board, zones filled |
+| 4 | `router.py rep` (`rcore.c`, `routespec.py`) | `p2-repeater.routes.json`: tracks and vias (about ten minutes) |
+| 4b | `prune.py <routes.json>` | stubs removed, tracks split where another track of the net ends on them, track ends that stop in the cut corner of a custom-shaped pad led on to the pad's centre |
+| 4c | `widen.py <routes.json>` | supply paths (the paths between the `heavy` parts of a net in `routespec.py`) widened where the clearances allow; a second via where such a path changes layer between tracks of 0.8 mm or more |
+| 5 | `finish.py rep` | stored tracks and vias, planes, pours and keep-outs from `routespec.py` in the board, zones filled |
 | 5b | `center.py <board> A3` | sheet size set, board moved to the middle of the sheet (corner at 86, 75 mm); drill/place and grid origin on the board's top-left corner |
 | 6 | `drc.py rep` | KiCad DRC with schematic parity, summary |
-| 7 | `docs.sh` | `docs/`: schematic PDF, layout PDF, front and back views, placement with airwires |
+| 7 | `docs.sh` | `docs/`: schematic PDF, layout PDF, front and back views, placement with the nets as straight lines |
 
-`p2.sh rep nr` runs steps 3 and 5 to 6; without `nr` it runs the router too. Helpers: `chkplace.py` lists
+`p2.sh rep` runs steps 3 to 6; `p2.sh rep nr` leaves out 4 to 4c and puts the stored routes back as they are. Helpers: `chkplace.py` lists
 courtyard overlaps, parts off the board or in a cut corner, parts on the back, parts on mounting holes,
 through-hole pins over a boss of the enclosure and anything in the SIM card's way; `plotplace.py [out.png]`
 draws the placement with its airwires and lists the longest nets and the two-pin parts that are far from what
@@ -37,11 +39,35 @@ ESP32, modem) and block B (power). Inside a block the coordinates are rev B's an
 (`A`, `B`), so a part is found where it was on the 120 × 100 mm board; the parts that moved inside a block and
 the holders, fuses, protection and `FL1` are written out with their reasons. `mklib.py` adds the footprint
 `Sysmocom_cf866.5-kt30_Mount` (four M3 holes on 48 × 48 mm, the body as courtyard, a rule area that leaves only a
-pour on the front copper under the body). `routespec.py` holds the VSYS region of inner 2 and the B1−/B2− areas
-on the front.
+pour on the front copper under the body and for 1.5 mm around it). `routespec.py` holds the VSYS region of
+inner 2 and the B1−/B2− areas on the front.
 
-**The generator rebuilds `p2-repeater.kicad_pcb` from scratch.** It was right for laying the board out; once
-tracks are drawn in KiCad it must not be run on that file again (`finish.py` removes all tracks and zones).
+**The generator rebuilds `p2-repeater.kicad_pcb` from scratch**, from `boards.py` and the stored routes. Once
+tracks are drawn or moved in KiCad it must not be run on that file again (`finish.py` removes all tracks and
+zones and puts the stored ones back).
+
+### Rev C's routing (20 December 2026)
+
+`router.py rep` with via cost 60 (`RVAR='{"via_cost":60}'`, the setting in `p2.sh`): everything routed in two
+rounds, 547 s, no repair. Via cost 45 routed everything too, with more vias (463 against 419) and more track
+(4.55 m against 4.29 m). 80 and 140 were tried on earlier versions of the rules: 80 routed everything once;
+otherwise both were stopped early with connections still open. What was changed for this board:
+
+- `routespec.py`: the router takes the board for a rectangle, so the four cut corners are keep-outs for it
+  (`_corners`); the enclosure's boss tabs are keep-outs for back tracks and for vias (`_bosses`); both are for the
+  router only and make no rule area in the board. The VSYS group at `U10` is `U10`, `C37`.
+- `routespec.py`, `heavy`: the lists for VLOAD+ and 3V3_LORA named each other's capacitors (harmless on rev B,
+  where everything was close). VLOAD+ now has `C22`/`C23` (the LoRa converter's input capacitors) and not `U6`: a
+  wide track cannot end on a 0.25 mm pin, and with `U6` as the heavy end the router drew the whole 100 mm feed at
+  0.25 mm. Now the feed is 1.0 mm to the capacitors and the pins hang on them.
+- `mkboard.py` writes the outline of custom-shaped pads into `pads.json` (`poly`); `prune.py` uses it. The router
+  works with pad boxes and had ended LXL2 in the cut corner of `L2`'s pad, beside the copper.
+- `widen.py` is new (step 4c).
+- `mklib.py`: the filter's rule area is 1.5 mm larger than the body all round. The result before that had
+  three vias 0.0–0.05 mm and two tracks 0.15–0.2 mm from the body's edge.
+
+Checks that are not in `drc.py`: no back track or via on a boss tab, nothing on the front within 1.5 mm of the
+filter, and the narrowest track on each supply path (printed by `widen.py`; the result is in `../README.md`).
 
 ## Rev B's routing (history)
 
@@ -78,4 +104,4 @@ routed again, and places that had to give way become more expensive so that the 
 It keeps the clearances and widths in `routespec.py`. It does not match lengths, does not know about
 impedance or return paths, and does not tidy its tracks. All generator data (`boards.py`, `*.pads.json`, `*.routes.json`) is in board coordinates with the origin at the
 board's top-left corner; `center.py` moves only the finished `.kicad_pcb`. Edits made to a board in KiCad are lost when
-`finish.py` runs again: it removes all tracks and zones and puts the stored routes back (for rev C: none).
+`finish.py` runs again: it removes all tracks and zones and puts the stored routes back.

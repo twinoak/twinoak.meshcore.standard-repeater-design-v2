@@ -127,5 +127,10 @@ def build(d,spec,sheet_of,out):
             dump['pads'].append(dict(ref=f.GetReference(),num=p.GetNumber(),net=p.GetNetname(),x=pcbnew.ToMM(p.GetPosition().x),y=pcbnew.ToMM(p.GetPosition().y),
                 bbox=[pcbnew.ToMM(bbp.GetX()),pcbnew.ToMM(bbp.GetY()),pcbnew.ToMM(bbp.GetX()+bbp.GetWidth()),pcbnew.ToMM(bbp.GetY()+bbp.GetHeight())],layers=layers,
                 drill=[pcbnew.ToMM(dr.x),pcbnew.ToMM(dr.y)],npth=(p.GetAttribute()==pcbnew.PAD_ATTRIB_NPTH),shape=int(p.GetShape(pcbnew.F_Cu if 'F' in layers else pcbnew.B_Cu))))
+            if dump['pads'][-1]['shape']==int(pcbnew.PAD_SHAPE_CUSTOM):      # the copper of a custom pad is smaller than its box: keep the outline (prune.py)
+                try:
+                    ol=p.GetEffectivePolygon(pcbnew.F_Cu if 'F' in layers else pcbnew.B_Cu,pcbnew.ERROR_INSIDE).Outline(0)
+                    dump['pads'][-1]['poly']=[[pcbnew.ToMM(ol.CPoint(i).x),pcbnew.ToMM(ol.CPoint(i).y)] for i in range(ol.PointCount())]
+                except Exception as e: print('no outline for',f.GetReference(),p.GetNumber(),e)
     json.dump(dump,open(out.replace('.kicad_pcb','.pads.json'),'w'))
     return dump

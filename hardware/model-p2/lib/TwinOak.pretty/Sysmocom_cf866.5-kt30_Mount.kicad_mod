@@ -33,7 +33,7 @@
 		(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour allowed) (footprints allowed))
 		(placement (enabled no) (sheetname ""))
 		(fill (thermal_gap 0.508) (thermal_bridge_width 0.508) (island_removal_mode 0))
-		(polygon (pts (xy -27 -27) (xy 27 -27) (xy 27 27) (xy -27 27)))
+		(polygon (pts (xy -28.5 -28.5) (xy 28.5 -28.5) (xy 28.5 28.5) (xy -28.5 28.5)))
 	)
 	(embedded_fonts no)
 )

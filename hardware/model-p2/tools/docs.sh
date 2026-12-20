@@ -8,6 +8,6 @@ chroot /opt/kc/root sh -c "cd /work/$D && kicad-cli pcb export pdf --mode-multip
 sh tools/render.sh $D $N p2/docs/$N-front.png 2400 F.Cu,F.SilkS,Edge.Cuts,F.Fab,Dwgs.User
 chroot /opt/kc/root sh -c "cd /work/$D && kicad-cli pcb export svg --mode-single --page-size-mode 2 --exclude-drawing-sheet --mirror --layers B.Cu,B.SilkS,Edge.Cuts,B.Fab -o /work/tmp/_b.svg $N.kicad_pcb >/dev/null 2>&1"
 rsvg-convert -w 2400 -b white tmp/_b.svg -o p2/docs/$N-back.png
-# placement with airwires (what is left to route)
+# placement with the nets as straight lines (drawn from the pads; it looks the same routed or not)
 python3 tools/plotplace.py p2/docs/$N-placement.png
 ls -la p2/docs | grep $N

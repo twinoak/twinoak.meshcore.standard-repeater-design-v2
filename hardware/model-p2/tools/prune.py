@@ -50,4 +50,26 @@ while changed:
                     r['tracks'][j]=a; r['tracks'].append(b); split+=1; changed=True; break
             if changed: break
         if changed: break
-json.dump(r,open(rp,'w')); print('pruned',removed,'split',split)
+# a track that ends in the box of a custom-shaped pad but beside its copper (the cut corner of an inductor pad): lead it on
+# to the pad's centre. The router works with pad boxes, so the piece stays inside the net's own area.
+def inside(x,y,poly):
+    c=False
+    for i in range(len(poly)):
+        (xa,ya),(xb,yb)=poly[i],poly[i-1]
+        if (ya>y)!=(yb>y) and x<(xb-xa)*(y-ya)/(yb-ya)+xa: c=not c
+    return c
+def edge_dist(x,y,poly):
+    return min(math.hypot(x-(xa+u*(xb-xa)),y-(ya+u*(yb-ya))) for (xa,ya),(xb,yb) in zip(poly,poly[1:]+poly[:1])
+               for u in [max(0,min(1,((x-xa)*(xb-xa)+(y-ya)*(yb-ya))/(((xb-xa)**2+(yb-ya)**2) or 1)))])
+joined=0
+for p in d['pads']:
+    if not p.get('poly'): continue
+    x0,y0,x1,y1=p['bbox']
+    for t in list(r['tracks']):
+        if t['net']!=p['net'] or t['layer'] not in p['layers']: continue
+        for x,y in ((t['x1'],t['y1']),(t['x2'],t['y2'])):
+            if not (x0-0.01<=x<=x1+0.01 and y0-0.01<=y<=y1+0.01): continue
+            if inside(x,y,p['poly']) and edge_dist(x,y,p['poly'])>=min(t['w']/2,0.1): continue     # the end sits well on the copper
+            if any(math.hypot(u['x1']-x,u['y1']-y)<0.01 and math.hypot(u['x2']-p['x'],u['y2']-p['y'])<0.01 for u in r['tracks'] if u['net']==t['net']): continue
+            r['tracks'].append(dict(net=t['net'],layer=t['layer'],x1=x,y1=y,x2=round(p['x'],4),y2=round(p['y'],4),w=min(t['w'],0.3))); joined+=1
+json.dump(r,open(rp,'w')); print('pruned',removed,'split',split,'led on into custom pads',joined)
