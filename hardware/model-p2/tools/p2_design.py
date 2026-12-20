@@ -23,6 +23,15 @@ holes on the enclosure's M3.5 bosses). Nothing changes in the netlist or the par
 (tools/boards.py): the holders are on the front, because the back lies on the enclosure floor, the modem service pads
 TP18-TP24 are on the front too, and a sysmocom cf866.5-kt30 cavity filter is screwed onto the board beside the
 RAK4630 (a mechanical footprint, FL1, not in the schematic: the radio reaches it by a U.FL to SMA lead).
+
+P2 rev D (20 December 2026, branch Test-of-using-Walter-in-P2): the management computer is a DPTechnics Walter on a
+socket again, as on P1, instead of an ESP32-S3 and a GM02S built onto the board. Gone with them: the ESP32's 3.3 V
+converter and 1.8 V regulator, its USB-C socket, the modem, the SIM holder, the LTE U.FL and the modem's service and
+test pads (the Walter has its own USB-C, SIM holder and U.FL sockets). What P1's Walter adapter carried is here: the
+LM66100 ideal diode from VLOAD+ to the Walter's VIN (CE on VOUT, so that 5 V on the Walter's USB-C cannot charge the
+cells), 470 uF and 10 nF at VIN, a reset button and the UART0 recovery header. Kept from rev C: the series resistors to
+the RAK4630, the second I2C master on IO9/IO10 with its switched pull-ups on IO11, the LED on IO39 and a boot button.
+The Walter's pins are the ones the firmware already uses (walter-firmware docs/ARCHITECTURE.md section 2).
 """
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
@@ -60,9 +69,9 @@ def pack(d,n,k):
         d.add(n('Q'),'TwinOak:FS8205A_SOT-23-6','FS8205A','Package_TO_SOT_SMD:SOT-23-6',{'1':bm,'2':'PFET%d'%k,'5':'PFET%d'%k,'6':'DSG%d'%k,'3':'GND','4':'CHG%d'%k},lcsc='C2830320')
 
 def repeater():
-    d=Design(NAME,'TwinOak Repeater P2','P2-C',LIB,
+    d=Design(NAME,'TwinOak Repeater P2','P2-D',LIB,
         ['Single board: charger, telemetry, RAK4630 LoRa,',
-         'ESP32-S3 + GM02S management, optional 1S6P 18650 cells',
+         'Walter (ESP32-S3 + GM02SP) on a socket, optional 1S6P 18650 cells',
          'P1 + P2 rev A on one board; changes in README.md'])
     d.date='2026-12-20'
     n=Refs()
@@ -134,61 +143,37 @@ def repeater():
     C(d,n('C'),'100n/0603','3V3_LORA')
     d.add(n('J'),'Connector_Generic:Conn_01x04','I2C (Qwiic)','Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal',{'1':'GND','2':'3V3_LORA','3':'I2C_SDA','4':'I2C_SCL'},lcsc='C160404')
     d.add(n('J'),'Connector_Generic:Conn_01x04','I2C 2.54','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left',{'1':'GND','2':'3V3_LORA','3':'I2C_SDA','4':'I2C_SCL'},in_bom=False,dnp=True)
-    d.block='Lines between the ESP32 and the RAK4630'
+    d.block='Lines between the Walter and the RAK4630'
     R(d,n('R'),'2k2','MGMT_nRESET','LORA_nRESET'); R(d,n('R'),'470R','MGMT_SWDCLK','LORA_SWDCLK'); R(d,n('R'),'470R','MGMT_SWDIO','LORA_SWDIO')
     R(d,n('R'),'470R','MGMT_UART_TX','LORA_UART_RX'); R(d,n('R'),'470R','LORA_UART_TX','MGMT_UART_RX')
     R(d,n('R'),'470R','MGMT_SDA','I2C_SDA'); R(d,n('R'),'470R','MGMT_SCL','I2C_SCL'); R(d,n('R'),'470R','MGMT_AUX','LORA_AUX')
-    # ================================================================== management MCU
-    d.block='ESP32 supply: VSYS, 3.3 V buck-boost and 1.8 V'
-    d.add(n('U'),'Power_Management:LM66100DCK','LM66100','Package_TO_SOT_SMD:SOT-363_SC-70-6',{'VIN':'VLOAD+','GND':'GND','~{CE}':'VSYS','NC':NC,'ST':NC,'VOUT':'VSYS'},lcsc='C2869734',fields={'FT Rotation Offset':'90'})
-    d.add(n('D'),'Device:D_Schottky','B5819W','Diode_SMD:D_SOD-123',{'A':'VBUS','K':'VSYS'},lcsc='C8598')
-    C(d,n('C'),'100u 6.3V','VSYS'); C(d,n('C'),'22u','VSYS'); C(d,n('C'),'22u','VSYS')
-    d.add(n('U'),'TwinOak:TPS63001','TPS63001','Package_SON:Texas_DRC0010J',{'VIN':'VSYS','VINA':'VSYS','EN':'VSYS','PS/SYNC':'PS_SYNC_E','L1':'LXE1','L2':'LXE2','VOUT':'+3V3','FB':'+3V3','PGND':'GND','GND':'GND','PAD':'GND'},lcsc='C28060')
-    d.add(n('L'),'Device:L','2u2','Inductor_SMD:L_Coilcraft_LPS4018',{'1':'LXE1','2':'LXE2'},lcsc='C4354938')
-    R(d,n('R'),'100k','PS_SYNC_E','GND'); C(d,n('C'),'10u','VSYS'); C(d,n('C'),'100n/0603','VSYS'); C(d,n('C'),'22u','+3V3'); C(d,n('C'),'22u','+3V3'); C(d,n('C'),'100n/0603','+3V3')
-    d.add(n('U'),'Regulator_Linear:XC6206PxxxMR','XC6206P182MR','Package_TO_SOT_SMD:SOT-23',{'VI':'+3V3','VO':'+1V8','GND':'GND'},lcsc='C21659')
-    C(d,n('C'),'1u/0603','+3V3'); C(d,n('C'),'1u/0603','+1V8')
-    d.block='ESP32-S3'
-    e={'3V3':'+3V3','GND':'GND','EN':'ESP_EN','IO0':'ESP_IO0','IO1':'MGMT_nRESET','IO2':'MGMT_SWDCLK','IO4':'MGMT_SWDIO','IO5':'LORA_PWR_KILL','IO6':'MGMT_AUX','IO7':'MGMT_UART_TX','IO8':'MGMT_UART_RX',
-       'IO9':'MGMT_SDA','IO10':'MGMT_SCL','IO11':'I2C_PU','IO3':'ESP_IO3','IO46':'LTE_WAKE','IO45':'LTE_RST','IO14':'LTE_RX0','IO21':'LTE_RTS0','IO47':'LTE_CTS0','IO48':'LTE_TX0',
-       'USB_D-':'USB_N','USB_D+':'USB_P','TXD0':'ESP_TXD0','RXD0':'ESP_RXD0','IO39':'LED'}
-    d.add(n('U'),'RF_Module:ESP32-S3-WROOM-1','ESP32-S3-WROOM-1-N16R2','TwinOak:ESP32-S3-WROOM-1_EdgeAntenna_NoVias',e,lcsc='C2913205',rest=NC)
-    C(d,n('C'),'10u','+3V3'); C(d,n('C'),'100n/0603','+3V3')
-    R(d,n('R'),'10k/0603','+3V3','ESP_EN'); C(d,n('C'),'1u/0603','ESP_EN'); d.add(n('SW'),'Switch:SW_Push','RESET ESP','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_EN'},lcsc='C2837531')
-    R(d,n('R'),'10k/0603','+3V3','ESP_IO0'); d.add(n('SW'),'Switch:SW_Push','BOOT','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_IO0'},lcsc='C2837531')
+    # ================================================================== management: a Walter on a socket (as P1's Walter adapter)
+    d.block='Walter supply'
+    # ideal diode with CE on VOUT: the Walter's USB-C VBUS and its VIN pin are one node, so 5 V from a PC must not reach
+    # the cells through RS4 (P1 INTERCONNECT.md, "Walter USB / local flashing", and the correction of 2026-10-22)
+    d.add(n('U'),'Power_Management:LM66100DCK','LM66100','Package_TO_SOT_SMD:SOT-363_SC-70-6',{'VIN':'VLOAD+','GND':'GND','~{CE}':'WALTER_VIN','NC':NC,'ST':NC,'VOUT':'WALTER_VIN'},lcsc='C2832141',fields={'FT Rotation Offset':'90'})
+    C(d,n('C'),'100n','VLOAD+')
+    d.add(n('C'),'Device:C_Polarized','470u 16V','Capacitor_SMD:CP_Elec_8x10',{'1':'WALTER_VIN','2':'GND'},lcsc='C5246530',fields={'MPN':'Honor Elec HV1C477M0810PZ (alt. HV1E477M0810PZ 25 V, C5246546)','FT Rotation Offset':'180'})
+    C(d,n('C'),'10n/0603','WALTER_VIN')
+    d.block='Walter'
+    w={'~{RESET}':'WALTER_nRST','RX0/IO44':'WALTER_RX0','TX0/IO43':'WALTER_TX0','IO0/~{3V3-EN}':'WALTER_IO0','IO1':'MGMT_nRESET','IO2':'MGMT_SWDCLK','IO4':'MGMT_SWDIO','IO5':'LORA_PWR_KILL','IO6':'MGMT_AUX',
+       'IO7':'MGMT_UART_TX','IO8':'MGMT_UART_RX','IO9':'MGMT_SDA','IO10':'MGMT_SCL','IO11':'I2C_PU','IO39':'LED','3V3':'WALTER_3V3','GND':'GND','VIN':'WALTER_VIN'}
+    d.add(n('U'),'TwinOak:DPT_Walter','Walter (on sockets)','TwinOak:walter-socket',w,rest=NC,dnp=True,in_bom=False,
+          fields={'Note':'Hand-fitted: two 1x14 sockets, 2.54 mm, 8.5 mm high (Wurth 61301411821, Multicomp 2212S-14SG-85 or Samtec SSW-114-01-T-S), then the Walter. USB-C end at pin 1 / pin 28','MPN':'DPTechnics Walter'})
+    d.add(n('SW'),'Switch:SW_Push','RESET Walter','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'WALTER_nRST'},lcsc='C2837531')
+    d.add(n('SW'),'Switch:SW_Push','BOOT','TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'WALTER_IO0'},lcsc='C2837531')
     R(d,n('R'),'10k/0603','I2C_PU','MGMT_SDA'); R(d,n('R'),'10k/0603','I2C_PU','MGMT_SCL')
     R(d,n('R'),'1k','LED','LED_A'); d.add(n('D'),'Device:LED','GRN','LED_SMD:LED_0805_2012Metric',{'A':'LED_A','K':'GND'},lcsc='C2297')
-    d.add(n('J'),'Connector_Generic:Conn_01x06','RECOVERY','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left',{'1':'VSYS','2':'ESP_TXD0','3':'ESP_RXD0','4':'ESP_EN','5':'ESP_IO0','6':'GND'},in_bom=False,dnp=True)
-    tp(d,'TP1','ESP_IO3','IO3')
-    usb_c(d,n,'ESP32','VBUS','CC1','CC2','USB_DP','USB_DN','USB_P','USB_N')
-    # ================================================================== modem
-    d.block='Modem GM02S'
-    g={'VBAT':'VSYS','GND':'GND','1V8':'1V8_LTE','RESETN':'LTE_RST','WAKE0':'LTE_WAKE','GPIO12/TXD0':'LTE_TX0','GPIO13/RXD0':'LTE_RX0','RTS0':'LTE_RTS0','GPIO14/CTS0':'LTE_CTS0',
-       'TXD1':'LTE_TX1','RXD1':'LTE_RX1','RTS1':'LTE_RTS1','CTS1':'LTE_CTS1','GPIO15/TXD2':'LTE_TX2','GPIO16/RXD2':'LTE_RX2','GPIO2/PS_STATUS':'LTE_PS_STATUS','RES/FFF_FFH':'LTE_FFF',
-       'JTAG_TMS':'LTE_TMS','JTAG_TDI':'LTE_TDI','JTAG_TDO':'LTE_TDO','JTAG_TCK':'LTE_TCK','JTAG_TRSTN':'LTE_TRSTN','LTE_ANT':'LTE_ANT',
-       'SIM0_VCC':'VSIM','SIM0_RSTN':'SIM_RST','SIM0_CLK':'SIM_CLK','SIM0_IO':'SIM_IO','SIM0_DETECT':'SIM_DETECT'}
-    d.add(n('U'),'TwinOak:GM02S','GM02S','TwinOak:Sequans_GM02S_LGA-120_16.3x17.0mm',g,lcsc='C5749178',rest=NC,fields={'Sourcing':'Not stocked at JLCPCB (12 Dec 2026): buy and consign, e.g. DigiKey GM02S or GM02SP-GP02RBAQRx (pin compatible)'})
-    C(d,n('C'),'100n/0603','VSYS'); C(d,n('C'),'10u','VSYS'); C(d,n('C'),'100n/0603','1V8_LTE')
-    R(d,n('R'),'100k/0603','LTE_WAKE','GND'); R(d,n('R'),'100k/0603','+3V3','LTE_RTS0'); R(d,n('R'),'100k/0603','+1V8','LTE_CTS0')
-    R(d,n('R'),'100k/0603','+3V3','LTE_RTS1'); R(d,n('R'),'100k/0603','+1V8','LTE_CTS1'); R(d,n('R'),'100k/0603','LTE_PS_STATUS','GND'); R(d,n('R'),'100k/0603','LTE_FFF','GND')
-    # the Walter's 0R + two DNP shunts (pi-match footprint) in the feed are left out: the modem pad runs straight to the U.FL
-    d.add(n('J'),'Connector:Conn_Coaxial','LTE ANT (U.FL)','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',{'In':'LTE_ANT','Ext':'GND'},lcsc='C88374')
-    # modem service port (UART1, UART2, 1.8 V reference) as test pads (rev B: on the back behind the modem; rev C: a
-    # row on the front between the modem and the SIM holder). The footprint name is rev B's and stays, so that the
-    # schematic does not change.
-    for t,net,v in [('TP18','LTE_TX1','TX1'),('TP19','LTE_RX1','RX1'),('TP20','LTE_RTS1','RTS1'),('TP21','LTE_CTS1','CTS1'),('TP22','LTE_TX2','TX2'),('TP23','LTE_RX2','RX2'),('TP24','1V8_LTE','1V8')]: tp(d,t,net,v,'TwinOak:TestPoint_Pad_D1.5mm_NoCourtyard')
-    tp(d,'TP2','LTE_PS_STATUS','PS_STATUS'); tp(d,'TP3','LTE_FFF','FFF_FFH'); tp(d,'TP4','LTE_TMS','TMS'); tp(d,'TP5','LTE_TDI','TDI'); tp(d,'TP6','LTE_TDO','TDO'); tp(d,'TP7','LTE_TCK','TCK'); tp(d,'TP8','LTE_TRSTN','TRSTN')
-    d.block='SIM'
-    d.add(n('J'),'TwinOak:NanoSIM_7P_CD','NANO SIM','TwinOak:SIM_Nano_SHOUHAN_7P_H1.37',{'VCC':'VSIM','RST':'SIM_RST','CLK':'SIM_CLK','I/O':'SIM_IO','VPP':NC,'GND':'GND','CD':'SIM_CD','SH':'GND'},lcsc='C7529384')
-    C(d,n('C'),'100n/0603','VSIM'); R(d,n('R'),'4k7/0603','VSIM','SIM_IO'); R(d,n('R'),'100k/0603','SIM_DETECT','GND'); R(d,n('R'),'100k/0603','1V8_LTE','SIM_CD')
-    d.add(n('Q'),'Transistor_FET:Q_PMOS_GSD','SI2301','Package_TO_SOT_SMD:SOT-23',{'G':'SIM_CD','S':'1V8_LTE','D':'SIM_DETECT'},lcsc='C10487')
+    d.add(n('J'),'Connector_Generic:Conn_01x06','RECOVERY','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left',{'1':'WALTER_VIN','2':'WALTER_TX0','3':'WALTER_RX0','4':'WALTER_nRST','5':'WALTER_IO0','6':'GND'},in_bom=False,dnp=True)
     # test points
     d.block='Panel input and master switch'
     for t,net in [('TP9','GND'),('TP10','PANEL_SNS'),('TP11','VCC'),('TP12','VLOAD+'),('TP13','BAT_RAW')]: tp(d,t,net)
     d.block='LoRa rail 3V3_LORA with kill'
     for t,net in [('TP14','3V3_LORA'),('TP15','3V3_AON')]: tp(d,t,net)
-    d.block='ESP32 supply: VSYS, 3.3 V buck-boost and 1.8 V'
-    for t,net in [('TP16','VSYS'),('TP17','+3V3')]: tp(d,t,net)
+    d.block='Walter supply'
+    tp(d,'TP16','WALTER_VIN')
+    d.block='Walter'
+    tp(d,'TP17','WALTER_3V3','3V3 OUT')
     return d
 if __name__=='__main__':
     d=repeater(); nn=d.nets()

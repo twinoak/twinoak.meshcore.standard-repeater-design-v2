@@ -72,7 +72,7 @@ def run(rp,only=()):
         for k in kos:
             if k.get('vias',True) and srect(pt,k['rect'])<dia/2+0.05: return False
         return all(pseg(x,y,e)>=EDGE+dia/2 for e in edges)
-    def graph(net,refs):
+    def graph(net,refs,report=False):
         pads=[p for p in d['pads'] if p['net']==net]; hp=[i for i,p in enumerate(pads) if p['ref'] in refs]
         key=lambda x,y,l:(round(x/0.05),round(y/0.05),l)
         G=collections.defaultdict(list)
@@ -82,10 +82,15 @@ def run(rp,only=()):
             if t['net']!=net: continue
             a=key(t['x1'],t['y1'],t['layer']); b=key(t['x2'],t['y2'],t['layer']); edge(a,b,t['w'],('t',i)); ends+=[(t['x1'],t['y1'],t['layer'],a),(t['x2'],t['y2'],t['layer'],b)]
         for j,v in enumerate(V):
-            if v['net']==net: edge(key(v['x'],v['y'],'F'),key(v['x'],v['y'],'B'),9,('v',j))
+            if v['net']!=net: continue
+            edge(key(v['x'],v['y'],'F'),key(v['x'],v['y'],'B'),9,('v',j))
+            for i,t in enumerate(T):          # a via that stands in the middle of a track, not at its end
+                if t['net']==net and pseg(v['x'],v['y'],t)<0.03 and min(math.hypot(t['x1']-v['x'],t['y1']-v['y']),math.hypot(t['x2']-v['x'],t['y2']-v['y']))>0.03:
+                    for e in (key(t['x1'],t['y1'],t['layer']),key(t['x2'],t['y2'],t['layer'])): edge(key(v['x'],v['y'],t['layer']),e,t['w'],('t',i))
         for i,p in enumerate(pads):
             for x,y,l,k in ends:
                 if l in p['layers'] and p['bbox'][0]-0.03<=x<=p['bbox'][2]+0.03 and p['bbox'][1]-0.03<=y<=p['bbox'][3]+0.03: edge(('pad',i),k,9,None)
+        if report: return G,pads,hp
         if len(hp)<2: return set(),set()
         src=('pad',hp[0]); best={src:(9,None)}; pq=[(-9,0,src)]; c=0       # widest path from one heavy pad to the others
         while pq:
@@ -127,16 +132,19 @@ def run(rp,only=()):
         ont,onv=graph(net,refs)
         for j in sorted(onv):
             v=V[j]
-            at=[i for i in ont if min(math.hypot(T[i]['x1']-v['x'],T[i]['y1']-v['y']),math.hypot(T[i]['x2']-v['x'],T[i]['y2']-v['y']))<0.03]
+            at=[i for i in ont if pseg(v['x'],v['y'],T[i])<0.03]
             f=[i for i in at if T[i]['layer']=='F']; b=[i for i in at if T[i]['layer']=='B']
             if not f or not b or min(T[i]['w'] for i in f+b)<TWIN_MIN_W-1e-9: continue
             if any(u is not v and u['net']==net and math.hypot(u['x']-v['x'],u['y']-v['y'])<1.3 for u in V): continue      # already has a neighbour
             done=False
-            def along(i,dist):
-                """the point this far along the path's tracks on one layer, starting at the via with track i"""
-                x,y=v['x'],v['y']; seen={i}
+            def along(i,dist,end=0):
+                """the point this far along the path's tracks on one layer, starting at the via with track i (towards
+                its first or its second end, when the via stands in the middle of it)"""
+                x,y=v['x'],v['y']; seen={i}; first=True
                 while True:
                     t=T[i]; far=(t['x2'],t['y2']) if math.hypot(t['x1']-x,t['y1']-y)<0.03 else (t['x1'],t['y1'])
+                    if first and end and math.hypot(t['x2']-x,t['y2']-y)>0.03: far=(t['x2'],t['y2'])
+                    first=False
                     L=math.hypot(far[0]-x,far[1]-y)
                     if L>=dist: return (x+(far[0]-x)/L*dist,y+(far[1]-y)/L*dist,t['w'])
                     dist-=L; x,y=far
@@ -144,8 +152,8 @@ def run(rp,only=()):
                     if not nx: return None
                     i=nx[0]; seen.add(i)
             for dist in (TWIN,TWIN+0.2,TWIN+0.4,TWIN+0.7,TWIN+1.0):
-                for carry,other in ((f[0],b[0]),(b[0],f[0])):         # the new via under the path on the layer of 'carry'; a piece of track on the other layer
-                    pt=along(carry,dist)
+                for carry,other,end in [(c,o,e) for c,o in ((f[0],b[0]),(b[0],f[0])) for e in (0,1)]:   # the new via under the path on the layer of 'carry'; a piece of track on the other layer
+                    pt=along(carry,dist,end)
                     if not pt or math.hypot(pt[0]-v['x'],pt[1]-v['y'])<TWIN-0.05: continue
                     x,y=round(pt[0],3),round(pt[1],3)
                     stub=dict(net=net,layer=T[other]['layer'],x1=v['x'],y1=v['y'],x2=x,y2=y,w=min(T[other]['w'],pt[2]))
@@ -163,4 +171,27 @@ def run(rp,only=()):
     if twins: print('   second via at %d layer changes: %s'%(sum(twins.values()),' '.join('%s:%d'%kv for kv in sorted(twins.items()))))
     if single: print('   single via left (no room for a second):',' '.join('%s@%.1f,%.1f'%s for s in single))
     json.dump(r,open(rp,'w')); print('widened',sum(len(c) for c in changed.values()),'track pieces, added',sum(twins.values()),'vias')
+    # ---- report: from the first heavy pad of each net to each of the others along the widest path, the length at each width
+    print('   supply paths (width:length in mm):')
+    for net,refs in nets:
+        G,pads,hp=graph(net,refs,report=True)
+        if len(hp)<2: continue
+        src=('pad',hp[0]); best={src:(9,None)}; pq=[(-9,0,src)]; c=0
+        while pq:
+            nb,_,u=heapq.heappop(pq); nb=-nb
+            if best[u][0]>nb: continue
+            for v,w,i in G[u]:
+                b=min(nb,w)
+                if v not in best or best[v][0]<b: best[v]=(b,(u,w,i)); c+=1; heapq.heappush(pq,(-b,c,v))
+        out=[]
+        for h in hp[1:]:
+            p=pads[h]; u=('pad',h)
+            if u not in best: out.append('%s.%s NOT FOUND'%(p['ref'],p['num'])); continue
+            ws=collections.defaultdict(float); nv=0
+            while best[u][1]:
+                pu,w,i=best[u][1]
+                if i and i[0]=='t': ws[w]+=math.hypot(T[i[1]]['x2']-T[i[1]]['x1'],T[i[1]]['y2']-T[i[1]]['y1'])
+                u=pu
+            out.append('%s.%s %s'%(p['ref'],p['num'],' '.join('%.2f:%.0f'%(w,l) for w,l in sorted(ws.items())) or 'pad to pad'))
+        print('   %-10s from %s.%s to %s'%(net,pads[hp[0]]['ref'],pads[hp[0]]['num'],' | '.join(out)))
 if __name__=='__main__': run(sys.argv[1],set(sys.argv[2:]))

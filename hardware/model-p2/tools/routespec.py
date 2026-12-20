@@ -1,10 +1,8 @@
-"""Copper for the P2 single board: planes and their regions, pours, keep-outs - and, for the router (not used on
-rev C, which is routed by hand), track widths by net and the parts that carry the current."""
+"""Copper for the P2 single board: planes, pours, keep-outs - and, for the router, track widths by net and the parts
+that carry the current. Rev D: all four layers are ground (rev C's VSYS region in inner 2 fed the ESP32 converter and
+the modem; the Walter takes its supply on one pin, by a track)."""
 import boards
 AX,AY=boards.A
-# VSYS in In2 (the rest of In2 is GND): rev B's region under the ESP32 supply and the modem, moved with block A and
-# widened to the fuse column, plus a leg down to the VLOAD+ -> VSYS switch U10 beside the load shunt
-VSYS_P=[(55.0+AX,17.0),(131.5,17.0),(131.5,64.0),(116.0,64.0),(116.0,113.0),(104.0,113.0),(104.0,64.0),(55.0+AX,64.0)]
 def _minus(k):
     """front copper joining the three '-' pads of holder k (x 222.55..227.75) with a tongue to pin 1 of its two FETs"""
     y=boards.BT_Y[k]; q=(44.0,98.5)[k]
@@ -25,25 +23,24 @@ def rep():
     for k in (1,2):
         for i in (1,2,3): w['CELL%d_%d'%(k,i)]=[1.2,0.8]
         w['PFET%d'%k]=[1.0,0.6]; w['B%d-'%k]=dict(heavy=[1.2,0.8,0.5],thin=[0.8,0.5,0.3])
-    w.update({n:[0.5,0.3,0.25] for n in ['LXL1','LXL2','LXE1','LXE2']})
-    w.update({n:[0.4,0.25,0.2] for n in ['3V3_AON','REGN','BTST','HIDRV','LODRV','VREF','VBUS','VBUS_L']})
-    w['+3V3']=dict(heavy=[0.6,0.4,0.25],thin=[0.3,0.2])
-    w.update({n:[0.3,0.2] for n in ['+1V8','1V8_LTE','VSIM']})
-    w['LTE_ANT']=[0.35]
+    w['WALTER_VIN']=dict(heavy=[1.0,0.6,0.4],thin=[0.4,0.25,0.2])
+    w.update({n:[0.5,0.3,0.25] for n in ['LXL1','LXL2']})
+    w.update({n:[0.4,0.25,0.2] for n in ['3V3_AON','REGN','BTST','HIDRV','LODRV','VREF','VBUS_L']})
     heavy={'PANEL_IN':['J1','D1','D2'],'PANEL_RAW':['D2','J2','R1'],'PANEL+':['J2','R1','RS1'],'PANEL_SNS':['RS1','D3'],'VIN':['D3','Q1','C1','C2','C3','C4'],
            'PH':['Q1','Q2','L1'],'SRP':['L1','C9','C10','RS2'],'VCC':['RS2','C12','RS3','RS4'],'VBAT':['F7','RS3'],'BAT+':['J2','R2','F7'],
-           'BAT_RAW':['J3','J2','R2','F1','F2','F3','F4','F5','F6'],'VLOAD+':['RS4','C17','C22','C23','U10'],'3V3_LORA':['U6','C24','C25','C26','U7','C30','C31'],
-           '+3V3':['U11','C40','C41','U13','C45'],'B1-':['BT1','Q3','Q4'],'B2-':['BT2','Q5','Q6']}
+           'BAT_RAW':['J3','J2','R2','F1','F2','F3','F4','F5','F6'],'VLOAD+':['RS4','C17','C22','C23','C35'],'3V3_LORA':['U6','C24','C25','C26','U7','C30','C31'],
+           'WALTER_VIN':['C36','U11'],'B1-':['BT1','Q3','Q4'],'B2-':['BT2','Q5','Q6']}
     # VLOAD+: the converter's input capacitors C22/C23 are the heavy end of the long feed from RS4; U6's own pins hang on
-    # them with a thin piece (a wide track cannot end on a 0.25 mm pin, and the whole feed would be drawn thin).
-    return dict(name='p2-repeater',dir='p2-repeater',widths=w,heavy=heavy,default_width=0.2,first=['LTE_ANT'],via_cost=30,
-        layers={'LTE_ANT':(0,)},
-        planes={'GND':{},'VSYS':dict(incl=[(55.0+AX,17.0,131.5,64.0),(104.0,64.0,116.0,113.0)])},
+    # them with a thin piece (a wide track cannot end on a 0.25 mm pin, and the whole feed would be drawn thin). The same
+    # at the Walter's ideal diode U10: its input capacitor C35 is the heavy end, and on WALTER_VIN the 470 uF C36 and
+    # the Walter's VIN pin are.
+    return dict(name='p2-repeater',dir='p2-repeater',widths=w,heavy=heavy,default_width=0.2,first=[],via_cost=30,
+        layers={},
+        planes={'GND':{}},
         fan_skip=['BT1','BT2'],
-        clusters={'VSYS':[dict(pads=['U11.5','U11.6','U11.8','C38.1','C39.1'],vias=2),dict(pads=['U15.60','U15.62','U15.63','C49.1','C50.1'],vias=3),dict(pads=['U10.3','U10.6','C37.1'],vias=2)],
-                  'GND':[dict(pads=['U11.3','U11.9','U11.11','C38.2','C39.2'],vias=2),dict(pads=['U6.3','U6.9','U6.11'],vias=2)]},
-        fan_heavy={'Q2':1,'C1':1,'C2':1,'C3':1,'C4':1,'C9':1,'C10':1,'C12':1,'C17':2,'D1':1,'Q3':1,'Q4':1,'Q5':1,'Q6':1,'C35':1,'C40':0,'C41':0,'C22':0,'C23':0},
+        clusters={'GND':[dict(pads=['U6.3','U6.9','U6.11'],vias=2)]},
+        fan_heavy={'Q2':1,'C1':1,'C2':1,'C3':1,'C4':1,'C9':1,'C10':1,'C12':1,'C17':2,'D1':1,'Q3':1,'Q4':1,'Q5':1,'Q6':1,'C36':2,'C22':0,'C23':0},
         keepouts=[dict(rect=(15.1+AX,23.8+AY,33.1+AX,36.3+AY),layers=(0,),vias=True,name='under RAK4630')]+_corners()+_bosses(),     # no front pour under the module
-        zones=[('GND','F',None,0),('GND','I1',None,0),('GND','I2',None,0),('VSYS','I2',VSYS_P,1),('GND','B',None,0),('B1-','F',B1M,1),('B2-','F',B2M,1)],
+        zones=[('GND','F',None,0),('GND','I1',None,0),('GND','I2',None,0),('GND','B',None,0),('B1-','F',B1M,1),('B2-','F',B2M,1)],
         time_limit=2700,rounds=16,variants=[dict(via_cost=45),dict(fanout_last=True)])
 SPECS={'rep':rep}

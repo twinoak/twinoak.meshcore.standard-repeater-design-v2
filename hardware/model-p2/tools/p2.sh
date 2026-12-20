@@ -1,6 +1,6 @@
 #!/bin/sh
 # p2.sh rep [nr] : board from the design and boards.py, routing, planes and pours, sheet, DRC.
-# Rev C is routed by the router of rev B (tools/router.py, about ten minutes), with the setting in RVAR below.
+# The board is routed by tools/router.py (rev C about ten minutes, rev D about four), with the setting in RVAR below.
 # After it: prune.py (stubs out, track ends led onto custom pads), widen.py (supply paths widened, second vias).
 # "nr" = no router: the tracks already in p2-repeater.routes.json are put back as they are (after a change that
 #        moves no pad). A connection the router leaves open is repaired with tools/repair.py.

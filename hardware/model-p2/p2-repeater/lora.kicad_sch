@@ -7,10 +7,10 @@
 	(title_block
 		(title "TwinOak Repeater P2 - Telemetry, LoRa rail and RAK4630")
 		(date "2026-12-20")
-		(rev "P2-C")
+		(rev "P2-D")
 		(company "TwinOak")
 		(comment 1 "Single board: charger, telemetry, RAK4630 LoRa,")
-		(comment 2 "ESP32-S3 + GM02S management, optional 1S6P 18650 cells")
+		(comment 2 "Walter (ESP32-S3 + GM02SP) on a socket, optional 1S6P 18650 cells")
 		(comment 3 "P1 + P2 rev A on one board; changes in README.md")
 	)
 	(lib_symbols
@@ -5128,7 +5128,7 @@
 		)
 		(uuid "4eb801e2-7345-5a4f-9a19-fea8d5410357")
 	)
-	(text "Lines between the ESP32 and the RAK4630"
+	(text "Lines between the Walter and the RAK4630"
 		(exclude_from_sim no)
 		(at 113.03 215.9 0)
 		(effects

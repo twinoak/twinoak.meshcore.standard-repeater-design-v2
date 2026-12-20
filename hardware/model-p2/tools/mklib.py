@@ -57,7 +57,7 @@ for sub in sx.find(usb,'symbol'):
 src=open(P1+'/lib/TwinOak.kicad_sym',encoding='utf-8').read().replace('\r\n','\n').rstrip()
 assert src.endswith(')')
 body=src[:-1].rstrip()
-keep_drop=['Platform_interface','Platform_LoRa','Platform_LTE','8-215570-0','DPT_Walter','WiFi_LoRa_32_V3','LM66100','RV-3028-C7']
+keep_drop=['Platform_interface','Platform_LoRa','Platform_LTE','8-215570-0','WiFi_LoRa_32_V3','LM66100','RV-3028-C7']      # DPT_Walter is used again from rev D
 # drop P1-only symbols by parsing
 root=sx.parse(src)
 kept=[s for s in sx.find(root,'symbol') if s[1] not in keep_drop]
@@ -68,7 +68,7 @@ txt+='\n'.join(syms)+'\n'+nm_txt+'\n)\n'
 open(P2+'/lib/TwinOak.kicad_sym','w',encoding='utf-8').write(txt)
 print('symbols kept from P1:',[s[1] for s in kept],'+ GM02S NanoSIM_7P_CD NMOS_SOIC8')
 # ---------------- footprints
-for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650']:
+for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm','BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650','walter-socket']:
     t=open(P1+'/lib/TwinOak.pretty/%s.kicad_mod'%f,encoding='utf-8').read().replace('\r\n','\n')
     if f.startswith('BatteryHolder'):
         # P2: no optional M2.5 screw holes under the holder floor (rev B: they would have landed under the parts on the
@@ -76,6 +76,10 @@ for f in ['RAK4630','SW_Push_Kinghelm_KH-6X6X5H-STM','Texas_RVA0016A_VQFN-16-1EP
         # the four peg holes stay, so the holder still seats either way round
         t=re.sub(r'\t\(pad "" np_thru_hole circle\s*\(at [-0-9.]+ [-0-9.]+\)\s*\(size 3 3\)[^\n]*\n(?:\t\t[^\n]*\n)*?\t\)\n','',t)
         t=t.replace('four 3.0 mm holes under the holder floor holes for optional M2.5 screws','P2: no screw holes under the holder floor')
+    if f=='walter-socket':
+        # rev D: P1's socket footprint as it is (antenna keep-out included); only the 3D models are pointed at the
+        # files that P1's adapter folder really holds, seen from model-p2/p2-repeater
+        t=t.replace('${KIPRJMOD}/footprint/kicad/walter.pretty/','${KIPRJMOD}/../../model-p1/adapter-walter/walter-mcu/footprint/kicad/walter.pretty/')
     open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%f,'w',encoding='utf-8').write(t)
 # test pad without courtyard: rev B's modem service pads sat on the back under the (unfitted) holder BT2, flat under its
 # floor. Rev C has them on the front; the footprint stays because the schematic names it.

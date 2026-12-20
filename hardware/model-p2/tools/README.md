@@ -7,17 +7,18 @@ tool.
 
 They ran on Linux with KiCad 10.0.6 installed in a separate root (`/opt/kc/root`, seen from inside as
 `/`, work directory `/work`). The paths `/opt/kc/root/work` and `/work` are written into several
-scripts and have to be changed to run them elsewhere. `mklib.py` also reads P1's library (`hardware/pcb/lib`),
-including the battery module's holder footprint, which it copies without the M2.5 screw holes.
+scripts and have to be changed to run them elsewhere. `mklib.py` also reads P1's library (`../model-p1/lib`),
+including the battery module's holder footprint, which it copies without the M2.5 screw holes, and (rev D) the
+Walter's symbol and socket footprint.
 
 | Step | Script | Result |
 |---|---|---|
 | 1 | `mklib.py`, `mkfp_esp32.py` | `lib/TwinOak.kicad_sym`, `lib/TwinOak.pretty` |
 | 2 | `build_sch.py` (`gensch2.py`, `gensch.py`, `build_sch_plan.py`, `design.py`, `symlib.py`) | schematic sheets, project file, library tables; exports the netlist and compares it pin by pin, by net name, with `p2_design.py`; runs ERC. `gensch2.py` draws the wired style: each IC is a hub whose small parts hang off its pin lanes, supplies listed in `POWER` (`build_sch_plan.py`) are power symbols, other nets that leave a block get global labels; blocks are shelf-packed and the smallest paper (A3…A0) that fits is chosen. `gensch.py` (the older label-per-pin style) still provides the shared sheet and project writer |
 | 3 | `run_mkboard.py` (`mkboard.py`, `boards.py`) | board with outline (a polygon: the cut corners), footprints, nets, mounting holes, the mechanical footprint of the cavity filter, the reference drawing of the enclosure on `User.Drawings`; `p2-repeater.pads.json` (pads and courtyards, for the checks and the router) |
-| 4 | `router.py rep` (`rcore.c`, `routespec.py`) | `p2-repeater.routes.json`: tracks and vias (about ten minutes) |
+| 4 | `router.py rep` (`rcore.c`, `routespec.py`) | `p2-repeater.routes.json`: tracks and vias (rev C about ten minutes, rev D about four) |
 | 4b | `prune.py <routes.json>` | stubs removed, tracks split where another track of the net ends on them, track ends that stop in the cut corner of a custom-shaped pad led on to the pad's centre |
-| 4c | `widen.py <routes.json>` | supply paths (the paths between the `heavy` parts of a net in `routespec.py`) widened where the clearances allow; a second via where such a path changes layer between tracks of 0.8 mm or more |
+| 4c | `widen.py <routes.json>` | supply paths (the paths between the `heavy` parts of a net in `routespec.py`) widened where the clearances allow; a second via where such a path changes layer between tracks of 0.8 mm or more; prints the width of every supply path |
 | 5 | `finish.py rep` | stored tracks and vias, planes, pours and keep-outs from `routespec.py` in the board, zones filled |
 | 5b | `center.py <board> A3` | sheet size set, board moved to the middle of the sheet (corner at 86, 75 mm); drill/place and grid origin on the board's top-left corner |
 | 6 | `drc.py rep` | KiCad DRC with schematic parity, summary |
@@ -25,11 +26,41 @@ including the battery module's holder footprint, which it copies without the M2.
 
 `p2.sh rep` runs steps 3 to 6; `p2.sh rep nr` leaves out 4 to 4c and puts the stored routes back as they are. Helpers: `chkplace.py` lists
 courtyard overlaps, parts off the board or in a cut corner, parts on the back, parts on mounting holes,
-through-hole pins over a boss of the enclosure and anything in the SIM card's way; `plotplace.py [out.png]`
+through-hole pins over a boss of the enclosure and anything in the SIM card's way or in the space for the
+Walter's USB-C plug; `plotplace.py [out.png]`
 draws the placement with its airwires and lists the longest nets and the two-pin parts that are far from what
 they connect to; `fpsize.py` prints each part's courtyard size; `plotroute.py x0 y0 x1 y1 out.png` draws pads,
 routed tracks and the connections the router could not make in a window of the board. `rcore.c` is compiled with
 `gcc -O2 -shared -fPIC -o rcore.so rcore.c`.
+
+## Rev D (20 December 2026, branch Test-of-using-Walter-in-P2): a Walter on a socket
+
+What changed in the generator, against rev C:
+
+- `p2_design.py`: the blocks "ESP32 supply", "ESP32-S3", "Modem GM02S" and "SIM" are replaced by "Walter supply"
+  (`U10` LM66100 with CE on VOUT, `C35`, `C36` 470 µF 16 V, `C37` 10 nF) and "Walter" (`U11`, the buttons, the
+  I²C pull-ups, the LED, the recovery header): P1's Walter adapter, with the nets P1 gives them (`WALTER_VIN`,
+  `WALTER_nRST`, `WALTER_TX0`, `WALTER_RX0`, `WALTER_IO0`). The lines to the RAK4630 keep rev C's names
+  (`MGMT_…`), so the sheet `lora` did not change apart from one heading.
+- `build_sch_plan.py`: three sheets (`power`, `lora`, `mcu`); `modem` is gone.
+- `mklib.py`: keeps P1's symbol `DPT_Walter` and copies P1's footprint `walter-socket` as it is, aerial keep-out
+  included; only the paths of its 3D models are pointed at the files in
+  `../model-p1/adapter-walter/walter-mcu/footprint/kicad/walter.pretty`. The GM02S, nano-SIM and ESP32 parts are
+  still generated into the library and no longer used.
+- `boards.py`: `WALTER` (centre of the pin rows) and `WALTER_ROT`, `SIM_ZONE` and `USB_ZONE` derived from them;
+  the Walter's parts are placed in board coordinates. Nothing is under the Walter. Block A now holds the radio
+  only; block B lost `U10`, `C37` and `TP16`, which stand at the Walter.
+- `routespec.py`: no VSYS plane any more (all four layers are ground); `WALTER_VIN` has widths and `C36`/`U11` as
+  its heavy ends; VLOAD+ has `C35` (the ideal diode's input capacitor) in place of `U10`.
+- `chkplace.py`: the SIM strip above the Walter and tall parts in front of its USB-C socket.
+- `widen.py`: a via that stands in the middle of a track (not at its end) is now seen as part of the path; on
+  this board the switch node's way to `Q1` goes through such a via and was not found at first. The second-via step
+  tries both directions along such a track, and the step ends with a list of every supply path's widths.
+
+Routing: via cost 60 again (`p2.sh`), everything routed in the first round, 195 s, no repair; via cost 45 the
+same with eleven vias more. The two sheets `power` and `lora` in the repository are not the generator's output but
+the files KiCad saved on 13 December, with the title block and one heading changed in place; `mcu` and the root
+sheet are the generator's.
 
 ## Rev C (20 December 2026)
 
@@ -39,8 +70,8 @@ ESP32, modem) and block B (power). Inside a block the coordinates are rev B's an
 (`A`, `B`), so a part is found where it was on the 120 × 100 mm board; the parts that moved inside a block and
 the holders, fuses, protection and `FL1` are written out with their reasons. `mklib.py` adds the footprint
 `Sysmocom_cf866.5-kt30_Mount` (four M3 holes on 48 × 48 mm, the body as courtyard, a rule area that leaves only a
-pour on the front copper under the body and for 1.5 mm around it). `routespec.py` holds the VSYS region of
-inner 2 and the B1−/B2− areas on the front.
+pour on the front copper under the body and for 1.5 mm around it). `routespec.py` holds the B1−/B2− areas on the
+front (and, until rev D, the VSYS region of inner 2).
 
 **The generator rebuilds `p2-repeater.kicad_pcb` from scratch**, from `boards.py` and the stored routes. Once
 tracks are drawn or moved in KiCad it must not be run on that file again (`finish.py` removes all tracks and
@@ -96,7 +127,7 @@ Environment variables of `router.py`: `RVAR='{"via_cost":30}'` runs one setting 
 ## The router
 
 `router.py` is a grid router written for these boards: 0.05 mm grid, front and back layer, 45-degree
-moves, through vias. Nets with a plane (GND; VSYS on inner 2) are not routed pad to pad: each pad gets a
+moves, through vias. Nets with a plane (GND; on revs B and C also VSYS on inner 2) are not routed pad to pad: each pad gets a
 short track to a via, and groups such as a regulator with its capacitors are first joined on the surface.
 A connection that finds no way is routed across what is in its way; the nets it crossed are taken out and
 routed again, and places that had to give way become more expensive so that the nets spread out.

@@ -7,10 +7,10 @@
 	(title_block
 		(title "TwinOak Repeater P2 - Power: panel, charger, battery")
 		(date "2026-12-20")
-		(rev "P2-C")
+		(rev "P2-D")
 		(company "TwinOak")
 		(comment 1 "Single board: charger, telemetry, RAK4630 LoRa,")
-		(comment 2 "ESP32-S3 + GM02S management, optional 1S6P 18650 cells")
+		(comment 2 "Walter (ESP32-S3 + GM02SP) on a socket, optional 1S6P 18650 cells")
 		(comment 3 "P1 + P2 rev A on one board; changes in README.md")
 	)
 	(lib_symbols

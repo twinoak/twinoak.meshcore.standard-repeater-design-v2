@@ -7,257 +7,33 @@
 	(title_block
 		(title "TwinOak Repeater P2")
 		(date "2026-12-20")
-		(rev "P2-C")
+		(rev "P2-D")
 		(company "TwinOak")
 		(comment 1 "Single board: charger, telemetry, RAK4630 LoRa,")
-		(comment 2 "ESP32-S3 + GM02S management, optional 1S6P 18650 cells")
+		(comment 2 "Walter (ESP32-S3 + GM02SP) on a socket, optional 1S6P 18650 cells")
 		(comment 3 "P1 + P2 rev A on one board; changes in README.md")
 	)
 	(lib_symbols)
-	(text "TwinOak Repeater P2"
-		(exclude_from_sim no)
-		(at 25.4 30.48 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "865b6560-931c-556c-9344-cfdeebbbf982")
+	(text "TwinOak Repeater P2" (exclude_from_sim no) (at 25.4 30.48 0) (effects (font (size 2.5 2.5) (bold yes)) (justify left bottom)) (uuid "865b6560-931c-556c-9344-cfdeebbbf982"))
+	(text "Single board: charger, telemetry, RAK4630 LoRa," (exclude_from_sim no) (at 25.4 38.10 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "b1b68cf1-4194-5382-824c-ec1cb3b06d9d"))
+	(text "Walter (ESP32-S3 + GM02SP) on a socket, optional 1S6P 18650 cells" (exclude_from_sim no) (at 25.4 43.18 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "b3ab0364-960f-572f-ac5a-46f82e796900"))
+	(text "P1 + P2 rev A on one board; changes in README.md" (exclude_from_sim no) (at 25.4 48.26 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "8f4add98-e397-5c50-af87-15f1dffd7051"))
+	(text "Generated from tools/p2_design.py by tools/gensch2.py: parts are joined by wires within each block; supplies are power symbols; nets that leave a block meet by global labels." (exclude_from_sim no) (at 25.4 53.34 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "fb69df18-99a5-55e5-800d-67db35ffa6a7"))
+	(sheet (at 25.40 86.36) (size 66.04 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "74534f0b-8404-5757-b00d-33f5d4622dc0")
+		(property "Sheetname" "Power: panel, charger, battery" (at 25.40 85.66 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "power.kicad_sch" (at 25.40 112.56 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "p2-repeater" (path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5" (page "2"))))
 	)
-	(text "P1 + P2 rev A on one board; changes in README.md"
-		(exclude_from_sim no)
-		(at 25.4 48.26 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "8f4add98-e397-5c50-af87-15f1dffd7051")
+	(sheet (at 106.68 86.36) (size 66.04 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "063bc80e-d534-5fd0-a2be-f918da984191")
+		(property "Sheetname" "Telemetry, LoRa rail and RAK4630" (at 106.68 85.66 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "lora.kicad_sch" (at 106.68 112.56 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "p2-repeater" (path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5" (page "3"))))
 	)
-	(text "Single board: charger, telemetry, RAK4630 LoRa,"
-		(exclude_from_sim no)
-		(at 25.4 38.1 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "b1b68cf1-4194-5382-824c-ec1cb3b06d9d")
+	(sheet (at 187.96 86.36) (size 66.04 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "aa0c69a1-363d-5274-837b-e9e4e723c587")
+		(property "Sheetname" "Management: Walter on a socket" (at 187.96 85.66 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "mcu.kicad_sch" (at 187.96 112.56 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "p2-repeater" (path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5" (page "4"))))
 	)
-	(text "ESP32-S3 + GM02S management, optional 1S6P 18650 cells"
-		(exclude_from_sim no)
-		(at 25.4 43.18 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "b3ab0364-960f-572f-ac5a-46f82e796900")
-	)
-	(text "Generated from tools/p2_design.py by tools/gensch2.py: parts are joined by wires within each block; supplies are power symbols; nets that leave a block meet by global labels."
-		(exclude_from_sim no)
-		(at 25.4 53.34 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "fb69df18-99a5-55e5-800d-67db35ffa6a7")
-	)
-	(sheet
-		(at 106.68 86.36)
-		(size 66.04 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "063bc80e-d534-5fd0-a2be-f918da984191")
-		(property "Sheetname" "Telemetry, LoRa rail and RAK4630"
-			(at 106.68 85.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "lora.kicad_sch"
-			(at 106.68 112.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5"
-					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 127)
-		(size 66.04 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "67d75680-bace-5868-a616-6ac6a2fb9a7c")
-		(property "Sheetname" "Modem GM02S and SIM"
-			(at 25.4 126.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "modem.kicad_sch"
-			(at 25.4 153.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5"
-					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 86.36)
-		(size 66.04 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "74534f0b-8404-5757-b00d-33f5d4622dc0")
-		(property "Sheetname" "Power: panel, charger, battery"
-			(at 25.4 85.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "power.kicad_sch"
-			(at 25.4 112.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5"
-					(page "2")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 187.96 86.36)
-		(size 66.04 25.4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "aa0c69a1-363d-5274-837b-e9e4e723c587")
-		(property "Sheetname" "Management MCU ESP32-S3"
-			(at 187.96 85.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "mcu.kicad_sch"
-			(at 187.96 112.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5"
-					(page "4")
-				)
-			)
-		)
-	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
+	(sheet_instances (path "/" (page "1")))
 	(embedded_fonts no)
 )
