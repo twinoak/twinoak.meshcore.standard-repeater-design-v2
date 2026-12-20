@@ -73,6 +73,20 @@ hdr=[x for x in root if not (isinstance(x,list) and x and x[0]=='symbol')]
 txt='(kicad_symbol_lib\n'+''.join('\t'+sx.dump(x,1)+'\n' for x in hdr[1:])
 txt+=''.join('\t'+sx.dump(s,1)+'\n' for s in kept)
 txt+='\n'.join(syms)+'\n'+nm_txt+'\n)\n'
+# Symbols edited by hand in KiCad's symbol editor (20 Dec 2026: SW_DPDT_Toggle redrawn; BQ24650 copied from KiCad's
+# Battery_Management library and redrawn) are taken from the library as it stands, not built here, so that running
+# this script does not undo the edits. A symbol listed here and missing from the library is an error.
+HAND_EDITED=['SW_DPDT_Toggle','BQ24650']
+def _block(t,name):
+    m=re.search(r'\n\t\(symbol "%s"\n'%re.escape(name),t)
+    if not m: return None
+    e=t.index('\n\t)\n',m.start()+1)+4; return m.start()+1,e
+_old=open(P2+'/lib/TwinOak.kicad_sym',encoding='utf-8').read().replace('\r\n','\n') if os.path.exists(P2+'/lib/TwinOak.kicad_sym') else ''
+for _n in HAND_EDITED:
+    _o=_block(_old,_n); assert _o,('hand-edited symbol missing from lib/TwinOak.kicad_sym',_n)
+    _b=_old[_o[0]:_o[1]]; _p=_block(txt,_n)
+    if _p: txt=txt[:_p[0]]+_b+txt[_p[1]:]
+    else: _e=txt.rindex('\n)'); txt=txt[:_e+1]+_b+txt[_e+1:]
 open(P2+'/lib/TwinOak.kicad_sym','w',encoding='utf-8').write(txt)
 print('symbols kept from P1:',[s[1] for s in kept],'+ GM02S NanoSIM_7P_CD NMOS_SOIC8')
 # ---------------- footprints

@@ -62,6 +62,7 @@ scripts, which change what they are told to and nothing else:
 | `updatesym.py <sheet> <out> REF …` | Brings named symbols of a saved sheet up to `p2_design.py`: value, footprint, fields. A new field `Function` is shown one line beyond the value; other new fields are hidden. Byte for byte. |
 | `sheetedit.py replace <sheet> <out> OLD NEW LIB_ID DX DY` | Puts another symbol in the place of `OLD`, moved by DX, DY, as `NEW`; its pins must land on `OLD`'s pins (or on nothing). Adds it to the sheet's library cache. |
 | `sheetedit.py remove <sheet> <out> REF …` | Takes symbols out, with the wires, power symbols, labels and junctions that then lead nowhere; stops if more would go than a removed part can explain. |
+| `silkrefs.py <board>` | One rule for all parts' texts: the designator on F.Silkscreen (0.8 mm / 0.15 mm, upright, beside the part, clear of pads, holes, other silkscreen, the board edge and other parts' bodies), one `${REFERENCE}` and the value (or `Function`) on F.Fab. Designators already clear on the silkscreen stay where they are. Needs shapely on the host. |
 | `addholes.py <board>` | Puts on the board the holes of `boards.py` it does not have yet (`H11`…), on their net; never moves a hole. |
 | `placeparts.py <board> [--remove REF …] [--drop-text TEXT …] [--add REF …] [--texts]` | Takes parts off (and the tracks and vias that then lead nowhere), takes silkscreen texts off, puts new parts on at `boards.py`'s place with nets and fields, and `boards.py`'s new texts. Not routed. |
 

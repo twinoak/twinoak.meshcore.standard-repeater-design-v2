@@ -98,7 +98,7 @@ def repeater():
     d.add(n('D'),'Device:D_Schottky','SS54','Diode_SMD:D_SMA',{'A':'PANEL_SNS','K':'VIN'},lcsc='C22452')
     R(d,n('R'),'100k','PANEL_SNS','GND')
     d.block='MPPT charger BQ24650 (1S Li-ion, 4.20 V, 2 A)'
-    d.add(n('U'),'Battery_Management:BQ24650','BQ24650RVA','TwinOak:Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm',
+    d.add(n('U'),'TwinOak:BQ24650','BQ24650RVA','TwinOak:Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm',
         {'VCC':'VIN','MPPSET':'MPPSET','STAT1':'STAT1','TS':'TS','STAT2':'STAT2','VREF':'VREF','TERM_EN':'VREF','VFB':'VFB','SRN':'VCC','SRP':'SRP','GND':'GND','REGN':'REGN','LODRV':'LODRV','PH':'PH','HIDRV':'HIDRV','BTST':'BTST'},lcsc='C53712',fields={'FT Rotation Offset':'-90'})
     C(d,n('C'),'10u 50V','VIN'); C(d,n('C'),'10u 50V','VIN'); C(d,n('C'),'100n','VIN'); C(d,n('C'),'1u','VIN')
     R(d,n('R'),'499k 1%','VIN','MPPSET'); R(d,n('R'),'36k 1%','MPPSET','GND')

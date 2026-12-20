@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "P2-B"
+      "sch_revision": "P2-C"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -649,7 +649,7 @@
         "uuid": "1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR1014-1017,#PWR1019,#PWR1021-1025,#PWR1029-1030,#PWR1037,#PWR1043-1044,#PWR1051,C1-4,C9-11,C13-16,RS1-2,F2,F6,TP13,R10",
     "variants": []
   },
   "sheets": [
