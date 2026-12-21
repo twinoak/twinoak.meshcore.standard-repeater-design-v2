@@ -1209,6 +1209,148 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:NetTie_2"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "NT"
+				(at 0 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "NetTie_2"
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Net tie, 2 pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "net tie short"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Net*Tie*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "NetTie_2_0_1"
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "NetTie_2_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:Polyfuse"
 			(pin_numbers
 				(hide yes)
@@ -4061,148 +4203,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:NetTie_2"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "NT"
-				(at 0 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "NetTie_2"
-				(at 0 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Net tie, 2 pins"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "net tie short"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Net*Tie*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "NetTie_2_0_1"
-				(polyline
-					(pts
-						(xy -1.27 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "NetTie_2_1_1"
-				(pin passive line
-					(at -2.54 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 0 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "Panel input and master switch"
 		(exclude_from_sim no)
@@ -4271,6 +4271,18 @@
 		(uuid "0ec85275-d661-4aea-9b16-38c66fcd2679")
 	)
 	(junction
+		(at 227.33 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "122f5d67-ad55-5f43-825c-509cd0d094f3")
+	)
+	(junction
+		(at 152.4 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "17169d1e-f8f0-5a07-b28c-739a4096fbbf")
+	)
+	(junction
 		(at 69.85 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4293,6 +4305,24 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1e295c93-6152-441a-8e04-21b17339e1e1")
+	)
+	(junction
+		(at 144.78 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "229f063f-3922-5263-8967-ceb48e0b2824")
+	)
+	(junction
+		(at 209.55 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "250e4bce-011a-5440-961b-7a452e092c11")
+	)
+	(junction
+		(at 214.63 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "28921eb3-91f2-5d59-95ce-a88011cd4f5c")
 	)
 	(junction
 		(at 261.62 212.09)
@@ -4367,6 +4397,12 @@
 		(uuid "5a5bea0f-2f66-4e33-8b38-92e95f55c96a")
 	)
 	(junction
+		(at 201.93 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "60e28909-250b-5239-9900-ff2f34327155")
+	)
+	(junction
 		(at 346.71 138.43)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4383,6 +4419,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6ab6a0bb-9dd9-46d6-8e43-273c0f4f32c8")
+	)
+	(junction
+		(at 232.41 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "739e3c03-7ed6-56a2-8c69-dab458a1bcf5")
 	)
 	(junction
 		(at 212.09 52.07)
@@ -4445,6 +4487,12 @@
 		(uuid "9d881b22-3449-4465-b123-e5c12c9f9479")
 	)
 	(junction
+		(at 144.78 199.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a1185708-ffe7-580e-acbc-54420f73a2ca")
+	)
+	(junction
 		(at 300.99 153.67)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4469,6 +4517,12 @@
 		(uuid "ac1ceab5-c9b8-501b-a80c-35b49c9d0c13")
 	)
 	(junction
+		(at 137.16 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ad3415df-736d-5e03-8e62-25459e1e956a")
+	)
+	(junction
 		(at 93.98 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4485,6 +4539,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b3021c60-6ef0-41fb-bb06-2d27cbbe0f23")
+	)
+	(junction
+		(at 219.71 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b57e5b8d-9451-5361-8744-ba15e960f177")
 	)
 	(junction
 		(at 137.16 99.06)
@@ -4607,6 +4667,12 @@
 		(uuid "ee7eeb31-d407-4dcb-8740-8abf7343657e")
 	)
 	(junction
+		(at 152.4 199.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f68fdfd2-ddf6-5bc7-8d80-9db2e40b424a")
+	)
+	(junction
 		(at 248.92 176.53)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4651,6 +4717,16 @@
 			(type default)
 		)
 		(uuid "064a1b74-207b-5735-888c-88e3462e1bd5")
+	)
+	(wire
+		(pts
+			(xy 201.93 57.15) (xy 201.93 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0654e6c1-7a7e-5455-bccc-e8d6d0039297")
 	)
 	(wire
 		(pts
@@ -4974,6 +5050,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 90.17) (xy 137.16 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d04faa1-d796-543b-8781-1355b8d65634")
+	)
+	(wire
+		(pts
 			(xy 250.19 146.05) (xy 250.19 153.67)
 		)
 		(stroke
@@ -5061,16 +5147,6 @@
 			(type default)
 		)
 		(uuid "3b6beb22-a705-4690-91e0-e5be6131ad8c")
-	)
-	(wire
-		(pts
-			(xy 156.21 184.15) (xy 172.72 184.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d38391c-cc5e-4ef8-8449-c062f41f599a")
 	)
 	(wire
 		(pts
@@ -5214,6 +5290,46 @@
 	)
 	(wire
 		(pts
+			(xy 232.41 52.07) (xy 245.11 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58e32d92-194f-5e69-a8d6-bf8e8ca9d322")
+	)
+	(wire
+		(pts
+			(xy 214.63 52.07) (xy 217.17 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b1eae15-c69e-58ff-b8ac-11ff4cd53a63")
+	)
+	(wire
+		(pts
+			(xy 219.71 57.15) (xy 219.71 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b220213-8a96-5200-a479-b724e930148c")
+	)
+	(wire
+		(pts
+			(xy 125.73 90.17) (xy 137.16 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d6116f4-639c-587c-b6b2-f1c986861474")
+	)
+	(wire
+		(pts
 			(xy 66.04 184.15) (xy 69.85 184.15)
 		)
 		(stroke
@@ -5251,6 +5367,16 @@
 			(type default)
 		)
 		(uuid "600dd112-6397-4c14-98da-d71764e9ecc2")
+	)
+	(wire
+		(pts
+			(xy 209.55 57.15) (xy 209.55 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "603eac66-3a18-5d1b-be61-71e94b62fa52")
 	)
 	(wire
 		(pts
@@ -5464,6 +5590,26 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 99.06) (xy 142.24 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "713a5b1b-ec6f-5a5c-a913-441b00d50735")
+	)
+	(wire
+		(pts
+			(xy 212.09 52.07) (xy 214.63 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73039c42-cbc6-56f5-b3bf-47e4fc42d5ea")
+	)
+	(wire
+		(pts
 			(xy 374.65 205.74) (xy 372.11 205.74)
 		)
 		(stroke
@@ -5521,6 +5667,16 @@
 			(type default)
 		)
 		(uuid "822db143-d6df-4792-ac70-e0eb94b6d04a")
+	)
+	(wire
+		(pts
+			(xy 227.33 57.15) (xy 227.33 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "858b66b1-9031-500b-a25b-0c62f9b50a14")
 	)
 	(wire
 		(pts
@@ -5714,6 +5870,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 52.07) (xy 232.41 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e7d60da-b0f8-54e9-82bf-74e54ff7d8e9")
+	)
+	(wire
+		(pts
 			(xy 300.99 118.11) (xy 300.99 120.65)
 		)
 		(stroke
@@ -5771,16 +5937,6 @@
 			(type default)
 		)
 		(uuid "a3f9ed27-3932-4188-bc52-a3406c636de7")
-	)
-	(wire
-		(pts
-			(xy 140.97 199.39) (xy 144.78 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a43f95cb-a8f7-4157-9060-4198f1586e29")
 	)
 	(wire
 		(pts
@@ -5884,6 +6040,16 @@
 	)
 	(wire
 		(pts
+			(xy 125.73 99.06) (xy 137.16 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b422da6e-4b4b-5d96-b238-66e50a36c6ca")
+	)
+	(wire
+		(pts
 			(xy 243.84 212.09) (xy 248.92 212.09)
 		)
 		(stroke
@@ -5961,6 +6127,16 @@
 			(type default)
 		)
 		(uuid "bf506e81-5f14-4b19-b4d7-4f9cf7a2757c")
+	)
+	(wire
+		(pts
+			(xy 137.16 90.17) (xy 142.24 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c033eb73-decf-56be-a8b3-e15c3e33bb67")
 	)
 	(wire
 		(pts
@@ -6304,7 +6480,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 184.15) (xy 156.21 184.15)
+			(xy 152.4 184.15) (xy 172.72 184.15)
 		)
 		(stroke
 			(width 0)
@@ -6344,7 +6520,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 199.39) (xy 140.97 199.39)
+			(xy 135.89 199.39) (xy 144.78 199.39)
 		)
 		(stroke
 			(width 0)
@@ -6392,6 +6568,54 @@
 		)
 		(uuid "fdde6840-7fe8-41ba-acd2-30e37632b629")
 	)
+	(global_label "SENSE_BAT_N"
+		(shape passive)
+		(at 144.78 204.47 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "27b4398d-5b01-5d02-9c70-692238855642")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SENSE_CHG_P"
+		(shape input)
+		(at 142.24 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "39a97ce3-b04c-50c8-8ee8-4fa0b9f7aea4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.24 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "B2-"
 		(shape passive)
 		(at 41.91 273.05 270)
@@ -6405,6 +6629,30 @@
 		(uuid "65989054-5a9e-537c-86be-b0ba02f10c1b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 41.91 278.9758 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SENSE_LOAD_N"
+		(shape passive)
+		(at 227.33 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "729effac-aab5-5bfb-ae5c-92aacde617d0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 227.33 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6437,6 +6685,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "SENSE_PANEL_N"
+		(shape passive)
+		(at 152.4 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78542d98-9891-5f5a-89b4-7b780d6f5097")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -6488,6 +6760,30 @@
 			)
 		)
 	)
+	(global_label "SENSE_CHG_N"
+		(shape input)
+		(at 142.24 99.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a4ce2b55-b53e-5233-98c6-2b2585025248")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.24 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "B2-"
 		(shape passive)
 		(at 243.84 212.09 180)
@@ -6512,6 +6808,78 @@
 			)
 		)
 	)
+	(global_label "SENSE_CHG_N"
+		(shape passive)
+		(at 209.55 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bae3e5ef-e06a-5dbc-8aa4-dab657d70f8f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SENSE_BAT_P"
+		(shape passive)
+		(at 152.4 204.47 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c0860fa4-73e7-5d1d-9349-7b7ff44bb285")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SENSE_LOAD_P"
+		(shape passive)
+		(at 219.71 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d0185a78-0bdc-509c-a2e0-2990402b6c06")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 219.71 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "B1-"
 		(shape passive)
 		(at 245.11 153.67 180)
@@ -6525,6 +6893,54 @@
 		(uuid "d61c256b-b7ad-420d-9bf3-569427ca18d4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 239.1842 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SENSE_PANEL_P"
+		(shape passive)
+		(at 144.78 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e13b71a7-12b9-5c91-a7db-24e29f75b493")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "SENSE_CHG_P"
+		(shape passive)
+		(at 201.93 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ec5f5a58-68a8-5cf5-800b-6901bb37be20")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 201.93 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6931,6 +7347,88 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#FLG202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 209.55 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0a1d8303-47cb-52cd-9c3a-c397982e48b3")
+		(property "Reference" "NT4"
+			(at 210.82 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa0db7fe-f153-5986-8723-c7a410d34583")
+		)
+		(pin "2"
+			(uuid "c6313d8f-961f-5713-a641-5ea719ee0b49")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT4")
 					(unit 1)
 				)
 			)
@@ -8200,6 +8698,88 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#FLG0506")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 201.93 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "25569eb2-6bc5-5f77-9575-f93247868cfa")
+		(property "Reference" "NT3"
+			(at 203.2 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3dbf41d-e67e-5d02-a64f-7b9beec32183")
+		)
+		(pin "2"
+			(uuid "2386392e-1edb-5f52-8069-2b0d8a351ced")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT3")
 					(unit 1)
 				)
 			)
@@ -11005,6 +11585,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 227.33 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6540e610-9c21-547e-874b-f6a1677d794b")
+		(property "Reference" "NT8"
+			(at 228.6 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8b81b3c-9b89-5a86-8f72-33730c25d5ed")
+		)
+		(pin "2"
+			(uuid "0cbf9c4b-39d1-59f2-8cb1-a77a0359c0cc")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 130.81 74.93 0)
 		(unit 1)
@@ -11896,6 +12558,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 144.78 201.93 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "73fc7f6e-ab96-536e-b359-d0d510d83771")
+		(property "Reference" "NT6"
+			(at 146.05 201.93 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4619626d-7e4b-5961-a18b-1d783695b1c6")
+		)
+		(pin "2"
+			(uuid "996f8eea-b270-5f47-9831-b739623ad426")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VCC")
 		(at 140.97 181.61 0)
 		(unit 1)
@@ -12708,6 +13452,88 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#PWR04049")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 219.71 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "8902e3c2-f5e9-5fa8-8f49-2cd328c2396b")
+		(property "Reference" "NT7"
+			(at 220.98 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3ce7664-f839-5c2c-8bbd-31001f0fc603")
+		)
+		(pin "2"
+			(uuid "ab7846bf-2764-5660-b2ff-ebcbd05efb8b")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT7")
 					(unit 1)
 				)
 			)
@@ -15749,6 +16575,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 152.4 201.93 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "cf7c38ad-e983-585e-8390-4c0292003bd3")
+		(property "Reference" "NT5"
+			(at 153.67 201.93 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c037093b-462a-5def-bd82-bb19234a38b2")
+		)
+		(pin "2"
+			(uuid "aa5b1b0f-e9d0-5b0f-a810-29a0d9225a11")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 148.59 199.39 270)
 		(unit 1)
@@ -16924,6 +17832,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 144.78 181.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "eaac4524-6214-5591-a2d1-b27df080f471")
+		(property "Reference" "NT1"
+			(at 146.05 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2bf9d789-f3db-5bf0-b5fb-f505100817ad")
+		)
+		(pin "2"
+			(uuid "557fedbb-a19c-5c36-902a-81bb0d7e331a")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 130.81 71.12 0)
 		(unit 1)
@@ -17487,6 +18477,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 152.4 181.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f75c6aa5-0937-507b-9f3d-c359faa90854")
+		(property "Reference" "NT2"
+			(at 153.67 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ff691964-ebdc-5c9c-a7db-93af69c9405f")
+		)
+		(pin "2"
+			(uuid "316795b5-f65f-59b2-b99d-7841f1d7204e")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 148.59 184.15 90)
 		(mirror x)
@@ -18008,1097 +19080,5 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 144.78 181.61 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "eaac4524-6214-5591-a2d1-b27df080f471")
-		(property "Reference" "NT1"
-			(at 146.05 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 144.78 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 144.78 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 144.78 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2bf9d789-f3db-5bf0-b5fb-f505100817ad")
-		)
-		(pin "2"
-			(uuid "557fedbb-a19c-5c36-902a-81bb0d7e331a")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 144.78 184.15)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "229f063f-3922-5263-8967-ceb48e0b2824")
-	)
-	(global_label "SENSE_PANEL_P"
-		(shape passive)
-		(at 144.78 179.07 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e13b71a7-12b9-5c91-a7db-24e29f75b493")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 152.4 181.61 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "f75c6aa5-0937-507b-9f3d-c359faa90854")
-		(property "Reference" "NT2"
-			(at 153.67 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 152.4 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 152.4 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 152.4 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ff691964-ebdc-5c9c-a7db-93af69c9405f")
-		)
-		(pin "2"
-			(uuid "316795b5-f65f-59b2-b99d-7841f1d7204e")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 152.4 184.15)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "17169d1e-f8f0-5a07-b28c-739a4096fbbf")
-	)
-	(global_label "SENSE_PANEL_N"
-		(shape passive)
-		(at 152.4 179.07 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "78542d98-9891-5f5a-89b4-7b780d6f5097")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 201.93 54.61 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "25569eb2-6bc5-5f77-9575-f93247868cfa")
-		(property "Reference" "NT3"
-			(at 203.2 54.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 201.93 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 201.93 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 201.93 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3dbf41d-e67e-5d02-a64f-7b9beec32183")
-		)
-		(pin "2"
-			(uuid "2386392e-1edb-5f52-8069-2b0d8a351ced")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 201.93 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "60e28909-250b-5239-9900-ff2f34327155")
-	)
-	(wire
-		(pts
-			(xy 201.93 57.15) (xy 201.93 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0654e6c1-7a7e-5455-bccc-e8d6d0039297")
-	)
-	(global_label "SENSE_CHG_P"
-		(shape passive)
-		(at 201.93 59.69 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ec5f5a58-68a8-5cf5-800b-6901bb37be20")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 201.93 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 209.55 54.61 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0a1d8303-47cb-52cd-9c3a-c397982e48b3")
-		(property "Reference" "NT4"
-			(at 210.82 54.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 209.55 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 209.55 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 209.55 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 209.55 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fa0db7fe-f153-5986-8723-c7a410d34583")
-		)
-		(pin "2"
-			(uuid "c6313d8f-961f-5713-a641-5ea719ee0b49")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 209.55 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "250e4bce-011a-5440-961b-7a452e092c11")
-	)
-	(wire
-		(pts
-			(xy 209.55 57.15) (xy 209.55 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "603eac66-3a18-5d1b-be61-71e94b62fa52")
-	)
-	(global_label "SENSE_CHG_N"
-		(shape passive)
-		(at 209.55 59.69 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bae3e5ef-e06a-5dbc-8aa4-dab657d70f8f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 209.55 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 152.4 201.93 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "cf7c38ad-e983-585e-8390-4c0292003bd3")
-		(property "Reference" "NT5"
-			(at 153.67 201.93 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 152.4 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 152.4 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 152.4 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c037093b-462a-5def-bd82-bb19234a38b2")
-		)
-		(pin "2"
-			(uuid "aa5b1b0f-e9d0-5b0f-a810-29a0d9225a11")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 152.4 199.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f68fdfd2-ddf6-5bc7-8d80-9db2e40b424a")
-	)
-	(global_label "SENSE_BAT_P"
-		(shape passive)
-		(at 152.4 204.47 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c0860fa4-73e7-5d1d-9349-7b7ff44bb285")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4 204.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 144.78 201.93 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "73fc7f6e-ab96-536e-b359-d0d510d83771")
-		(property "Reference" "NT6"
-			(at 146.05 201.93 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 144.78 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 144.78 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 144.78 201.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4619626d-7e4b-5961-a18b-1d783695b1c6")
-		)
-		(pin "2"
-			(uuid "996f8eea-b270-5f47-9831-b739623ad426")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 144.78 199.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a1185708-ffe7-580e-acbc-54420f73a2ca")
-	)
-	(global_label "SENSE_BAT_N"
-		(shape passive)
-		(at 144.78 204.47 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "27b4398d-5b01-5d02-9c70-692238855642")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 204.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 219.71 54.61 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "8902e3c2-f5e9-5fa8-8f49-2cd328c2396b")
-		(property "Reference" "NT7"
-			(at 220.98 54.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 219.71 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 219.71 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 219.71 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 219.71 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b3ce7664-f839-5c2c-8bbd-31001f0fc603")
-		)
-		(pin "2"
-			(uuid "ab7846bf-2764-5660-b2ff-ebcbd05efb8b")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 219.71 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b57e5b8d-9451-5361-8744-ba15e960f177")
-	)
-	(wire
-		(pts
-			(xy 219.71 57.15) (xy 219.71 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b220213-8a96-5200-a479-b724e930148c")
-	)
-	(global_label "SENSE_LOAD_P"
-		(shape passive)
-		(at 219.71 59.69 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d0185a78-0bdc-509c-a2e0-2990402b6c06")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 219.71 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 227.33 54.61 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "6540e610-9c21-547e-874b-f6a1677d794b")
-		(property "Reference" "NT8"
-			(at 228.6 54.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 227.33 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 227.33 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 227.33 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
-			(at 227.33 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d8b81b3c-9b89-5a86-8f72-33730c25d5ed")
-		)
-		(pin "2"
-			(uuid "0cbf9c4b-39d1-59f2-8cb1-a77a0359c0cc")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "NT8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 227.33 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "122f5d67-ad55-5f43-825c-509cd0d094f3")
-	)
-	(wire
-		(pts
-			(xy 227.33 57.15) (xy 227.33 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "858b66b1-9031-500b-a25b-0c62f9b50a14")
-	)
-	(global_label "SENSE_LOAD_N"
-		(shape passive)
-		(at 227.33 59.69 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "729effac-aab5-5bfb-ae5c-92aacde617d0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 227.33 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 125.73 90.17) (xy 137.16 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d6116f4-639c-587c-b6b2-f1c986861474")
-	)
-	(wire
-		(pts
-			(xy 137.16 90.17) (xy 137.16 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d04faa1-d796-543b-8781-1355b8d65634")
-	)
-	(wire
-		(pts
-			(xy 137.16 90.17) (xy 142.24 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c033eb73-decf-56be-a8b3-e15c3e33bb67")
-	)
-	(junction
-		(at 137.16 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ad3415df-736d-5e03-8e62-25459e1e956a")
-	)
-	(global_label "SENSE_CHG_P"
-		(shape input)
-		(at 142.24 90.17 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "39a97ce3-b04c-50c8-8ee8-4fa0b9f7aea4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 137.16 99.06) (xy 142.24 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "713a5b1b-ec6f-5a5c-a913-441b00d50735")
-	)
-	(global_label "SENSE_CHG_N"
-		(shape input)
-		(at 142.24 99.06 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a4ce2b55-b53e-5233-98c6-2b2585025248")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 125.73 99.06) (xy 137.16 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b422da6e-4b4b-5d96-b238-66e50a36c6ca")
-	)
-	(wire
-		(pts
-			(xy 212.09 52.07) (xy 214.63 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73039c42-cbc6-56f5-b3bf-47e4fc42d5ea")
-	)
-	(wire
-		(pts
-			(xy 214.63 52.07) (xy 217.17 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b1eae15-c69e-58ff-b8ac-11ff4cd53a63")
-	)
-	(junction
-		(at 214.63 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "28921eb3-91f2-5d59-95ce-a88011cd4f5c")
-	)
-	(wire
-		(pts
-			(xy 229.87 52.07) (xy 232.41 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e7d60da-b0f8-54e9-82bf-74e54ff7d8e9")
-	)
-	(wire
-		(pts
-			(xy 232.41 52.07) (xy 245.11 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58e32d92-194f-5e69-a8d6-bf8e8ca9d322")
-	)
-	(junction
-		(at 232.41 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "739e3c03-7ed6-56a2-8c69-dab458a1bcf5")
 	)
 )

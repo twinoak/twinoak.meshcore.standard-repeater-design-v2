@@ -14340,7 +14340,7 @@
 		(dnp no)
 		(uuid "ef0395dd-1c23-5c15-8f3f-82bcba8f8c2b")
 		(property "Reference" "U15"
-			(at 209.55 125.51 0)
+			(at 221.996 144.526 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14351,7 +14351,7 @@
 			)
 		)
 		(property "Value" "GM02S"
-			(at 209.55 127.51 0)
+			(at 221.996 147.066 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
