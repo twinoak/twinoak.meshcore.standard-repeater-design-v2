@@ -6593,7 +6593,7 @@
 		)
 	)
 	(global_label "SENSE_CHG_P"
-		(shape input)
+		(shape passive)
 		(at 142.24 90.17 0)
 		(fields_autoplaced yes)
 		(effects
@@ -6761,7 +6761,7 @@
 		)
 	)
 	(global_label "SENSE_CHG_N"
-		(shape input)
+		(shape passive)
 		(at 142.24 99.06 0)
 		(fields_autoplaced yes)
 		(effects

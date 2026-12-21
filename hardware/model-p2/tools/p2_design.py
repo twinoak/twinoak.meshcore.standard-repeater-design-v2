@@ -10,11 +10,13 @@ three-board P2 (rev A, git history) joined, with these changes:
   a 3 A PTC per cell), in parallel with the external battery connector;
 - the master switch is no longer on the board (it does not fit beside the holders): J2 takes an external DPDT switch,
   and two 0R links close the circuit when no switch is used;
-- the modem service header is replaced by test pads TP18-TP24 on the back, behind the modem;
+- the modem service header is replaced by test pads TP18-TP24 on the back, behind the modem (21 Dec 2026: by the
+  not-fitted 2.54 mm headers J12 LTE UART and J13 LTE JTAG);
 - no NTC connector: the charger's NTC RT1 is fitted on the board (front, between the holders);
 - the battery wire pads W1, the modem's DNP reset capacitor, the 0R/DNP pi footprint in the LTE feed and the
   DNP 'SIM present' link are left out (12 Dec 2026);
-- an I2C expansion connector (Qwiic / STEMMA QT) and a 2.54 mm footprint beside it;
+- an I2C expansion connector (Qwiic / STEMMA QT) and a 2.54 mm footprint beside it (21 Dec 2026: Qwiic removed,
+  J7 is a through-hole 2.54 mm header, not fitted);
 - USB-C receptacles are vertical and fully through-hole: HRO TYPE-C-31-D-16B (10 mm high), made for 1.6 mm boards;
 - the bulk capacitor on VLOAD+ is a 6.3 x 7.7 mm polymer part (was 8 x 10.5 mm electrolytic).
 
@@ -157,8 +159,10 @@ def repeater():
     d.block='Environment sensor and I2C expansion'
     d.add(n('U'),'Sensor_Humidity:SHT4x','SHT40-AD1B','Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad',{'VDD':'3V3_LORA','VSS':'GND','SDA':'I2C_SDA','SCL':'I2C_SCL'},lcsc='C2909890')
     C(d,n('C'),'100n/0603','3V3_LORA')
-    d.add(n('J'),'Connector_Generic:Conn_01x04','I2C (Qwiic)','Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal',{'1':'GND','2':'3V3_LORA','3':'I2C_SDA','4':'I2C_SCL'},lcsc='C160404')
-    d.add(n('J'),'Connector_Generic:Conn_01x04','I2C 2.54','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left',{'1':'GND','2':'3V3_LORA','3':'I2C_SDA','4':'I2C_SCL'},in_bom=False,dnp=True)
+    n('J')      # J6 was the Qwiic I2C connector; removed 21 Dec 2026, J7 (2.54 mm through-hole, not fitted) is the I2C header
+    d.add(n('J'),'Connector_Generic:Conn_01x04','I2C 2.54','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',{'1':'GND','2':'3V3_LORA','3':'I2C_SDA','4':'I2C_SCL'},in_bom=False,dnp=True)
+    # SWD to the nRF52 for a J-Link, on the RAK side of the series resistors (21 Dec 2026; not fitted)
+    d.add('J14','Connector_Generic:Conn_01x05','nRF SWD','Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical',{'1':'3V3_LORA','2':'LORA_SWDIO','3':'LORA_SWDCLK','4':'LORA_nRESET','5':'GND'},in_bom=False,dnp=True)
     d.block='Lines between the ESP32 and the RAK4630'
     R(d,n('R'),'2k2','MGMT_nRESET','LORA_nRESET'); R(d,n('R'),'470R','MGMT_SWDCLK','LORA_SWDCLK'); R(d,n('R'),'470R','MGMT_SWDIO','LORA_SWDIO')
     R(d,n('R'),'470R','MGMT_UART_TX','LORA_UART_RX'); R(d,n('R'),'470R','LORA_UART_TX','MGMT_UART_RX')
@@ -183,7 +187,7 @@ def repeater():
     R(d,n('R'),'10k/0603','+3V3','ESP_IO0'); d.add(n('SW'),'Switch:SW_Push',BUTTON,'TwinOak:SW_Push_Kinghelm_KH-6X6X5H-STM',{'1':'GND','2':'ESP_IO0'},lcsc='C2837531',fields={'Function':'BOOT'})
     R(d,n('R'),'10k/0603','I2C_PU','MGMT_SDA'); R(d,n('R'),'10k/0603','I2C_PU','MGMT_SCL')
     R(d,n('R'),'1k','LED','LED_A'); d.add(n('D'),'Device:LED','GRN','LED_SMD:LED_0805_2012Metric',{'A':'LED_A','K':'GND'},lcsc='C2297')
-    d.add(n('J'),'Connector_Generic:Conn_01x06','RECOVERY','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left',{'1':'VSYS','2':'ESP_TXD0','3':'ESP_RXD0','4':'ESP_EN','5':'ESP_IO0','6':'GND'},in_bom=False,dnp=True)
+    d.add(n('J'),'Connector_Generic:Conn_01x06','RECOVERY','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical',{'1':'VSYS','2':'ESP_TXD0','3':'ESP_RXD0','4':'ESP_EN','5':'ESP_IO0','6':'GND'},in_bom=False,dnp=True)
     tp(d,'TP1','ESP_IO3','IO3')
     usb_c(d,n,'ESP32','VBUS','CC1','CC2','USB_DP','USB_DN','USB_P','USB_N')
     # ================================================================== modem
@@ -198,15 +202,19 @@ def repeater():
     R(d,n('R'),'100k/0603','+3V3','LTE_RTS1'); R(d,n('R'),'100k/0603','+1V8','LTE_CTS1'); R(d,n('R'),'100k/0603','LTE_PS_STATUS','GND'); R(d,n('R'),'100k/0603','LTE_FFF','GND')
     # the Walter's 0R + two DNP shunts (pi-match footprint) in the feed are left out: the modem pad runs straight to the U.FL
     d.add(n('J'),'Connector:Conn_Coaxial','LTE ANT (U.FL)','Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical',{'In':'LTE_ANT','Ext':'GND'},lcsc='C88374')
-    # modem service port (UART1, UART2, 1.8 V reference) as test pads (rev B: on the back behind the modem; rev C: a
-    # row on the front between the modem and the SIM holder). The footprint name is rev B's and stays, so that the
-    # schematic does not change.
-    for t,net,v in [('TP18','LTE_TX1','TX1'),('TP19','LTE_RX1','RX1'),('TP20','LTE_RTS1','RTS1'),('TP21','LTE_CTS1','CTS1'),('TP22','LTE_TX2','TX2'),('TP23','LTE_RX2','RX2'),('TP24','1V8_LTE','1V8')]: tp(d,t,net,v,'TwinOak:TestPoint_Pad_D1.5mm_NoCourtyard')
-    tp(d,'TP2','LTE_PS_STATUS','PS_STATUS'); tp(d,'TP3','LTE_FFF','FFF_FFH'); tp(d,'TP4','LTE_TMS','TMS'); tp(d,'TP5','LTE_TDI','TDI'); tp(d,'TP6','LTE_TDO','TDO'); tp(d,'TP7','LTE_TCK','TCK'); tp(d,'TP8','LTE_TRSTN','TRSTN')
+    # modem service ports (21 Dec 2026): two 2.54 mm through-hole headers, not fitted; pin 1 is the 1.8 V reference.
+    # They replace the test pads TP2-TP8 and TP18-TP24.
+    d.add('J12','Connector_Generic:Conn_01x06','LTE UART','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical',{'1':'1V8_LTE','2':'LTE_TX1','3':'LTE_RX1','4':'LTE_TX2','5':'LTE_RX2','6':'GND'},in_bom=False,dnp=True)
+    d.add('J13','Connector_Generic:Conn_01x07','LTE JTAG','Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',{'1':'1V8_LTE','2':'LTE_TMS','3':'LTE_TDI','4':'LTE_TDO','5':'LTE_TCK','6':'LTE_TRSTN','7':'GND'},in_bom=False,dnp=True)
     d.block='SIM'
-    d.add(n('J'),'TwinOak:NanoSIM_7P_CD','NANO SIM','TwinOak:SIM_Nano_SHOUHAN_7P_H1.37',{'VCC':'VSIM','RST':'SIM_RST','CLK':'SIM_CLK','I/O':'SIM_IO','VPP':NC,'GND':'GND','CD':'SIM_CD','SH':'GND'},lcsc='C7529384')
-    C(d,n('C'),'100n/0603','VSIM'); R(d,n('R'),'4k7/0603','VSIM','SIM_IO'); R(d,n('R'),'100k/0603','SIM_DETECT','GND'); R(d,n('R'),'100k/0603','1V8_LTE','SIM_CD')
-    d.add(n('Q'),'Transistor_FET:Q_PMOS_GSD','SI2301','Package_TO_SOT_SMD:SOT-23',{'G':'SIM_CD','S':'1V8_LTE','D':'SIM_DETECT'},lcsc='C10487')
+    d.add(n('J'),'TwinOak:NanoSIM_7P_CD','NANO SIM','TwinOak:SIM_Nano_SHOUHAN_7P_H1.37',{'VCC':'VSIM','RST':'SIM_RST','CLK':'SIM_CLK','I/O':'SIM_IO','VPP':NC,'GND':'GND','CD':NC,'SH':'GND'},lcsc='C7529384')
+    C(d,n('C'),'100n/0603','VSIM'); R(d,n('R'),'4k7/0603','VSIM','SIM_IO')
+    # SIM0_DETECT is active high (high = card present). No detect switch is used, so it is held high, to the module's own
+    # 1.8 V (as Microchip's AVR-IoT Cellular Mini pulls it up to 1.8 V); not to VSIM, which the modem only switches on
+    # once it has seen a card
+    R(d,n('R'),'100k/0603','1V8_LTE','SIM_DETECT')
+    # SIM detect (SI2301 + 2 x 100k) removed 21 Dec 2026: the
+    # holder's CD pin is open and the modem sees a card at all times
     # test points
     d.block='Panel input and master switch'
     for t,net in [('TP9','GND'),('TP10','PANEL_SNS'),('TP11','VCC'),('TP12','VLOAD+'),('TP13','BAT_RAW')]: tp(d,t,net)
