@@ -66,7 +66,7 @@ def pack(d,n,k):
           {'1-':bm,'2-':bm,'3-':bm,'1+':'CELL%d_1'%k,'2+':'CELL%d_2'%k,'3+':'CELL%d_3'%k},lcsc='C19184086',fields={'Note':'One locating peg, beside pad 1: fits one way round only. JLCPCB hand-soldered this holder on the battery module (model-p1/BATTERY-MODULE.md, section 7)'})
     for i in (1,2,3):
         d.add(n('F'),'Device:Polyfuse','3A PTC','Fuse:Fuse_1812_4532Metric',{'1':'BAT_RAW','2':'CELL%d_%d'%(k,i)},lcsc='C702820')
-    d.add(n('U'),'Battery_Management:BQ297xy','BQ29700DSER','Package_SON:WSON-6_1.5x1.5mm_P0.5mm',{'NC':NC,'Cout':'CHG%d'%k,'Dout':'DSG%d'%k,'VSS':bm,'BAT':'PVDD%d'%k,'V-':'PVM%d'%k},lcsc='C183096')
+    d.add(n('U'),'TwinOak:BQ297xy','BQ29700DSER','Package_SON:WSON-6_1.5x1.5mm_P0.5mm',{'NC':NC,'Cout':'CHG%d'%k,'Dout':'DSG%d'%k,'VSS':bm,'BAT':'PVDD%d'%k,'V-':'PVM%d'%k},lcsc='C183096')
     R(d,n('R'),'330R','BAT_RAW','PVDD%d'%k); C(d,n('C'),'100n','PVDD%d'%k,bm)
     R(d,n('R'),'2k2','PVM%d'%k,'GND'); C(d,n('C'),'100n','BAT_RAW','GND')
     for _ in (1,2):
