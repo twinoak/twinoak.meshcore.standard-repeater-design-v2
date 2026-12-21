@@ -14,226 +14,6 @@
 		(comment 3 "P1 + P2 rev A on one board; changes in README.md")
 	)
 	(lib_symbols
-		(symbol "TwinOak:BQ297xy"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U2"
-				(at -7.874 10.414 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "BQ29700DSER"
-				(at -7.874 8.636 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_SON:WSON-6_1.5x1.5mm_P0.5mm"
-				(at 1.016 -8.636 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part #" "C183096"
-				(at -3.048 6.604 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "protection Li-Ion Li-Pol"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "WSON*1.5x1.5mm*P0.5mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "BQ297xy_0_1"
-				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "BQ297xy_1_1"
-				(pin no_connect line
-					(at -10.16 0 0)
-					(length 2.54)
-					(hide yes)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "Cout"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "Dout"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -10.16 90)
-					(length 2.54)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 3.81 0)
-					(length 2.54)
-					(name "BAT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -3.81 0)
-					(length 2.54)
-					(name "V-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:Screw_Terminal_01x02"
 			(pin_names
 				(offset 1.016)
@@ -2434,6 +2214,226 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "TwinOak:BQ297xy"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U2"
+				(at -7.874 10.414 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BQ29700DSER"
+				(at -7.874 8.636 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SON:WSON-6_1.5x1.5mm_P0.5mm"
+				(at 1.016 -8.636 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC Part #" "C183096"
+				(at -3.048 6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "protection Li-Ion Li-Pol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "WSON*1.5x1.5mm*P0.5mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BQ297xy_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "BQ297xy_1_1"
+				(pin no_connect line
+					(at -10.16 0 0)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "Cout"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "Dout"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 3.81 0)
+					(length 2.54)
+					(name "BAT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -3.81 0)
+					(length 2.54)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "TwinOak:BatteryHolder_3x18650_1S3P"
 			(pin_names
 				(hide yes)
@@ -4061,6 +4061,148 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:NetTie_2"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "NT"
+				(at 0 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "NetTie_2"
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Net tie, 2 pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "net tie short"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Net*Tie*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "NetTie_2_0_1"
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "NetTie_2_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Panel input and master switch"
 		(exclude_from_sim no)
@@ -4255,12 +4397,6 @@
 		(uuid "7a5e8d30-46bf-52ba-9450-c997ec722da3")
 	)
 	(junction
-		(at 185.42 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7b5078f9-cbd4-495d-bc2a-f4af9b353066")
-	)
-	(junction
 		(at 356.87 147.32)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4307,12 +4443,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9d881b22-3449-4465-b123-e5c12c9f9479")
-	)
-	(junction
-		(at 129.54 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a08ef420-3dac-42ce-8adc-01e1da4fff1f")
 	)
 	(junction
 		(at 300.99 153.67)
@@ -4429,12 +4559,6 @@
 		(uuid "d32e76a5-c15a-46d1-a7fc-28391d82b3a6")
 	)
 	(junction
-		(at 140.97 199.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d4812f45-f839-4e74-90e2-8a927fe2462e")
-	)
-	(junction
 		(at 250.19 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4481,12 +4605,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ee7eeb31-d407-4dcb-8740-8abf7343657e")
-	)
-	(junction
-		(at 156.21 184.15)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f904bd3e-5de6-4e73-93bd-2aaf2af921d4")
 	)
 	(junction
 		(at 248.92 176.53)
@@ -4606,13 +4724,13 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 270.51) (xy 123.19 273.05)
+			(xy 265.43 270.51) (xy 265.43 273.05)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1223a142-1232-5837-8436-6d6efb0d5684")
+		(uuid "107c833e-0452-59fb-ba93-002d30749995")
 	)
 	(wire
 		(pts
@@ -4816,6 +4934,16 @@
 	)
 	(wire
 		(pts
+			(xy 184.15 270.51) (xy 184.15 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "285e0bfc-de35-5fd9-bb1e-4b7e068109a3")
+	)
+	(wire
+		(pts
 			(xy 320.04 212.09) (xy 336.55 212.09)
 		)
 		(stroke
@@ -4843,16 +4971,6 @@
 			(type default)
 		)
 		(uuid "2b62c8d5-684e-402d-b580-4ed572fbee75")
-	)
-	(wire
-		(pts
-			(xy 129.54 99.06) (xy 137.16 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cdfdb4e-7aa1-449a-bd82-d8103b4a6448")
 	)
 	(wire
 		(pts
@@ -4886,26 +5004,6 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 52.07) (xy 217.17 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3489e710-f9a9-4fdd-b548-508e063ccabf")
-	)
-	(wire
-		(pts
-			(xy 140.97 196.85) (xy 140.97 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34dff9c8-1fd0-414e-87fd-c4dbf8998430")
-	)
-	(wire
-		(pts
 			(xy 346.71 132.08) (xy 346.71 138.43)
 		)
 		(stroke
@@ -4933,16 +5031,6 @@
 			(type default)
 		)
 		(uuid "37684a78-c12f-46fc-a876-93f164e5bf0a")
-	)
-	(wire
-		(pts
-			(xy 137.16 97.79) (xy 137.16 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38ec72d5-b1e6-443a-86cb-5b76c8aee26c")
 	)
 	(wire
 		(pts
@@ -5043,6 +5131,16 @@
 			(type default)
 		)
 		(uuid "47622288-0d48-5b6d-913e-e5e793b3e4ed")
+	)
+	(wire
+		(pts
+			(xy 125.73 199.39) (xy 123.19 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4889c4df-b7d3-5c5e-865c-5375566d9b17")
 	)
 	(wire
 		(pts
@@ -5193,16 +5291,6 @@
 			(type default)
 		)
 		(uuid "62ef9ac7-c624-53e7-aa65-9ac401e5228d")
-	)
-	(wire
-		(pts
-			(xy 229.87 52.07) (xy 245.11 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "63d2e201-72f7-4701-af01-dc9b5636b9ca")
 	)
 	(wire
 		(pts
@@ -5383,6 +5471,16 @@
 			(type default)
 		)
 		(uuid "757722d3-19d6-5a8c-8c25-71a67a053cba")
+	)
+	(wire
+		(pts
+			(xy 204.47 270.51) (xy 204.47 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79c86f3a-da97-5036-8d80-c72b5a353c0a")
 	)
 	(wire
 		(pts
@@ -5716,6 +5814,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 184.15) (xy 66.04 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a97f46fe-454d-5236-91fd-c1337f577666")
+	)
+	(wire
+		(pts
 			(xy 81.28 83.82) (xy 93.98 83.82)
 		)
 		(stroke
@@ -5786,16 +5894,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 99.06) (xy 129.54 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8ace41b-2427-48ce-bd6a-8f7cb3de31cc")
-	)
-	(wire
-		(pts
 			(xy 248.92 179.07) (xy 248.92 176.53)
 		)
 		(stroke
@@ -5803,6 +5901,16 @@
 			(type default)
 		)
 		(uuid "bb36aebf-fca1-55bb-83fa-fef75871ed56")
+	)
+	(wire
+		(pts
+			(xy 224.79 270.51) (xy 224.79 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc24ad79-87f8-5842-bf16-6fc4c448761b")
 	)
 	(wire
 		(pts
@@ -5886,16 +5994,6 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 90.17) (xy 185.42 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c786f829-1927-4770-8d31-b7a3743e42e5")
-	)
-	(wire
-		(pts
 			(xy 262.89 153.67) (xy 275.59 153.67)
 		)
 		(stroke
@@ -5923,16 +6021,6 @@
 			(type default)
 		)
 		(uuid "cabc3ab7-18f9-57d2-becd-5f8297a1d315")
-	)
-	(wire
-		(pts
-			(xy 125.73 90.17) (xy 185.42 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb1b3fd9-04ff-40af-bcd2-b25e25ae9bc8")
 	)
 	(wire
 		(pts
@@ -6113,16 +6201,6 @@
 			(type default)
 		)
 		(uuid "dec8ad50-f613-4ac5-a057-48722b4a42ef")
-	)
-	(wire
-		(pts
-			(xy 156.21 181.61) (xy 156.21 184.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dedf7642-77c9-452d-b301-89acfdfe0db0")
 	)
 	(wire
 		(pts
@@ -6314,102 +6392,6 @@
 		)
 		(uuid "fdde6840-7fe8-41ba-acd2-30e37632b629")
 	)
-	(global_label "PANEL_SNS"
-		(shape passive)
-		(at 156.21 181.61 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1e44c7d6-21f1-408d-bc41-3dd55e797942")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156.21 169.1528 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "VIN"
-		(shape passive)
-		(at 88.9 120.65 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "253d0810-fc21-5f9f-baa4-1ce776e3ca99")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 125.5478 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "VIN"
-		(shape passive)
-		(at 182.88 184.15 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3389a280-6a18-5b43-9bb3-a49f2846e5dc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.7778 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "VPANEL"
-		(shape passive)
-		(at 140.97 181.61 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "657c9190-1c2f-44c6-ae8d-a4d85644ec2a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 140.97 172.7813 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "B2-"
 		(shape passive)
 		(at 41.91 273.05 270)
@@ -6431,30 +6413,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "VIN"
-		(shape passive)
-		(at 156.21 36.83 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "721902ae-d93b-5729-99d9-14db631b19ac")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156.21 31.9322 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -6530,30 +6488,6 @@
 			)
 		)
 	)
-	(global_label "VIN"
-		(shape passive)
-		(at 163.83 273.05 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a4a63fb9-3e26-54fb-91c5-737d30b35625")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 163.83 277.9478 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "B2-"
 		(shape passive)
 		(at 243.84 212.09 180)
@@ -6567,78 +6501,6 @@
 		(uuid "a8550584-4c25-4140-8fe9-a1beb26f4217")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 237.9142 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "PANEL_RAW"
-		(shape passive)
-		(at 88.9 181.61 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bdf254a0-cc20-5f0c-91ac-4bec42f2e8fc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 169.0923 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "VBAT"
-		(shape passive)
-		(at 140.97 196.85 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c69d13ea-de53-4fba-b146-c5c37f030e79")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 140.97 190.5613 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "VIN"
-		(shape passive)
-		(at 44.45 35.56 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ccd75758-85f9-56d9-84d0-bde85ffea7ae")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 39.5522 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6671,6 +6533,83 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 204.47 270.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "02988466-c3c6-5493-89a5-8d8f28943890")
+		(property "Reference" "#FLG0503"
+			(at 204.47 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 204.47 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "48df3289-21cf-5bb0-b670-3c77b0d79158")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#FLG0503")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -7179,7 +7118,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 185.42 48.26 180)
+		(at 137.16 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7189,7 +7128,7 @@
 		(dnp no)
 		(uuid "0d61b9ac-0921-42c9-9849-538baba8eb07")
 		(property "Reference" "C11"
-			(at 187.32 47.62 0)
+			(at 134.62 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7200,7 +7139,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 187.32 50.17 0)
+			(at 134.62 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7211,7 +7150,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 185.42 48.26 0)
+			(at 137.16 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7222,7 +7161,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 48.26 0)
+			(at 137.16 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7233,7 +7172,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 48.26 0)
+			(at 137.16 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7244,7 +7183,7 @@
 			)
 		)
 		(property "LCSC Part #" "C49678"
-			(at 185.42 48.26 0)
+			(at 137.16 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7684,6 +7623,160 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
+		(at 66.04 181.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "13c5570f-2af4-5401-8a99-bd6c81bd198a")
+		(property "Reference" "#PWR04043"
+			(at 66.04 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VPANEL_IN"
+			(at 66.04 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed804de2-8862-5450-892b-d90a70677770")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04043")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 224.79 273.05 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "141ca0a2-fff2-5c1d-bb02-4c6dc96e1411")
+		(property "Reference" "#PWR04047"
+			(at 224.79 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VPANEL"
+			(at 224.79 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 224.79 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 224.79 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 224.79 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "664c5c10-b1f6-56df-bd0f-b96a2011e381")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04047")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
 		(at 212.09 50.8 0)
 		(unit 1)
 		(body_style 1)
@@ -7704,7 +7797,7 @@
 				)
 			)
 		)
-		(property "Value" "VCC"
+		(property "Value" "VMAIN"
 			(at 212.09 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7874,7 +7967,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "VLOAD+"
+		(property "Value" "VLOAD"
 			(at 228.854 46.736 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8030,6 +8123,83 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 265.43 270.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "23fd9397-9fa2-57d8-bcb7-445309c2aa35")
+		(property "Reference" "#FLG0506"
+			(at 265.43 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 265.43 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 265.43 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 265.43 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 265.43 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "41a80b93-2de6-593e-bccf-2e74c6cb95de")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#FLG0506")
 					(unit 1)
 				)
 			)
@@ -8339,7 +8509,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 229.87 55.88 0)
+		(at 232.41 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8349,7 +8519,7 @@
 		(dnp no)
 		(uuid "2b35f130-4ac7-5ab7-8cca-de289c6d447d")
 		(property "Reference" "C17"
-			(at 231.77 55.24 0)
+			(at 234.31 55.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8360,7 +8530,7 @@
 			)
 		)
 		(property "Value" "470u 10V"
-			(at 231.77 57.79 0)
+			(at 234.31 57.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8371,7 +8541,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
-			(at 229.87 55.88 0)
+			(at 232.41 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8382,7 +8552,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 229.87 55.88 0)
+			(at 232.41 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8393,7 +8563,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 229.87 55.88 0)
+			(at 232.41 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8404,7 +8574,7 @@
 			)
 		)
 		(property "LCSC Part #" "C46550459"
-			(at 229.87 55.88 0)
+			(at 232.41 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8862,7 +9032,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 137.16 97.79 0)
+		(at 184.15 273.05 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8870,9 +9040,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "39d7ab27-297e-481f-80a6-2cedf4814325")
-		(property "Reference" "#PWR01019"
-			(at 137.16 97.79 0)
+		(uuid "365c5b82-78cb-5cce-aa9c-81b925a18a9a")
+		(property "Reference" "#PWR04045"
+			(at 184.15 273.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8882,8 +9052,8 @@
 				)
 			)
 		)
-		(property "Value" "VCC"
-			(at 137.16 92.79 0)
+		(property "Value" "VPANEL_IN"
+			(at 184.15 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8893,7 +9063,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 137.16 97.79 0)
+			(at 184.15 273.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8904,7 +9074,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 97.79 0)
+			(at 184.15 273.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8915,7 +9085,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 97.79 0)
+			(at 184.15 273.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8926,12 +9096,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ecb7cc04-5dcd-43c8-9281-7c0d87a9bcc1")
+			(uuid "145ba9c0-c95e-50b1-a2be-8cdacdee77b6")
 		)
 		(instances
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "#PWR01019")
+					(reference "#PWR04045")
 					(unit 1)
 				)
 			)
@@ -9030,6 +9200,83 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
+		(at 88.9 181.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3b95caf2-207b-550a-b88a-31ca59a3fdbb")
+		(property "Reference" "#PWR04029"
+			(at 88.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VPANEL_RAW"
+			(at 88.9 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "78c253cf-8f64-5f83-98f5-78e3aa8014d9")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
 		(at 60.96 273.05 180)
 		(unit 1)
 		(body_style 1)
@@ -9050,7 +9297,7 @@
 				)
 			)
 		)
-		(property "Value" "VLOAD+"
+		(property "Value" "VLOAD"
 			(at 60.96 278.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9205,7 +9452,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "VCC"
+		(property "Value" "VMAIN"
 			(at 216.916 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9620,83 +9867,6 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 185.42 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "522955df-3960-44e1-91cf-26a54ed7e4d1")
-		(property "Reference" "#PWR01016"
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VCC"
-			(at 185.42 39.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c5ba50a3-6d4e-4425-ae1c-e7a245c8ad3a")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "#PWR01016")
 					(unit 1)
 				)
 			)
@@ -10472,7 +10642,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 229.87 59.69 0)
+		(at 232.41 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10482,7 +10652,7 @@
 		(dnp no)
 		(uuid "5bf1dae8-83d1-54b9-a695-270318af115f")
 		(property "Reference" "#PWR1054"
-			(at 229.87 59.69 0)
+			(at 232.41 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10493,7 +10663,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 229.87 64.69 0)
+			(at 232.41 64.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10503,7 +10673,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 229.87 59.69 0)
+			(at 232.41 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10514,7 +10684,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 229.87 59.69 0)
+			(at 232.41 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10525,7 +10695,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 229.87 59.69 0)
+			(at 232.41 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10829,83 +10999,6 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 123.19 273.05 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "65931d56-6fb8-5eea-ae4d-2834f3d72bc1")
-		(property "Reference" "#PWR1060"
-			(at 123.19 273.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 123.19 278.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 123.19 273.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 273.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 123.19 273.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4335378e-f239-51b9-aee1-5091ca7d3745")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "#PWR1060")
 					(unit 1)
 				)
 			)
@@ -11319,7 +11412,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT_RAW"
+		(property "Value" "VCELL"
 			(at 82.55 278.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11803,6 +11896,162 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 140.97 181.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "74cea5b4-3a16-5ee7-9f7b-ff2546ef4fc7")
+		(property "Reference" "#PWR04026"
+			(at 140.97 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VPANEL"
+			(at 139.7 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 140.97 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140.97 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 140.97 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "12522d3a-a5b2-5c68-b6fc-3d70d91fab7b")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 123.19 199.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75e4c007-e63a-5546-b705-c4617b2610f8")
+		(property "Reference" "#PWR04044"
+			(at 123.19 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBAT"
+			(at 120.396 194.564 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 123.19 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 123.19 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 123.19 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "38caa336-86b8-5428-a4db-e8991ed2b33d")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04044")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 205.74 52.07 90)
 		(unit 1)
@@ -11989,7 +12238,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 129.54 102.87 0)
+		(at 214.63 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11999,29 +12248,27 @@
 		(dnp no)
 		(uuid "7e7f48f7-b428-559d-8c03-2d39df2dd44d")
 		(property "Reference" "C12"
-			(at 131.44 102.23 0)
+			(at 214.63 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
-			(at 131.44 104.78 0)
+			(at 214.63 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 129.54 102.87 0)
+			(at 214.63 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12032,7 +12279,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 102.87 0)
+			(at 214.63 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12043,7 +12290,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 129.54 102.87 0)
+			(at 214.63 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12054,7 +12301,7 @@
 			)
 		)
 		(property "LCSC Part #" "C13585"
-			(at 129.54 102.87 0)
+			(at 214.63 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12286,83 +12533,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 123.19 270.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "809a12e1-1987-5483-9cdf-0bfb2d8a184e")
-		(property "Reference" "#FLG206"
-			(at 123.19 265.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 123.19 267.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 123.19 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 123.19 270.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "66ccc279-9d3b-5ccd-9fde-e067249ae02c")
-		)
-		(instances
-			(project "p2-repeater"
-				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
-					(reference "#FLG206")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "TwinOak:FS8205A_SOT-23-6")
 		(at 364.49 185.42 90)
 		(unit 2)
@@ -12467,6 +12637,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 265.43 273.05 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8668c0c3-8175-5080-9a3b-1ca8128a9f74")
+		(property "Reference" "#PWR04049"
+			(at 265.43 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBAT"
+			(at 265.43 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 265.43 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 265.43 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 265.43 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7a9f8953-6987-5577-b5ba-526d1b8b22e0")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04049")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Polyfuse")
 		(at 275.59 124.46 0)
 		(unit 1)
@@ -12557,6 +12804,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 204.47 273.05 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8bd500e7-1c35-514e-8542-c8323eb145ab")
+		(property "Reference" "#PWR04046"
+			(at 204.47 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VPANEL_RAW"
+			(at 204.47 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "64b12757-3eab-52f2-90fd-79aa7b1b68aa")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04046")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 66.04 191.77 0)
 		(mirror y)
@@ -12629,6 +12953,83 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#PWR1005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 163.83 273.05 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d12d0ad-4738-5141-89fe-a70343dd6d1d")
+		(property "Reference" "#PWR04028"
+			(at 163.83 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCHG_IN"
+			(at 163.83 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 163.83 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 163.83 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 163.83 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1033131f-8685-5d53-a55a-15af53e2cecd")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04028")
 					(unit 1)
 				)
 			)
@@ -13103,7 +13504,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 129.54 106.68 0)
+		(at 214.63 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13113,7 +13514,7 @@
 		(dnp no)
 		(uuid "970af48d-bedb-5e0f-b09c-90d2daca1b81")
 		(property "Reference" "#PWR1018"
-			(at 129.54 106.68 0)
+			(at 214.63 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13124,7 +13525,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 129.54 111.68 0)
+			(at 214.63 64.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13134,7 +13535,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 106.68 0)
+			(at 214.63 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13145,7 +13546,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 106.68 0)
+			(at 214.63 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13156,7 +13557,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 129.54 106.68 0)
+			(at 214.63 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13173,6 +13574,162 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#PWR1018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 44.45 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "97c4e6de-7afc-5233-b8ad-9930ea9def18")
+		(property "Reference" "#PWR04031"
+			(at 44.45 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCHG_IN"
+			(at 40.894 31.496 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 44.45 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 44.45 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 44.45 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f262926a-bdd4-5f09-bc77-e3964f569fa6")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 182.88 184.15 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a4d1569-c7bd-5f8d-a65a-187bd54ad704")
+		(property "Reference" "#PWR04025"
+			(at 182.88 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCHG_IN"
+			(at 186.69 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 182.88 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6147e27-9e4a-57a6-af50-b173de6fa8a8")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04025")
 					(unit 1)
 				)
 			)
@@ -13994,7 +14551,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT_RAW"
+		(property "Value" "VCELL"
 			(at 262.89 109.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14044,6 +14601,83 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#PWR01029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 224.79 270.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b24bab94-209c-5f91-8d7d-ed1fd46b0be2")
+		(property "Reference" "#FLG0504"
+			(at 224.79 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 224.79 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 224.79 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 224.79 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 224.79 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea2c2b39-3a84-58e6-93ab-0984371c1754")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#FLG0504")
 					(unit 1)
 				)
 			)
@@ -14164,7 +14798,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PANEL_SNS"
+		(property "Value" "PANEL_SHUNT"
 			(at 171.45 179.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14619,7 +15253,7 @@
 				)
 			)
 		)
-		(property "Value" "VLOAD+"
+		(property "Value" "VLOAD"
 			(at 247.65 45.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14696,7 +15330,7 @@
 				)
 			)
 		)
-		(property "Value" "VCC"
+		(property "Value" "VMAIN"
 			(at 156.21 193.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15207,6 +15841,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 156.21 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d15a045b-f3ba-51b4-961f-038708c4898c")
+		(property "Reference" "#PWR04027"
+			(at 156.21 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCHG_IN"
+			(at 156.21 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 156.21 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 156.21 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 156.21 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "654db6bf-9ae6-5878-9843-744cde6a2eb6")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "TwinOak:BatteryHolder_3x18650_1S3P")
 		(at 261.62 196.85 0)
 		(unit 1)
@@ -15433,7 +16144,7 @@
 				)
 			)
 		)
-		(property "Value" "VCC"
+		(property "Value" "VMAIN"
 			(at 143.51 278.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15510,7 +16221,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BAT_RAW"
+		(property "Value" "VCELL"
 			(at 297.942 112.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15988,7 +16699,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT_RAW"
+		(property "Value" "VCELL"
 			(at 83.566 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16643,7 +17354,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT_RAW"
+		(property "Value" "VCELL"
 			(at 261.62 167.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16693,6 +17404,83 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#PWR01066")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 88.9 120.65 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f62b44e5-3644-51bf-b013-8b6ead03a98b")
+		(property "Reference" "#PWR04024"
+			(at 88.9 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCHG_IN"
+			(at 88.9 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fb7da48f-2915-51e3-9044-b8002ce85b46")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#PWR04024")
 					(unit 1)
 				)
 			)
@@ -16863,6 +17651,83 @@
 			(project "p2-repeater"
 				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
 					(reference "#FLG209")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 184.15 270.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f9fb9021-922d-56dd-8531-014ea3d08cd0")
+		(property "Reference" "#FLG0502"
+			(at 184.15 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 184.15 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 184.15 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 184.15 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c762e4f2-2ff4-5c76-b1c2-821129d8c644")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "#FLG0502")
 					(unit 1)
 				)
 			)
@@ -17143,5 +18008,1097 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 144.78 181.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "eaac4524-6214-5591-a2d1-b27df080f471")
+		(property "Reference" "NT1"
+			(at 146.05 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 144.78 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2bf9d789-f3db-5bf0-b5fb-f505100817ad")
+		)
+		(pin "2"
+			(uuid "557fedbb-a19c-5c36-902a-81bb0d7e331a")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 144.78 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "229f063f-3922-5263-8967-ceb48e0b2824")
+	)
+	(global_label "SENSE_PANEL_P"
+		(shape passive)
+		(at 144.78 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e13b71a7-12b9-5c91-a7db-24e29f75b493")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 152.4 181.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f75c6aa5-0937-507b-9f3d-c359faa90854")
+		(property "Reference" "NT2"
+			(at 153.67 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 152.4 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ff691964-ebdc-5c9c-a7db-93af69c9405f")
+		)
+		(pin "2"
+			(uuid "316795b5-f65f-59b2-b99d-7841f1d7204e")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 152.4 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "17169d1e-f8f0-5a07-b28c-739a4096fbbf")
+	)
+	(global_label "SENSE_PANEL_N"
+		(shape passive)
+		(at 152.4 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78542d98-9891-5f5a-89b4-7b780d6f5097")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 201.93 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "25569eb2-6bc5-5f77-9575-f93247868cfa")
+		(property "Reference" "NT3"
+			(at 203.2 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 201.93 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3dbf41d-e67e-5d02-a64f-7b9beec32183")
+		)
+		(pin "2"
+			(uuid "2386392e-1edb-5f52-8069-2b0d8a351ced")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 201.93 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "60e28909-250b-5239-9900-ff2f34327155")
+	)
+	(wire
+		(pts
+			(xy 201.93 57.15) (xy 201.93 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0654e6c1-7a7e-5455-bccc-e8d6d0039297")
+	)
+	(global_label "SENSE_CHG_P"
+		(shape passive)
+		(at 201.93 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ec5f5a58-68a8-5cf5-800b-6901bb37be20")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 201.93 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 209.55 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0a1d8303-47cb-52cd-9c3a-c397982e48b3")
+		(property "Reference" "NT4"
+			(at 210.82 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 209.55 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa0db7fe-f153-5986-8723-c7a410d34583")
+		)
+		(pin "2"
+			(uuid "c6313d8f-961f-5713-a641-5ea719ee0b49")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 209.55 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "250e4bce-011a-5440-961b-7a452e092c11")
+	)
+	(wire
+		(pts
+			(xy 209.55 57.15) (xy 209.55 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "603eac66-3a18-5d1b-be61-71e94b62fa52")
+	)
+	(global_label "SENSE_CHG_N"
+		(shape passive)
+		(at 209.55 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bae3e5ef-e06a-5dbc-8aa4-dab657d70f8f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 152.4 201.93 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "cf7c38ad-e983-585e-8390-4c0292003bd3")
+		(property "Reference" "NT5"
+			(at 153.67 201.93 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 152.4 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c037093b-462a-5def-bd82-bb19234a38b2")
+		)
+		(pin "2"
+			(uuid "aa5b1b0f-e9d0-5b0f-a810-29a0d9225a11")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 152.4 199.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f68fdfd2-ddf6-5bc7-8d80-9db2e40b424a")
+	)
+	(global_label "SENSE_BAT_P"
+		(shape passive)
+		(at 152.4 204.47 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c0860fa4-73e7-5d1d-9349-7b7ff44bb285")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 144.78 201.93 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "73fc7f6e-ab96-536e-b359-d0d510d83771")
+		(property "Reference" "NT6"
+			(at 146.05 201.93 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 144.78 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4619626d-7e4b-5961-a18b-1d783695b1c6")
+		)
+		(pin "2"
+			(uuid "996f8eea-b270-5f47-9831-b739623ad426")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 144.78 199.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a1185708-ffe7-580e-acbc-54420f73a2ca")
+	)
+	(global_label "SENSE_BAT_N"
+		(shape passive)
+		(at 144.78 204.47 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "27b4398d-5b01-5d02-9c70-692238855642")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 219.71 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "8902e3c2-f5e9-5fa8-8f49-2cd328c2396b")
+		(property "Reference" "NT7"
+			(at 220.98 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 219.71 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3ce7664-f839-5c2c-8bbd-31001f0fc603")
+		)
+		(pin "2"
+			(uuid "ab7846bf-2764-5660-b2ff-ebcbd05efb8b")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 219.71 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b57e5b8d-9451-5361-8744-ba15e960f177")
+	)
+	(wire
+		(pts
+			(xy 219.71 57.15) (xy 219.71 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b220213-8a96-5200-a479-b724e930148c")
+	)
+	(global_label "SENSE_LOAD_P"
+		(shape passive)
+		(at 219.71 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d0185a78-0bdc-509c-a2e0-2990402b6c06")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 219.71 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 227.33 54.61 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6540e610-9c21-547e-874b-f6a1677d794b")
+		(property "Reference" "NT8"
+			(at 228.6 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie: Kelvin tap on a shunt pad, the sense line leaves the pad on its own trace"
+			(at 227.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8b81b3c-9b89-5a86-8f72-33730c25d5ed")
+		)
+		(pin "2"
+			(uuid "0cbf9c4b-39d1-59f2-8cb1-a77a0359c0cc")
+		)
+		(instances
+			(project "p2-repeater"
+				(path "/1652bb2f-b6d3-5bcf-b4aa-3dccce4bb3f5/74534f0b-8404-5757-b00d-33f5d4622dc0"
+					(reference "NT8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 227.33 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "122f5d67-ad55-5f43-825c-509cd0d094f3")
+	)
+	(wire
+		(pts
+			(xy 227.33 57.15) (xy 227.33 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "858b66b1-9031-500b-a25b-0c62f9b50a14")
+	)
+	(global_label "SENSE_LOAD_N"
+		(shape passive)
+		(at 227.33 59.69 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "729effac-aab5-5bfb-ae5c-92aacde617d0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 227.33 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 125.73 90.17) (xy 137.16 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d6116f4-639c-587c-b6b2-f1c986861474")
+	)
+	(wire
+		(pts
+			(xy 137.16 90.17) (xy 137.16 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d04faa1-d796-543b-8781-1355b8d65634")
+	)
+	(wire
+		(pts
+			(xy 137.16 90.17) (xy 142.24 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c033eb73-decf-56be-a8b3-e15c3e33bb67")
+	)
+	(junction
+		(at 137.16 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ad3415df-736d-5e03-8e62-25459e1e956a")
+	)
+	(global_label "SENSE_CHG_P"
+		(shape input)
+		(at 142.24 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "39a97ce3-b04c-50c8-8ee8-4fa0b9f7aea4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.24 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 137.16 99.06) (xy 142.24 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "713a5b1b-ec6f-5a5c-a913-441b00d50735")
+	)
+	(global_label "SENSE_CHG_N"
+		(shape input)
+		(at 142.24 99.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a4ce2b55-b53e-5233-98c6-2b2585025248")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.24 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 125.73 99.06) (xy 137.16 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b422da6e-4b4b-5d96-b238-66e50a36c6ca")
+	)
+	(wire
+		(pts
+			(xy 212.09 52.07) (xy 214.63 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73039c42-cbc6-56f5-b3bf-47e4fc42d5ea")
+	)
+	(wire
+		(pts
+			(xy 214.63 52.07) (xy 217.17 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b1eae15-c69e-58ff-b8ac-11ff4cd53a63")
+	)
+	(junction
+		(at 214.63 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "28921eb3-91f2-5d59-95ce-a88011cd4f5c")
+	)
+	(wire
+		(pts
+			(xy 229.87 52.07) (xy 232.41 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e7d60da-b0f8-54e9-82bf-74e54ff7d8e9")
+	)
+	(wire
+		(pts
+			(xy 232.41 52.07) (xy 245.11 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58e32d92-194f-5e69-a8d6-bf8e8ca9d322")
+	)
+	(junction
+		(at 232.41 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "739e3c03-7ed6-56a2-8c69-dab458a1bcf5")
 	)
 )

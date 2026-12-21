@@ -54,7 +54,7 @@ def tp(d,ref,net,val=None,fp=TP):
 BUTTON='KH-6X6X5H-STM'
 def usb_c(d,n,j,vbus,cc1,cc2,dp,dn,p,m):
     """USB-C receptacle, 5k1 on CC, ESD array, VBUS capacitor."""
-    J=n('J'); d.add(J,'Connector:USB_C_Receptacle_USB2.0_16P','USB-C',USBC,{'VBUS':vbus,'GND':'GND','SHIELD':'GND','CC1':cc1,'CC2':cc2,'D+':dp,'D-':dn,'SBU1':NC,'SBU2':NC},lcsc='C22464500',fields={'Function':'USB-C '+j})
+    J=n('J'); d.add(J,'TwinOak:USB_C_Receptacle_USB2.0_16P','USB-C',USBC,{'VBUS':vbus,'GND':'GND','SHIELD':'GND','CC1':cc1,'CC2':cc2,'D+':dp,'D-':dn,'SBU1':NC,'SBU2':NC},lcsc='C22464500',fields={'Function':'USB-C '+j})
     R(d,n('R'),'5k1',cc1,'GND'); R(d,n('R'),'5k1',cc2,'GND'); C(d,n('C'),'4u7',vbus)
     d.add(n('U'),'Power_Protection:USBLC6-2SC6','USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6',{'1':dp,'6':p,'3':dn,'4':m,'2':'GND','5':vbus},lcsc='C7519',fields={'FT Rotation Offset':'90'})
     return J
@@ -99,7 +99,7 @@ def repeater():
     R(d,n('R'),'100k','PANEL_SNS','GND')
     d.block='MPPT charger BQ24650 (1S Li-ion, 4.20 V, 2 A)'
     d.add(n('U'),'TwinOak:BQ24650','BQ24650RVA','TwinOak:Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm',
-        {'VCC':'VIN','MPPSET':'MPPSET','STAT1':'STAT1','TS':'TS','STAT2':'STAT2','VREF':'VREF','TERM_EN':'VREF','VFB':'VFB','SRN':'VCC','SRP':'SRP','GND':'GND','REGN':'REGN','LODRV':'LODRV','PH':'PH','HIDRV':'HIDRV','BTST':'BTST'},lcsc='C53712',fields={'FT Rotation Offset':'-90'})
+        {'VCC':'VIN','MPPSET':'MPPSET','STAT1':'STAT1','TS':'TS','STAT2':'STAT2','VREF':'VREF','TERM_EN':'VREF','VFB':'VFB','SRN':'SENSE_CHG_N','SRP':'SENSE_CHG_P','GND':'GND','REGN':'REGN','LODRV':'LODRV','PH':'PH','HIDRV':'HIDRV','BTST':'BTST'},lcsc='C53712',fields={'FT Rotation Offset':'-90'})
     C(d,n('C'),'10u 50V','VIN'); C(d,n('C'),'10u 50V','VIN'); C(d,n('C'),'100n','VIN'); C(d,n('C'),'1u','VIN')
     R(d,n('R'),'499k 1%','VIN','MPPSET'); R(d,n('R'),'36k 1%','MPPSET','GND')
     d.add(n('Q'),'TwinOak:NMOS_SOIC8','Si4840BDY','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',{'D':'VIN','S':'PH','G':'HIDRV'},lcsc='C558269')
@@ -109,9 +109,9 @@ def repeater():
     d.add(n('L'),'Device:L','10u','Inductor_SMD:L_Vishay_IHLP-4040',{'1':'PH','2':'SRP'},lcsc='C845066')
     r=R(d,n('R'),'0R','PH','SNUB',dnp=True); r.value='2R2 DNP'; r.lcsc=''
     d.add(n('C'),'Device:C','1n DNP',C0805,{'1':'SNUB','2':'GND'},dnp=True)
-    C(d,n('C'),'10u/1206','SRP'); C(d,n('C'),'10u/1206','SRP'); C(d,n('C'),'100n','SRP','VCC')
+    C(d,n('C'),'10u/1206','SRP'); C(d,n('C'),'10u/1206','SRP'); C(d,n('C'),'100n','SENSE_CHG_P','SENSE_CHG_N')   # SRP-SRN filter, at U1's pins
     R(d,'RS2','0R02 1%','SRP','VCC'); C(d,n('C'),'10u/1206','VCC')
-    R(d,n('R'),'499k 1%','VCC','VFB'); R(d,n('R'),'499k 1%','VFB','GND')
+    R(d,n('R'),'499k 1%','SENSE_CHG_N','VFB'); R(d,n('R'),'499k 1%','VFB','GND')
     R(d,n('R'),'5k23 1%','VREF','TS'); R(d,n('R'),'30k1 1%','TS','GND')
     R(d,n('R'),'2k','VREF','LED_CHG'); d.add(n('D'),'Device:LED','RED','LED_SMD:LED_0805_2012Metric',{'A':'LED_CHG','K':'STAT1'},lcsc='C84256',fields={'Function':'CHG'})
     R(d,n('R'),'2k','VREF','LED_DONE'); d.add(n('D'),'Device:LED','GRN','LED_SMD:LED_0805_2012Metric',{'A':'LED_DONE','K':'STAT2'},lcsc='C2297',fields={'Function':'DONE'})
@@ -123,11 +123,16 @@ def repeater():
     pack(d,n,1); pack(d,n,2)
     d.add(n('F'),'Device:Polyfuse','3A PTC','Fuse:Fuse_1812_4532Metric',{'1':'VBAT','2':'BAT+'},lcsc='C702820')
     R(d,'RS3','0R02 1%','VCC','VBAT'); R(d,'RS4','0R05 1%','VCC','VLOAD+')
+    # Kelvin taps (21 Dec 2026): a net tie on each shunt pad gives every sense line a net of its own, so it leaves the pad
+    # on its own trace and no load current flows in it. _P is the side the current comes from.
+    for rail,sense in (('PANEL+','SENSE_PANEL_P'),('PANEL_SNS','SENSE_PANEL_N'),('SRP','SENSE_CHG_P'),('VCC','SENSE_CHG_N'),
+                       ('VCC','SENSE_BAT_P'),('VBAT','SENSE_BAT_N'),('VCC','SENSE_LOAD_P'),('VLOAD+','SENSE_LOAD_N')):
+        d.add(n('NT'),'Device:NetTie_2','NetTie_2','NetTie:NetTie-2_SMD_Pad0.5mm',{'1':rail,'2':sense},in_bom=False)
     C(d,n('C'),'470u 10V','VLOAD+'); C(d,n('C'),'100n','VLOAD+')
     # ================================================================== telemetry, LoRa
     d.block='Telemetry INA3221 (0x42) and always-on 3.3 V'
     d.add(n('U'),'Power_Management:INA3221','INA3221','Package_DFN_QFN:Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm',
-        {'IN+1':'PANEL+','IN-1':'PANEL_SNS','IN+2':'VCC','IN-2':'VBAT','IN+3':'VCC','IN-3':'VLOAD+','GND':'GND','EP':'GND','VS':'3V3_AON','VPU':'3V3_AON','A0':'I2C_SDA','SCL':'I2C_SCL','SDA':'I2C_SDA','WARNING':NC,'CRITICAL':NC,'PV':NC,'TC':NC},lcsc='C181255')
+        {'IN+1':'SENSE_PANEL_P','IN-1':'SENSE_PANEL_N','IN+2':'SENSE_BAT_P','IN-2':'SENSE_BAT_N','IN+3':'SENSE_LOAD_P','IN-3':'SENSE_LOAD_N','GND':'GND','EP':'GND','VS':'3V3_AON','VPU':'3V3_AON','A0':'I2C_SDA','SCL':'I2C_SCL','SDA':'I2C_SDA','WARNING':NC,'CRITICAL':NC,'PV':NC,'TC':NC},lcsc='C181255')
     d.add(n('U'),'Regulator_Linear:MCP1700x-330xxTT','MCP1700-3.3','Package_TO_SOT_SMD:SOT-23',{'VI':'VCC','VO':'3V3_AON','GND':'GND'},lcsc='C39051')
     C(d,n('C'),'1u','VCC'); C(d,n('C'),'1u','3V3_AON'); C(d,n('C'),'100n','3V3_AON')
     d.block='LoRa rail 3V3_LORA with kill'
