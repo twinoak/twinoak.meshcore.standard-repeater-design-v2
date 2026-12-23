@@ -10733,7 +10733,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RED"
+		(property "Value" "AMB"
 			(at 67.95 80.65 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10777,7 +10777,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C84256"
+		(property "LCSC Part #" "C2296"
 			(at 69.85 78.74 0)
 			(hide yes)
 			(show_name no)

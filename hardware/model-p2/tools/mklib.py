@@ -76,7 +76,7 @@ txt+='\n'.join(syms)+'\n'+nm_txt+'\n)\n'
 # Symbols edited by hand in KiCad's symbol editor (20 Dec 2026: SW_DPDT_Toggle redrawn; BQ24650 copied from KiCad's
 # Battery_Management library and redrawn; 21 Dec: BQ297xy and the USB-C receptacle the same way) are taken from the library as it stands, not built here, so that running
 # this script does not undo the edits. A symbol listed here and missing from the library is an error.
-HAND_EDITED=['SW_DPDT_Toggle','BQ24650','BQ297xy','USB_C_Receptacle_USB2.0_16P']
+HAND_EDITED=['SW_DPDT_Toggle','BQ24650','BQ297xy','USB_C_Receptacle_USB2.0_16P','GM02S']
 def _block(t,name):
     m=re.search(r'\n\t\(symbol "%s"\n'%re.escape(name),t)
     if not m: return None

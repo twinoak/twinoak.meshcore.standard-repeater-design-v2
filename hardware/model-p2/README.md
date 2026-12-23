@@ -7,6 +7,12 @@ schematic parity reports those four open connections, two vias left from the rem
 no error and no parity difference. Nothing is reviewed by a person, nothing ordered. Read "Check before ordering"
 before spending money.
 
+**In the schematic since, and not yet on the board** (the board has had no "Update PCB from Schematic"):
+status LEDs, a STATUS button with rail LEDs, an amber CHG LED and card detect (23 December; "Status LEDs, STATUS
+button and card detect" below), and `U10`'s CE on the USB input so that USB never feeds the battery (22 December;
+`R52`). The rest of this file describes the state of 20 December: the rail names and the clean-up of 21 December
+are not written in here yet.
+
 Changed on the saved files in the evening of 20 December (without re-routing; `tools/README.md`, "Working on the
 saved files"):
 - **No external battery**: the connector `J3` is gone; the onboard cells are the only battery.
@@ -38,7 +44,7 @@ Positions are from the front, origin at the board's top-left corner (the corner 
 
 | Block | Parts | Where |
 |---|---|---|
-| LoRa | `U7` RAK4630, reset `SW1`, LEDs `D7`/`D8`, USB-C `J5` (vertical), sensor `U9` SHT40 (0x44) | upper left |
+| LoRa | `U7` RAK4630, reset `SW1`, LEDs `D7`/`D8` (and `D11`, 23 December), USB-C `J5` (vertical), sensor `U9` SHT40 (0x44) | upper left |
 | LoRa rail | `U6` TPS63001 with kill FET `Q7`, `JP1` PWM-mode jumper | right of the RAK4630 |
 | Cavity filter | `FL1`, sysmocom cf866.5-kt30, screwed on; SMA sockets face right | left, under the RAK4630 |
 | ESP32-S3 | `U13` WROOM-1-N16R2 at the top edge; reset `SW2`, boot `SW3`, USB-C `J9` (vertical), recovery `J8` (not fitted) | top middle |
@@ -218,6 +224,77 @@ the silkscreen says **OFF** at the left and **ON** at the right.
 The onboard packs connect to BAT_RAW, i.e. *before* the switch's battery path. The switch breaks the battery to
 the electronics, not the cells to the PTCs and protection; that is the same as P1.
 
+## Status LEDs, STATUS button and card detect
+
+In the schematic since 23 December 2026; not on the board yet. The reason: with the lid off there was no sign that
+a unit has power or is doing anything.
+
+### Firmware LEDs: one colour, one meaning, on both MCUs
+
+| LED | Colour | Pin | Shows |
+|---|---|---|---|
+| `D7` | green | RAK4630 P1.03 (`LED1`, Arduino pin 35) | alive: a short flash every few seconds |
+| `D8` | blue | RAK4630 P1.04 (`LED2`, Arduino pin 36) | activity: a flash for a packet received, a longer one on transmit |
+| `D11` | red | RAK4630 P1.01 (Arduino pin 33, stamp pin 25) | fault: a number of flashes, then a pause |
+| `D10` | green | ESP32 IO39 | alive: on while awake, with a short dip every two seconds |
+| `D12` | blue | ESP32 IO40 | activity: blinks while attaching, flickers on data |
+| `D13` | red | ESP32 IO41 | fault: a number of flashes, then a pause |
+
+All six are pin high = on, 1k in series (`R23`, `R24`, `R53`, `R40`, `R54`, `R55`), LED to GND.
+
+- **Power**: nothing is lit steadily on the battery. A 20 ms flash every 4 s at 2 mA is 10 µA on average; a
+  four-flash fault code every 5 s is about 60 µA. A sleeping unit draws about 8 mA (P1, measured 7 November).
+- **The ESP32 sleeps between check-ins**, and its three LEDs are dark then: IO39–IO41 are not RTC pins and float in
+  deep sleep. To see its state, press RESET ESP (`SW2`) and watch it come up. So that a dead management side still
+  shows on an open unit, the radio's red LED has a code for it.
+- **P1.01 for the red LED**: MeshCore's RAK4631 board leaves that pin alone unless `PIN_USER_BTN` is defined (the
+  repeater firmware does not define it). The pin beside it, P1.02, is driven high at boot (`WB_IO2`), and
+  P0.02/P0.03/P0.26/P0.28–P0.30 are the variant's QSPI flash pins. RAK says its bootloader reads no button.
+  **Check on the first board** that the radio starts its application with `D11` fitted.
+- **Brightness**: with 1k, amber (1.8–2.4 V) and red (about 2 V) get about 1 mA, but green (KT-0805G, 2.6–3.1 V)
+  and blue (KT-0805B, 3.1 V) only 0.2 to 0.7 mA from a 3.3 V pin. P1's green DONE LED runs at about that through
+  its 2k and was seen working on the bench; for daylight, lower `R23`, `R24`, `R40` and `R54` (330 Ω gives roughly
+  1 to 2 mA): a value change, no layout change. Not decided.
+- **On the board**: place the six as one block, a row for LoRa and a row for the ESP32, columns green, blue, red,
+  with the legend on the silkscreen.
+
+Fault codes as proposed on 23 December (not in `software/spec/` yet; four or five a side, the detail is on the
+console and at meshmaster.dk). Red is for a fault that stays, never for one failed attempt.
+
+| Flashes | RAK4630 `D11` | ESP32 `D13` |
+|---|---|---|
+| 1 | not provisioned | not provisioned |
+| 2 | the radio chip does not answer | no SIM card |
+| 3 | the power monitor or the sensor does not answer | no network |
+| 4 | the management side is silent | the server cannot be reached |
+| 5 | — | the radio link is silent |
+
+### STATUS button: power, with no firmware involved
+
+`SW5` (same tactile switch as the others) with `D14`, `D15`, `D16` (amber) and `R56`–`R58` (1k): while the button
+is held, one LED each for **VSYS**, **3V3_LORA** and **3V3_MGMT** lights if that rail has power. It works on a
+blank board and on a hung one, where no firmware LED says anything: dark firmware LEDs do not mean a healthy unit.
+Each LED draws about 1 to 3 mA while the button is held. Released, the cathodes float and nothing flows to ground;
+an LED on a rail that is off sits in reverse (at most about 3.4 V), where only its leakage flows.
+
+Amber is the colour for power: `D5`, the charger's CHG LED, is amber too since 23 December (it was red; red now
+means fault). The part is Hubei KENTO KT-0805Y, LCSC C2296, a JLCPCB basic part sold as yellow (584–594 nm,
+1.8–2.4 V); its value in the schematic is `AMB`.
+
+### Card detect
+
+`J11`'s CD contact goes to the modem's `SIM0_DETECT` (net `SIM_DETECT`), with `R51` 100k to `1V8_LTE`. SHOU HAN's
+drawing of the holder says "NORMAL: SHORT, INSERTING CARD: OPEN": CD is closed to GND with no card and opens with
+a card in. So the pin is low without a card and high with one, which is the level the modem reads as "card
+present". No transistor is needed.
+
+- The circuit that was on the board until 21 December (an SI2301 with CD on its gate, after the Walter's) had
+  the contact the other way round: it would have told the modem "no card" with a card in. Do not bring it back.
+- From the drawing, not measured: on a part, CD to the shell must be closed without a card and open with one.
+- If the contact ever fails open, the modem sees a card at all times, which is how the board was between 21 and
+  23 December.
+- The firmware learns "no SIM" from the modem (`AT+CPIN?`); the ESP32 has no pin on this net.
+
 ## Mechanics
 
 - Board 248 × 147 mm, 4 layers, 1.6 mm, corners cut 10 × 10 mm. Drawn on an A3 sheet in KiCad, in the middle.
@@ -229,7 +306,17 @@ the electronics, not the cells to the PTCs and protection; that is the same as P
 
 ## Firmware consequences
 
-None from rev C. From rev B, still open:
+From 23 December (status LEDs and card detect):
+
+- **Repeater firmware**: drive `D7` (pin 35), `D8` (pin 36) and `D11` (pin 33) as in the table under "Status LEDs".
+  Nothing drives them today: MeshCore's variant switches both LEDs off at start and no code touches them. The fault
+  flash has to work from the halt path too (a radio chip that does not answer stops the firmware before its loop).
+- **Walter firmware**: a P2 board profile with IO39, IO40 and IO41 as LED outputs, the fault codes, and "no SIM"
+  from `AT+CPIN?`.
+- **`software/spec/`**: the place for the two code tables, so that both firmware projects and the service notes
+  agree.
+
+From rev B, still open:
 
 - **Repeater firmware**: remove the RV-3028 path (`src/roles/repeater/clock/BoardClock.cpp`,
   `src/common/board/target.*`); sensor flag `ENV_INCLUDE_SHT4X` instead of BME280.
@@ -357,7 +444,8 @@ was not looked up.
 4. **`J1` wire side**: the terminal block is placed on the assumption that the wire enters at the footprint's
    +y side (KiCad's convention). Check with a part that the opening faces left.
 5. **SIM card side**: the holder is placed on the assumption that the card enters at the end away from the
-   contact pads (as on rev B). `J11`'s card-detect polarity is from the Walter's circuit, not measured.
+   contact pads (as on rev B). `J11`'s card-detect contact is taken from SHOU HAN's drawing (closed to GND with no
+   card, open with a card in), not measured: check it with a meter on a part.
 6. **LTE antenna feed**: `J10` is 4 mm from the modem's antenna pad. 0.35 mm on the front over inner-1 ground is
    50 Ω only with JLCPCB's 7628 4-layer stack-up (0.21 mm prepreg). Check with their impedance calculator.
 7. **GM02S land pattern** is JLCPCB's own (EasyEDA C9900161376), entered by hand in `tools/mklib.py`. Compare with
