@@ -1,17 +1,22 @@
 # Model P2 — single board (rev C, for the Gainta HQ011EMS)
 
-Status 20 December 2026, evening: **placed and routed by machine, then changed on the saved files and not
-routed again: four connections are open** (the master switch `SW4`, see below). Schematic and board are in
-`p2-repeater/`. Thomas routes the open connections, and adjusts the board, by hand in KiCad. KiCad's DRC with
-schematic parity reports those four open connections, two vias left from the removed connector `J3`, and otherwise
-no error and no parity difference. Nothing is reviewed by a person, nothing ordered. Read "Check before ordering"
-before spending money.
+Status 24 December 2026: **placed, not routed.** The board stands upright now (147 × 248 mm, the way it sits
+in the enclosure), every part has a place, the pours are drawn, and there is not one track on it: Thomas routes it
+by hand in KiCad. Schematic and board are in `p2-repeater/`. KiCad's DRC with schematic parity reports no parity
+difference and no error other than the 325 open connections of a board without tracks. Nothing is reviewed by a
+person, nothing ordered. Read "Check before ordering" before spending money.
 
-**In the schematic since, and not yet on the board** (the board has had no "Update PCB from Schematic"):
-status LEDs, a STATUS button with rail LEDs, an amber CHG LED and card detect (23 December; "Status LEDs, STATUS
-button and card detect" below), and `U10`'s CE on the USB input so that USB never feeds the battery (22 December;
-`R52`). The rest of this file describes the state of 20 December: the rail names and the clean-up of 21 December
-are not written in here yet.
+**On the board since 24 December** (until then in the schematic only): the status LEDs, the STATUS button with its
+rail LEDs, the amber CHG LED and card detect (23 December; "Status LEDs, STATUS button and card detect" below), and
+`U10`'s CE on the USB input so that USB never feeds the battery (22 December; `R52`).
+
+**What in this file is current.** Revised on 24 December, with the rail names of 21 December (`VPANEL_RAW`,
+`VPANEL`, `VCHG_IN`, `VMAIN`, `VBAT`, `VCELL`, `VLOAD`, `VSYS`, `3V3_LORA`, `3V3_MGMT`, `3V3_AON`): "Placement of
+24 December", "What is on the board", "Enclosure and mounting", "Cavity filter", "Batteries", "Master switch",
+"Mechanics", "Layers, planes and pours", "Routing", "What has been checked". Everything dated 20 December below,
+and the whole of "Changes from rev B", is the history of the layout that lay on its side and was routed by
+machine; its coordinates are that layout's. The clean-up of 21 December (parts that went: `J6`, `JP1`, `R1`, `R2`,
+`R6`, `C8`, the service pads `TP18`–`TP24`; headers `J12`–`J14` that came) is in the tables here, not described.
 
 Changed on the saved files in the evening of 20 December (without re-routing; `tools/README.md`, "Working on the
 saved files"):
@@ -38,30 +43,96 @@ LTE card. Rev B (12 December, in git history, routed) put everything on one 120 
 holders on the back. **Rev C is the same circuit on a 248 × 147 mm board that screws straight onto the floor of
 a Gainta HQ011EMS**, with the holders on the front and the cavity filter on the board.
 
+## Placement of 24 December
+
+**Coordinates in this file**: from the front, origin at the top-left corner of the board's bounding box (the
+corner itself is cut away), x to the right 0…147, y down 0…248, mm. KiCad's grid and drill origin are at that
+corner, (75, 86) on the A3 portrait sheet; the board is in the middle of the sheet. It is the frame of 20 December
+turned a quarter turn counter-clockwise: that frame's point (x, y) is (y, 248 − x) here, and its 0° is 90°.
+
+- **Outline**: 147 × 248 mm, corners cut 10 × 10 mm, every corner rounded **R1** (eight outside, four inside).
+- **Locked** in KiCad: the holders `BT1`, `BT2`, the master switch `SW4`, the filter `FL1` and the ten boss holes
+  `H1`–`H10` (the enclosure fixes them). The supports `H11`–`H13` are not locked.
+- **Three bands**: power above the cells (y 0…35), the cells (y 35…123) with the master switch in the gap between
+  the holders, radio below (y 123…248) with the filter on the centre line, LoRa left of it, ESP32 and modem right
+  of it.
+- **No tracks.** Parts, outline, pours, rule areas, silkscreen and the reference drawing only.
+
+What stands where is in the table under "What is on the board". Why:
+
+- **Charger as a hairpin with both ends at the gap.** Input row above (`D3`, `C2`, `C1`, `C3`, `Q1`; y 17…22),
+  output row below (`Q2`, `L1`, `C9`, `C10`, `RS2`; y 23…34), `U1` at the far end with its gate side towards the
+  FETs. `Q1` (high side) is above `Q2` (low side), both at 0°, which is the order of `U1`'s pins HIDRV, PH,
+  LODRV: the three lines run 7 to 9 mm straight across and do not cross. The boot diode `D4` stands across them
+  (they pass under it, between its pads), the boot capacitor `C5` above it at `Q1`'s source.
+- **The switch node** is `Q1`'s source (left pads) and `Q2`'s drain (right pads): join them under the two SO-8
+  bodies, through the 2.9 mm between the pads of the two packages. `L1`'s pad is 1 mm from `Q2`'s drain pads.
+- **The hot loop** (`C3`/`C1`/`C2` – `Q1` – `Q2` – back) closes through the inner-1 ground plane: ground vias at
+  the three capacitors' ground pads and at `Q2`'s source pads. On the front the two are about 10 mm apart.
+- **Measurement round the INA3221.** `U4` has one channel on each of three sides, so each shunt stands at its
+  side: `RS4` (load) above, `RS3` (battery) right, `RS1` (panel) below. The Kelvin net ties `NT1`–`NT8` sit on
+  the shunt pads' inner edges facing the IC; every sense pair is 2 to 3 mm long, in the right order, crossing
+  nothing. `VMAIN` comes from `RS2`, goes through `RS4` to `VLOAD` (down to the inner-2 `VLOAD` area) and through
+  `RS3` and `F7` to `VBAT`, which runs straight down the gap to the switch.
+- **The NTC `RT1`** stands against the wall of the left holder (pack 1, the one that always has cells), 10 mm above
+  the switch and clear of the tracks through the gap.
+- **Fuses** beside the + pad of their cell, as Thomas placed them; the pack protection above the outer − pad of
+  each holder, as Thomas placed it, with `R14`/`R16` and `C13`/`C15` at the IC. The 330 Ω feeds `R13`/`R15` are at
+  the other end of their line, at `VCELL` beside the fuses: the line from there to the protection IC is 90 mm long
+  and runs under or beside a holder, and behind 330 Ω a short on it is 13 mA instead of the cells' short-circuit
+  current.
+- **RAK4630 turned** (270°, LoRa RF end down) so that every pin faces what it connects to: reset and SWD on top
+  (the header `J14` above them has the same pin order, the series resistors `R27`–`R29` beside it), USB, I²C, UART
+  and AUX on the right (series resistors `R30`–`R34`, pull-ups `R21`/`R22`, `U8`, USB-C `J5` below), the LED pins
+  on the left, the supply pins 20/21 under the LoRa converter and 43/44 at `C28`/`C29`.
+- **ESP32 with the antenna along the right edge**, away from the filter, the RAK4630 and the cells. Its 3.3 V
+  converter is above its supply pins, USB-C `J9` above its USB pins, the modem under the pins that talk to it, the
+  recovery header `J8` at the edge beside the UART0 pins.
+- **Modem block as Thomas arranged it** (`U15`, `R43`–`R49`, `C51`, `J10`), turned with the board; SIM holder
+  beside it with the card going in from below.
+- **Status LEDs at their module**, so that six lines are 5 mm long instead of 80: LoRa left of the RAK4630
+  (FAULT, ALIVE, ACT from the top, the order of the pins P1.01, P1.03, P1.04), ESP32 under its module (ALIVE, ACT,
+  FAULT from the left: IO39, IO40, IO41). Each with its word on the silkscreen. **STATUS** with its three amber
+  LEDs is on the centre line under the cells: `LORA`, `VSYS`, `MGMT`.
+- **Empty on purpose**: the middle of the band above the filter (the SMA plugs and their leads are there, 26 mm
+  above the board; `C17` 7.7 mm and `SW5` 5 mm are the tallest parts under them), the strip under the filter, the
+  lower left corner, the right half of the top band, and the SIM card's way.
+
+**Silkscreen** besides the designators: `ON`/`OFF` at the master switch; `+`, `-`, `PANEL` at `J1`; "3 x 18650: - top,
++ bottom" under each holder; `CHG`/`DONE`; `LoRa` with `FAULT`/`ALIVE`/`ACT`; `ESP32` with `ALIVE`/`ACT`/`FAULT`;
+`LORA`/`VSYS`/`MGMT` and `STATUS`; `RESET` at `SW1` and at `SW2`, `BOOT` at `SW3`; `LoRa USB` at `J5`, `ESP32 USB` at
+`J9`; `SWD` at `J14`, `I2C` at `J7`; the board's name under the filter. All text is 0.8 mm or larger with a stroke
+of at least 0.15 mm. Every designator was placed afresh with the rule of `tools/silkrefs.py`; the net ties'
+designators stay hidden, as they were.
+
 ## What is on the board
 
-Positions are from the front, origin at the board's top-left corner (the corner itself is cut away).
-
-| Block | Parts | Where |
+| Block | Parts | Where (x, y in mm) |
 |---|---|---|
-| LoRa | `U7` RAK4630, reset `SW1`, LEDs `D7`/`D8` (and `D11`, 23 December), USB-C `J5` (vertical), sensor `U9` SHT40 (0x44) | upper left |
-| LoRa rail | `U6` TPS63001 with kill FET `Q7`, `JP1` PWM-mode jumper | right of the RAK4630 |
-| Cavity filter | `FL1`, sysmocom cf866.5-kt30, screwed on; SMA sockets face right | left, under the RAK4630 |
-| ESP32-S3 | `U13` WROOM-1-N16R2 at the top edge; reset `SW2`, boot `SW3`, USB-C `J9` (vertical), recovery `J8` (not fitted) | top middle |
-| ESP32 supply | `U11` TPS63001 3.3 V, `U12` XC6206 1.8 V, `D9` Schottky from USB | under the ESP32 |
-| Modem | `U15` Sequans **GM02S**, U.FL `J10`, service pads `TP18`–`TP24`, nano-SIM `J11` (card goes in from below) | right of the ESP32 |
-| I²C expansion | `J6` Qwiic/STEMMA QT (opens to the right), `J7` 2.54 mm footprint (not fitted) | open middle |
-| Panel input | `J1` screw terminal (wire comes in from the left), `D1` SMBJ26A, `D2` SS54, `RS1` 0R10, `D3` SS54 + `R3` | bottom, left part |
-| Master switch | `SW4` DPDT toggle switch (not routed), `R1`/`R2` 0 Ω 2512 links (not fitted) | bottom |
-| MPPT charger | `U1` BQ24650, `Q1`/`Q2` Si4840, `L1` 10 µH IHLP-4040, `RS2` 0R02 — P1's circuit | bottom |
-| Battery path, telemetry | `F7` 3 A PTC, `RS3` 0R02, `RS4` 0R05, `U4` INA3221 (0x42), `U5` MCP1700, `U10` LM66100 to VSYS | bottom, right part |
-| Onboard cells | holders `BT1`, `BT2` (fitted, hand-soldered by JLCPCB), fuses `F1`–`F6`, protection `U2`/`U3`, `Q3`–`Q6`, NTC `RT1` | right |
+| Panel input | `J1` screw terminal (the wire comes in from below, from the cells' side), `D1` SMBJ26A, `D2` SS54 | top right: `J1` (122.5…127.5, 6.5), `D1` right of it, `D2` (114.5, 17.6) |
+| MPPT charger | `U1` BQ24650 (33, 22.5), `Q1` (44, 19.2), `Q2` (44, 26.5) Si4840, `L1` 10 µH (54.5, 28.8), `C1`–`C3`, `D3` SS54, `C9`/`C10`, `RS2` 0R02, LEDs `D5` CHG, `D6` DONE | top band, x 14…72 |
+| Battery path, telemetry | `U4` INA3221 (76.3, 32.5) with `RS4` 0R05 above, `RS3` 0R02 right, `RS1` 0R10 below; `F7` 3 A PTC; `U5` MCP1700 (3V3_AON); `R3`; test pads `TP10`–`TP12`, `TP15` | top band, at the mouth of the gap: x 62…85, y 21…42 |
+| Pack protection | `U2`, `Q3`, `Q4`, `R14`, `C13` / `U3`, `Q5`, `Q6`, `R16`, `C15` | above the outer − pad of each holder: x 11…22 and x 123…134, y 22…33 |
+| Onboard cells | holders `BT1` (33.5, 79), `BT2` (113.5, 79), fitted by the assembler; fuses `F1`–`F6` at the + pads (y 120.15); `R13`, `R15`, `C14`, `C16`, `TP13` at the inner ends of the fuse rows | y 35…127 |
+| Master switch | `SW4` DPDT toggle switch | (73.5, 79), between the holders |
+| NTC | `RT1` | (63.2, 62), against the left holder |
+| Supports | `H11` (5.5, 123), `H12` (73.5, 123), `H13` (141.5, 123) | under the + ends of the holders |
+| STATUS | `SW5` (73.5, 142), `D15`/`D14`/`D16` with `R57`/`R56`/`R58` | centre line, y 128…145 |
+| LoRa rail | `U6` TPS63001 (14, 136.5), `L2`, kill FET `Q7` | left, y 127…141 |
+| LoRa | `U7` RAK4630 (24, 161), SWD header `J14` (not fitted), reset `SW1`, LEDs `D11`/`D7`/`D8`, USB-C `J5` (36.5, 180; vertical), `U8`, sensor `U9` SHT40 (43, 170.9), I²C header `J7` (not fitted), `TP14` | left of the filter: x 2…45, y 127…192 |
+| Cavity filter | `FL1`, sysmocom cf866.5-kt30, screwed on; SMA sockets face up | (73.5, 197), on the centre line |
+| VLOAD to VSYS | `C17` 470 µF, `C18`, `U10` LM66100 (97.5, 130.2), `R52`, `D9` Schottky from USB, `C37`, `TP16` | x 84…104, y 127…140 |
+| ESP32 supply | `U11` TPS63001 3.3 V (131, 131.6), `L3`, USB-C `J9` (111.5, 130.6; vertical), `U14`, `TP17` | right, y 126…139 |
+| ESP32-S3 | `U13` WROOM-1-N16R2 (134, 150), antenna along the right edge; reset `SW2`, boot `SW3`; LEDs `D10`/`D12`/`D13`; recovery header `J8` (not fitted) at the right edge | right, y 140…176 |
+| Modem | `U15` Sequans **GM02S** (114, 176), U.FL `J10`, nano-SIM `J11` (134.5, 181.8; the card goes in from below), `U12` XC6206 1.8 V, headers `J12` LTE UART and `J13` LTE JTAG (not fitted) | right of the filter: x 101…142, y 160…200 |
 
-The circuit, the parts list and every net are those of rev B: the schematic did not change apart from the
-revision in the title block. Pin use of the ESP32 and the RAK4630 is unchanged, so the firmware's pin
-assignments still hold.
+194 parts from the schematic, 13 holes and `FL1`: 208 footprints, all on the front. Pin use of the ESP32 and the
+RAK4630 is that of rev B plus the three LED pins a side (23 December).
 
 ## Changes from rev B
+
+*History: the layout of 20 December, in that layout's coordinates (board lying on its side). The placement of
+24 December replaced it.*
 
 - **Board 248 × 147 mm, ten holes on the enclosure's bosses, corners cut 10 × 10 mm** — see "Enclosure and
   mounting". The six M3 holes of rev B are gone.
@@ -107,24 +178,25 @@ Not measured on an enclosure.
 - **Four corner posts**, 10 × 10 mm, 4.5 mm hole for M5 × 10, centres 5 mm from both walls.
 - The bosses are 8 mm high (the drawing's side view). General tolerance ±0.3 mm.
 
-The board is the cavity less 2 mm all round. Holes, board coordinates in mm:
+The board is the cavity less 2 mm all round and stands upright in it: long walls left and right, short walls at the
+top and bottom. Holes, board coordinates in mm:
 
 | Hole | x | y | | Hole | x | y |
 |---|---|---|---|---|---|---|
-| `H1` | 32.9 | 5.0 | | `H5` | 8.9 | 35.4 |
-| `H2` | 215.1 | 5.0 | | `H6` | 8.9 | 73.5 |
-| `H3` | 32.9 | 142.0 | | `H7` | 8.9 | 111.6 |
-| `H4` | 215.1 | 142.0 | | `H8` | 239.1 | 35.4 |
-| | | | | `H9` | 239.1 | 73.5 |
-| | | | | `H10` | 239.1 | 111.6 |
+| `H1` | 5.0 | 215.1 | | `H5` | 35.4 | 239.1 |
+| `H2` | 5.0 | 32.9 | | `H6` | 73.5 | 239.1 |
+| `H3` | 142.0 | 215.1 | | `H7` | 111.6 | 239.1 |
+| `H4` | 142.0 | 32.9 | | `H8` | 35.4 | 8.9 |
+| | | | | `H9` | 73.5 | 8.9 |
+| | | | | `H10` | 111.6 | 8.9 |
 
-**Support under the holders** (20 December): the board rests on the bosses at its edges only, and the left ends of
-the holders are 70–100 mm from the nearest boss, so pushing a cell in would bend the board. Three M3 holes
-(3.2 mm, 6.4 mm GND pad) for **8 mm standoffs** standing on the enclosure floor, screwed from the front:
-`H11` (140.0, 33.5), `H12` (140.0, 76.5), `H13` (140.0, 113.5), between the holders' contact tabs. `H12` is 3 mm
-below the board's middle because the NTC's track (TS, back) crosses the gap between the holders at y 72.45; its
-pad keeps 0.75 mm from that track. Every cell end is within 13 mm of a support. 8 mm is the bosses' height from the
-drawing; standoff and boss both stand on the floor, so the board lies flat if the floor is flat under the holders.
+**Support under the holders**: the board rests on the bosses at its edges only, so pushing a cell in would bend
+it. Three M3 holes (3.2 mm, 6.4 mm GND pad) for **8 mm standoffs** standing on the enclosure floor, screwed from
+the front: `H11` (5.5, 123), `H12` (73.5, 123), `H13` (141.5, 123), in a row just below the + ends of the holders,
+where Thomas put them on 24 December (made symmetric about the centre line then: they moved by 1.3 mm at most).
+The − ends of the holders are 5 to 30 mm from the bosses `H2`, `H4` and `H8`–`H10`. 8 mm is the bosses' height
+from the drawing; standoff and boss both stand on the floor, so the board lies flat if the floor is flat under the
+holders.
 
 - **Hole 4.3 mm in an 8.6 mm pad on GND**, both sides. 4.2 mm is ISO 273's coarse clearance hole for M3.5; with
   ten cast bosses at ±0.3 mm a closer fit would not go on. The same hole takes M4, if the 3.2 mm cast holes are
@@ -133,8 +205,8 @@ drawing; standoff and boss both stand on the floor, so the board lies flat if th
   the enclosure is on panel minus.
 - **Corners cut 10 × 10 mm.** The corner posts end 8 mm from the board's corner, so the board does not rest on
   them and does not depend on their height. They stay free, for instance for an earth lead.
-- A reference drawing of the cavity, the posts, the bosses' tabs, the SMA sockets with the space their plugs
-  need, the SIM card's path and the panel wire's path is on the layer `User.Drawings`.
+- A reference drawing of the cavity, the corner posts, the bosses' tabs and the SIM card's path is on the layer
+  `User.Drawings`; the SMA sockets are drawn in `FL1`'s fabrication graphics.
 
 ## Cavity filter
 
@@ -142,20 +214,22 @@ sysmocom **cf866.5-kt30**, 863–870 MHz, from its data sheet: body 54 × 54 × 
 screws), 220 g, four M3 threads in the base on a 48 × 48 mm square, two SMA sockets on one face, 32 mm apart,
 11 mm from the corners, 26 mm above the base.
 
-- `FL1` is the body and four 3.2 mm holes in 6.4 mm ground pads. The body covers x 16…70, y 49…103. Under it
-  and for 1.5 mm around it the front copper is a ground pour only: a rule area forbids tracks and vias there
-  (x 14.5…71.5, y 47.5…104.5; tracks on the back are free). The margin is there because the body sits where its
-  screws let it and solder mask is no insulation against a metal edge.
+- `FL1` is the body and four 3.2 mm holes in 6.4 mm ground pads, **on the board's centre line** at (73.5, 197),
+  locked. The body covers x 46.5…100.5, y 170…224. Under it and for 1.5 mm around it the front copper is a ground
+  pour only: a rule area in the footprint forbids tracks and vias there (x 45…102, y 168.5…225.5; tracks on the
+  back are free). The margin is there because the body sits where its screws let it and solder mask is no
+  insulation against a metal edge.
 - **Screwed on from the back with four M3 screws, before the board goes into the enclosure.** The data sheet
   does not give the thread depth; M3 × 6 leaves about 4.4 mm of thread in the filter.
-- The SMA sockets face right, at y 60 and y 92, and end at about x 83, 26 mm above the board. Nothing taller
-  than 10 mm stands in front of them; the plugs and leads have the open middle of the board.
-- From the RAK4630 to the end of the nearer SMA socket is about 6 cm in a straight line. A straight SMA plug
-  adds its own length and a bend back: a 15 cm U.FL to SMA-plug lead is comfortable, 10 cm with a right-angle
-  plug. The other socket goes to the antenna bulkhead.
-- The mounting pattern is square, so the filter can also be fitted a quarter turn round without changing the
-  board: with the sockets facing up they stand right over the RAK4630 (shortest lead), but then also over the
-  LoRa reset button and LEDs.
+- **The SMA sockets face up**, towards the cells, at x 57.5 and x 89.5, and end at about y 157, 26 mm above the
+  board. The band between them and the cells (y 123…157) is kept low for the plugs and leads: `C17` (7.7 mm) and
+  the STATUS button (5 mm) are the tallest parts there; the cells in their holders are about 20 mm high, so a lead
+  can go over them to a bulkhead in the top wall.
+- From the RAK4630's lower end to the end of the nearer SMA socket is about 4 cm in a straight line. A straight
+  SMA plug adds its own length and a bend back: a 15 cm U.FL to SMA-plug lead is comfortable, 10 cm with a
+  right-angle plug. The other socket goes to the antenna bulkhead.
+- The mounting pattern is square, so the filter can be fitted a quarter turn round without changing the board,
+  but not usefully: with the sockets to the left they stand over the LoRa USB socket, to the right over the modem.
 - The data sheet rates the filter for −10 to +50 °C and IP50 ("not suitable for outdoor environments"). The
   enclosure takes care of the IP50; the temperature range is narrower than a winter night.
 
@@ -163,28 +237,29 @@ screws), 220 g, four M3 threads in the base on a 48 × 48 mm square, two SMA soc
 
 The battery is the onboard cells only (the connector `J3` for an external pack was removed on 20 December): the
 holders `BT1`/`BT2` (MYOUNG BH-18650-B5BA016, LCSC C19184086) on the front, fitted by the assembler, with 18650
-cells in one or both, 1S3P each, 1S6P with both, on the node `BAT_RAW` (pack +) and GND (pack −).
+cells in one or both, 1S3P each, 1S6P with both, on the node `VCELL` (pack +) and GND (pack −).
 
 Each onboard pack has the protection of the battery module (P1 battery module rev 1.2), all parts fitted by
 JLCPCB:
 
-| | Pack 1 (`BT1`, upper) | Pack 2 (`BT2`, lower) |
+| | Pack 1 (`BT1`, left) | Pack 2 (`BT2`, right) |
 |---|---|---|
-| 3 A PTC per cell, cell + to BAT_RAW (1812, LCSC C702820) | `F1`–`F3` | `F4`–`F6` |
-| BQ29700 protector (LCSC C183096) | `U2` | `U3` |
-| 330 Ω VDD feed (in the fuse column), 100 nF VDD to B− (at the IC) | `R13`, `C13` | `R15`, `C15` |
-| 2k2 V− to GND (at the IC), 100 nF pack +/− (in the fuse column) | `R14`, `C14` | `R16`, `C16` |
+| 3 A PTC per cell, cell + to `VCELL` (1812, LCSC C702820), beside each + pad | `F1`–`F3` | `F4`–`F6` |
+| BQ29700 protector (LCSC C183096), above the outer − pad | `U2` | `U3` |
+| 330 Ω VDD feed (at the `VCELL` end of its line, beside the fuses), 100 nF VDD to B− (at the IC) | `R13`, `C13` | `R15`, `C15` |
+| 2k2 V− to GND (at the IC), 100 nF `VCELL` to GND (at the inner end of the fuse row) | `R14`, `C14` | `R16`, `C16` |
 | FS8205A ×2 in the B− path (LCSC C2830320) | `Q3`, `Q4` | `Q5`, `Q6` |
 
-The holders are centred at (184, 42.8) and (184, 104.2), symmetric about the board's middle, 4 mm apart, the
-middle boss of the right wall level with the gap. `+` is at the left, `−` at the right (silkscreen under each
-holder: "3 x 18650: + left, − right"). A front copper area on B1− and on B2− joins the three − pads of a holder
-and reaches pin 1 of its two FETs.
+The holders are centred at (33.5, 79) and (113.5, 79), **symmetric about the board's centre line** (x 73.5),
+locked, cells standing upright in the picture: **− ends at the top, + ends at the bottom** (silkscreen under each
+holder: "3 x 18650: - top, + bottom"). The gap between them is 23 mm wide; the master switch stands in its
+middle. A front copper area on B1− and on B2− joins the three − pads of a holder and reaches pin 1 of its two
+FETs.
 
 **The holder's direction** (20 December): the holder has one locating peg, 1.5 mm across, 36.00 mm from its
 centre along the cells and 25.85 mm across them (MYOUNG's data sheet). The footprint has one 1.8 mm hole for
-it, beside pad 1: the upper left corner at 0°, and the lower right corner on this board, where both holders stand
-at 180° — (220, 68.65) for `BT1` and (220, 130.05) for `BT2`. A silkscreen ring is drawn round the hole and a dot
+it, beside pad 1: the upper left corner at 0°, and the upper right corner on this board, where both holders stand
+at 270° — (59.35, 43.0) for `BT1` and (139.35, 43.0) for `BT2`. A silkscreen ring is drawn round the hole and a dot
 outside the body at that corner. Electrically the direction does not matter: the holder has six terminals of one
 kind and no polarity of its own, and the `+`/`−` on the silkscreen are for the cells. The one hole is there so
 that the assembler has one answer: P1's battery module has holes at all four mirror positions, and JLCPCB held
@@ -194,11 +269,11 @@ JLCPCB's own footprint for C19184086 has its hole; it has not been tried on a pa
 ordering"). The footprint in P1's library is unchanged: four holes.
 
 **NTC**: the charger's TS input has one NTC, `RT1`, on the board: 10 k ±1 %, B 3450 K, 0805 (Sunlord
-SDNT2012X103F3450FTF, LCSC C316395). It sits at (150, 73.5) in the gap between the two holders, so it reads the
-board between the two packs. The TS divider (`R10` 5k23, `R11` 30k1) is P1's, calculated for B 3435; B 3450 shifts the thresholds by
+SDNT2012X103F3450FTF, LCSC C316395). It sits at (63.2, 62) in the gap between the two holders, against the wall
+of the left one (pack 1, the pack that always has cells), 10 mm above the master switch. The TS divider (`R10` 5k23, `R11` 30k1) is P1's, calculated for B 3435; B 3450 shifts the thresholds by
 well under 1 °C.
 
-**Empty holders**: with no cells in a holder, its BQ29700 is still powered from BAT_RAW through its 330 Ω
+**Empty holders**: with no cells in a holder, its BQ29700 is still powered from `VCELL` through its 330 Ω
 and returns through the FETs' body diode to GND, so each empty pack circuit draws the protector's supply current
 (a few µA, datasheet value, not measured). That is harmless.
 
@@ -207,27 +282,27 @@ and returns through the FETs' body diode to GND, so each empty pack circuit draw
 `SW4` (20 December; it was the connector `J2` for an external switch): a DPDT toggle switch on the board, CAX
 MTS202YB-10.8 (LCSC C56132233; 137 in stock at JLCPCB on 20 December, $0.99; through-hole, wave soldered). From
 CAX's drawing: ON-ON, 5 A 125 VAC / 2 A 250 VAC, body 12.8 × 11.5 mm, lever 3 mm across, 28.4 mm above the board;
-six flat pins 0.7 × 2.0 mm, 4.7 mm apart in a row, rows 4.8 mm apart. One pole breaks the panel path (pin 2 PANEL+
-to pin 1 PANEL_RAW), the other the battery path (pin 5 BAT+ to pin 4 BAT_RAW); pins 3 and 6, the second position,
-stay open, so that position is off. It stands at (73.0, 140.5), where `J2` and `J3` were, lever moving left–right;
-the silkscreen says **OFF** at the left and **ON** at the right.
+six flat pins 0.7 × 2.0 mm, 4.7 mm apart in a row, rows 4.8 mm apart. One pole breaks the panel path (pin 2
+`VPANEL` to pin 1 `VPANEL_RAW`), the other the battery path (pin 5 `VBAT` to pin 4 `VCELL`); pins 3 and 6, the
+second position, stay open, so that position is off.
+
+It stands at **(73.5, 79), in the middle between the two holders** and on the board's centre line, locked, lever
+moving up–down; the silkscreen says **ON** above it and **OFF** below it. The panel pole is the left column of
+pins, the battery pole the right column, pins 1 and 4 at the bottom.
 
 - **Which way is ON** is taken from the usual toggle switch rule (the lever pushed towards one end closes the
-  common to the pin at the other end: lever right closes 1–2 and 4–5), not from CAX's drawing, which does not show
+  common to the pin at the other end: lever up closes 1–2 and 4–5), not from CAX's drawing, which does not show
   it. Check it on a part with a meter before ordering; if it is the other way, swap the two texts.
-- **Not routed**: PANEL_RAW, PANEL+, BAT_RAW and BAT+ to `SW4` are open (four in KiCad's DRC). The old tracks to
-  `J2` and `J3` were taken off back to where they branch; two BAT_RAW vias near (79, 133) are left from `J3`'s track.
-  Width as before: 1.5 mm for these paths (they carry the 2 A charge current).
-- `R1`/`R2` (0 Ω 2512 across the two poles) are kept on the board but **not fitted**: fitted, they would bridge the
-  switch. Fit them only on a board without `SW4`.
+- The lever's tip is 28.4 mm above the board, the cells beside it about 20 mm: it stands 8 mm proud of them.
+- Width for these four paths: 1.5 mm or more (they carry the 2 A charge current).
 
-The onboard packs connect to BAT_RAW, i.e. *before* the switch's battery path. The switch breaks the battery to
+The onboard packs connect to `VCELL`, i.e. *before* the switch's battery path. The switch breaks the battery to
 the electronics, not the cells to the PTCs and protection; that is the same as P1.
 
 ## Status LEDs, STATUS button and card detect
 
-In the schematic since 23 December 2026; not on the board yet. The reason: with the lid off there was no sign that
-a unit has power or is doing anything.
+In the schematic since 23 December 2026, on the board since 24 December. The reason: with the lid off there was no
+sign that a unit has power or is doing anything.
 
 ### Firmware LEDs: one colour, one meaning, on both MCUs
 
@@ -255,8 +330,10 @@ All six are pin high = on, 1k in series (`R23`, `R24`, `R53`, `R40`, `R54`, `R55
   and blue (KT-0805B, 3.1 V) only 0.2 to 0.7 mA from a 3.3 V pin. P1's green DONE LED runs at about that through
   its 2k and was seen working on the bench; for daylight, lower `R23`, `R24`, `R40` and `R54` (330 Ω gives roughly
   1 to 2 mA): a value change, no layout change. Not decided.
-- **On the board**: place the six as one block, a row for LoRa and a row for the ESP32, columns green, blue, red,
-  with the legend on the silkscreen.
+- **On the board** (24 December): each trio stands at its module, so that the six lines are a few millimetres
+  long. LoRa: a column left of the RAK4630, from the top `D11` FAULT, `D7` ALIVE, `D8` ACT (the order of the
+  module's pins). ESP32: a row under the module, from the left `D10` ALIVE, `D12` ACT, `D13` FAULT. The words are
+  on the silkscreen beside each LED, with `LoRa` and `ESP32` as headings.
 
 Fault codes as proposed on 23 December (not in `software/spec/` yet; four or five a side, the detail is on the
 console and at meshmaster.dk). Red is for a fault that stays, never for one failed attempt.
@@ -274,6 +351,7 @@ console and at meshmaster.dk). Red is for a fault that stays, never for one fail
 `SW5` (same tactile switch as the others) with `D14`, `D15`, `D16` (amber) and `R56`–`R58` (1k): while the button
 is held, one LED each for **VSYS**, **3V3_LORA** and **3V3_MGMT** lights if that rail has power. It works on a
 blank board and on a hung one, where no firmware LED says anything: dark firmware LEDs do not mean a healthy unit.
+It is on the board's centre line under the cells, at (73.5, 142), the LEDs above it marked `LORA`, `VSYS`, `MGMT`.
 Each LED draws about 1 to 3 mA while the button is held. Released, the cathodes float and nothing flows to ground;
 an LED on a rail that is off sits in reverse (at most about 3.4 V), where only its leakage flows.
 
@@ -297,12 +375,15 @@ present". No transistor is needed.
 
 ## Mechanics
 
-- Board 248 × 147 mm, 4 layers, 1.6 mm, corners cut 10 × 10 mm. Drawn on an A3 sheet in KiCad, in the middle.
+- Board 147 × 248 mm, upright, 4 layers, 1.6 mm, corners cut 10 × 10 mm, all corners R1. Drawn on an A3 portrait
+  sheet in KiCad, in the middle.
 - Heights above the board: filter 45 mm (SMA sockets at 26 mm), master switch `SW4` 28.4 mm to the lever's tip,
   holders with cells about 20 mm, `J1` and the vertical USB-C about 10 mm, `C17` 7.7 mm, tactile switches 5 mm.
-- Vertical connectors (plug from above): USB-C `J5`, `J9`; U.FL `J10`. From the side: `J1` (wire from
-  the left), `J6` (plug from the right), SIM card (from below, in the picture).
-- The top and bottom strips beside the holders (x 140…228, 14 mm high) and the lower left corner are empty.
+- Vertical connectors (plug from above): USB-C `J5` (LoRa, left of the filter), `J9` (ESP32, under the right
+  holder); U.FL `J10`; the RAK4630's own U.FL sockets. From the side: `J1` (wire from below), SIM card (from
+  below).
+- Nothing is on the back. Empty on the front: the middle of the band above the filter, the strip under the
+  filter, the lower left corner and the right half of the top band.
 
 ## Firmware consequences
 
@@ -328,78 +409,87 @@ From rev B, still open:
 
 | Layer | Copper |
 |---|---|
-| Front | tracks; GND pour; **B1−** and **B2−** areas at the holders' − pads; no pour under the RAK4630; pour only (no tracks, no vias) under the filter and 1.5 mm around it |
+| Front | tracks; GND pour; **B1−** and **B2−** areas over the three − pads of each holder (x 11.2…55.8 and x 91.2…135.8, y 33.6…40.6) with a tab up to pin 1 of the two FETs; no pour under the RAK4630; pour only (no tracks, no vias) under the filter and 1.5 mm around it |
 | Inner 1 | GND plane, whole board |
-| Inner 2 | **VSYS** under the ESP32 supply and the modem (x 69.5…131.5, y 17…64) with a leg down to `U10` (x 104…116, to y 113); GND elsewhere |
+| Inner 2 | **VLOAD**: from the load shunt `RS4` down the gap between the holders (x 64…84), then a strip under the cells' lower ends (y 126.4…131.6) left to the LoRa converter and right to `C17`/`U10`. **VSYS**: under `U10`'s output, the ESP32 supply and the modem (x 98…146.5, y 126.4…138.8 and x 101.5…128.5 down to y 192, with a notch round `J9`'s pins). GND elsewhere |
 | Back | tracks; GND pour; no tracks and no vias on the ten boss tabs |
 
-The VSYS region has no pad of its own (every VSYS pad is surface-mount); it is reached through 16 vias at the
-VSYS pads (`U10`, `U11`, the modem, their capacitors, `D9`, `J8`, `TP16`). The inner layers carry no tracks.
+The pours are saved as outlines only (press B in KiCad to fill them). VLOAD and VSYS have no through-hole pad, so
+their inner-2 areas are connected by nothing until the first vias are set at the VLOAD and VSYS pads; they are
+kept anyway (islands under 25 mm² are removed), and DRC says "isolated copper" for each until then. The VLOAD
+area is new on 24 December: VLOAD now has 100 mm to go from the load shunt at the top to the converters at the
+bottom. It cuts inner 2's ground in two across the board at y 126…132; inner 1 is the unbroken ground. Delete the
+zone if tracks are preferred.
 
 Rules, as on rev B: clearance 0.2 mm, tracks from 0.2 mm, vias 0.6/0.3 mm, copper 0.5 mm from the board edge.
-Widths: 0.2/0.25 mm signals, 0.35 mm LTE antenna feed, 0.3–1.0 mm rails, 1.5 mm in the charger and battery path,
-0.8–1.2 mm per cell.
+
+**Net classes** (24 December; in `p2-repeater.kicad_pro`, Board Setup → Net Classes), so that a track started on a
+net has that net's width:
+
+| Class | Track | Via | Nets |
+|---|---|---|---|
+| `Power` | 1.5 mm | 0.8/0.4 | charger and battery path: `VPANEL_IN`, `VPANEL_RAW`, `VPANEL`, `Net-(D3-A)`, `VCHG_IN`, `Net-(U1-PH)`, `Net-(C10-Pad1)`, `VMAIN`, `Net-(F7-Pad1)`, `VBAT`, `VCELL`, `B1-`, `B2-`, `Net-(Q3A-D)`, `Net-(Q5A-D)` |
+| `Cell` | 1.2 mm | 0.8/0.4 | fuse to holder + pad: `Net-(BT1-1+)` … `Net-(BT2-3+)` |
+| `Rail` | 1.0 mm | 0.8/0.4 | `VLOAD`, `VSYS` |
+| `Supply` | 0.6 mm | 0.6/0.3 | `3V3_LORA`, `3V3_MGMT`, `VUSB_LORA`, `VUSB_ESP`, the inductor nets of `U6` and `U11` |
+| `Aux` | 0.3 mm | 0.6/0.3 | `3V3_AON`, `1V8_MGMT`, `1V8_LTE`, `VSIM`, `VREF`, the charger's gate and boot nets (`Net-(Q1-G)`, `Net-(Q2-G)`, `Net-(D4-K)`, `Net-(D4-A)`) |
+| `RF50` | 0.35 mm | 0.6/0.3 | `Net-(J10-In)`, the LTE antenna feed |
+| `Default` | 0.2 mm | 0.6/0.3 | everything else, GND included |
+
+The widths are those of 20 December (0.35 mm for the antenna feed is 50 Ω only over inner-1 ground with JLCPCB's
+7628 stack-up). The nets are assigned by name. A net without a label has the name KiCad makes for it
+(`Net-(U1-PH)`), and that changes when the part's designator or pin name changes; the net then falls back to
+`Default` without a message, so look at the list in Board Setup after a schematic change. For the places where a
+wide net ends on a fine pin, the preset track widths 0.2, 0.3, 0.6, 1.0 and 1.5 mm and vias 0.6/0.3 and 0.8/0.4
+are in the board setup (W and Shift+W step through them while routing).
 
 ## Routing
 
-Routed on 20 December by `tools/router.py` (front and back layer, 0.05 mm grid, via cost 60): all connections
-made in two rounds, none repaired by hand. 2607 track pieces, 2.27 m on the front and 2.05 m on the back; 443
-vias, all 0.6/0.3 mm: 143 to the ground planes, 16 to VSYS, 284 in tracks. Two steps follow the router
-(`tools/README.md`): `prune.py` leads six track ends that stopped inside the outline of a custom-shaped pad
-(inductors, the solder jumper, exposed pads) but beside or at the edge of its copper on to the pad's centre, and `widen.py` widens the supply paths where there is room (63 pieces) and sets a second
-via at 24 places where a supply path changes layer between wide tracks.
+**None.** The machine's routing of 20 December (`tools/router.py`, in git history with its weak points) was taken
+off before the board was arranged again; Thomas routes this board by hand. What the placement of 24 December
+expects of the routing:
 
-It is a machine's routing: it keeps the rules, it is not tidy, and nobody has looked at it track by track. What
-it did with the nets that matter:
-
-| Net | Routed | Note |
-|---|---|---|
-| BAT_RAW | 181 mm; 1.5 mm between the fuses and the connectors | bus down the fuse column (pin 1 of `F1`–`F6`), then to `R2`/`SW4` along the bottom edge (to `SW4`: not routed) |
-| Charger and battery path (PANEL…, VIN, PH, SRP, VCC, VBAT, BAT+) | 1.5 mm between the power parts; PANEL+ 1.0 mm for 11 mm | thin branches (0.2–0.4 mm) only to sense pins, dividers and the INA3221 |
-| VLOAD+ | 1.0 mm for 100 mm, mostly on the front | feed from `RS4` up to the LoRa converter's input capacitors `C22`/`C23`; 0.4 mm for the last millimetre into `U10`'s and `U6`'s pins |
-| 3V3_LORA | 0.8 mm to the module's bulk capacitors and pins 20/21 | **0.25 mm for about 10 mm** between `U6` with its output capacitors and the module's pins 43/44, through the column `R27`–`R34` (about 20 mΩ: a few millivolts at the module's transmit current). 0.4 mm to `J6`/`J7` |
-| +3V3 | 0.6 mm from `U11` to the ESP32 | the last 1–2 mm at `U11`'s pins 0.25–0.4 mm |
-| B1−, B2− | 1.2 mm, 0.8 mm at the FET pins | besides the front areas at the holders' − pads |
-| CELLn_m | 1.2 mm | fuse to holder + pad, 2 mm |
-| I2C_SDA, I2C_SCL | 210 and 185 mm, 0.2 mm | RAK4630 to the sensor, to `J6`/`J7` and down to the INA3221; 2k2 pull-ups |
-| TS | 128 mm, 0.2 mm | `RT1` between the holders to the charger, mostly on the back |
-| PVDD1, PVDD2 | 105 mm each, 0.2 mm, front | from `R13`/`R15` across the board under the holder's plastic to `U2`/`U3`; microamps |
-| LTE_ANT | 3.7 mm, 0.35 mm, front only | modem pad to `J10` |
-| USB (both ports) | 7–43 mm a piece, 0.2 mm, up to two vias a line | not length-matched, not impedance-controlled; both ports are full speed (12 Mbit/s) |
-
-Known weak points of this routing:
-
-- **Single vias in a supply path** that `widen.py` could not double (no room beside them): VIN at (77.8, 121.9),
-  PH at (66.8, 115.3), VCC at (101.6, 122.0), VBAT at (112.4, 119.5), 3V3_LORA at (28.4, 34.0), board
-  coordinates. One 0.3 mm hole carries the charger's 2 A, but warm; add a via by hand or accept it.
-- The converters' capacitors are joined to the converter pins by tracks as narrow as the pins (0.25 mm) plus
-  their ground vias, not by copper areas. It is the same on rev B, and untested there too.
-- A few thin nets take long ways round: VCC's thin branches (charger IC, INA3221, the always-on regulator, the
-  test pad) add up to 143 mm.
-- Tracks run under the holders on the front (PVDD1, PVDD2) and under the filter on the back. The back is clear:
-  the board stands about 8 mm off the floor on the bosses, and back tracks and vias keep off the boss tabs. Under
-  the holders the tracks are covered by solder mask only; check on a holder that nothing metal of its underside
-  comes down on the board between the pins.
+- **Charger**: the switch node under the bodies of `Q1` and `Q2`; ground vias to inner 1 at `C1`–`C3` and at
+  `Q2`'s source; `U1`'s three gate lines straight across, under `D4`. The charge-sense pair (`NT3`/`NT4` at `RS2`
+  to `U1` and `C11`) is 37 mm long and passes the switching stage: route it as a pair on the back, under the
+  ground plane.
+- **Two panel connections cross the charger's output row** and cannot stay on the front: `VPANEL_RAW` from `D2`
+  to pin 1 of the switch, and the net between `RS1` and `D3` (`TP10`, `R3`), 20 mm, from the mouth of the gap up to
+  the input row. Both carry the panel current (1.5 A); the switch's pins are through-hole, so `VPANEL_RAW` needs
+  vias at `D2` only.
+- **VBAT** from `F7` straight down the right side of the gap to pin 5 of the switch, **VPANEL** from pin 2 up the
+  left side to `RS1`, **VCELL** from the fuse rows up to pin 4: all three can stay on the front.
+- **The lines to the protection ICs** (`R13` to `U2`, `R15` to `U3`): 90 mm, microamps, behind 330 Ω; under a
+  holder or along the gap. Under the holders the front is covered by solder mask only: check on a holder that
+  nothing metal of its underside comes down on the board between the pins, or use the back.
+- **Kelvin pairs** of `RS4`, `RS3`, `RS1` go straight from the net ties to the INA3221's pins (2–3 mm). The INA's
+  second supply pin (`VPU`, pin 16) is round the corner from the first: one via pair.
+- **I²C** has the longest way: RAK4630 – pull-ups – `U9`/`J7`, and up the gap to the INA3221 (about 150 mm).
+- **The eight lines between the RAK4630 and the ESP32** cross the band above the filter (80 to 100 mm each); on
+  the front they must stay above y 168.5, the filter's rule area.
+- **LTE antenna feed** `J10`: 4 mm from the modem's pad, front only, 0.35 mm over inner-1 ground.
+- **No back copper on the boss tabs** (drawn on `User.Drawings`): the board lies on the bosses there.
 
 ## What has been checked
 
+On 24 December, on the board as saved:
+
 | Check | Result |
 |---|---|
-| Netlist exported from the schematic equals the design data (pins compared) | 629 pins, 0 differ |
-| ERC | 0 errors, 0 warnings |
-| DRC with schematic parity: parity differences | 0 |
-| DRC errors (clearances, courtyards, holes, edge, rule areas) | 0 |
-| DRC open connections | 4 (`SW4`, not routed) |
-| DRC warnings | 24 silkscreen (overlaps, clipped by mask), 2 vias left from `J3`'s track |
-| The same DRC with the project file and schematic sheets as they are in the repository | same result |
-| Back tracks or vias on a boss tab | none |
-| Front tracks or vias under the filter or within 1.5 mm of it | none |
-| Narrowest track on each supply path between its power parts (`tools/widen.py`, table above) | as listed under "Routing" |
-| Placement check (`tools/chkplace.py`): overlaps, off board or in a cut corner, parts on the back, parts on mounting holes, through-hole pins over a boss, anything in the SIM card's way | none |
-| Parts / fitted by JLCPCB / BOM lines / nets | 191 / 160 / 65 / 127 |
+| DRC with schematic parity: parity differences (parts, footprints, pad nets) | 0 |
+| DRC errors other than open connections (clearances, courtyards, holes, edge, outline, rule areas) | 0 |
+| DRC open connections | 325 (no tracks) |
+| DRC warnings | 2 "isolated copper" (the VLOAD and VSYS areas, until they have vias), 4 silkscreen over a pad (the tactile switches' own outline over their own pad, in the footprint) |
+| Every footprint at its planned place and angle; values, footprints, fitted flags and pad nets as before | 208 of 208, no difference |
+| Courtyards overlapping, parts off the board or in a cut corner, through-hole pins over a boss tab, anything in the SIM card's way | none |
+| Tracks, vias | none, none |
+| Footprints / nets | 208 (194 from the schematic, 13 holes, `FL1`) / 143 |
 
-Not fitted (DNP): `R6`/`C8` (charger snubber, as on P1), `J7`, `J8`, `R1`/`R2` (links across the master switch). Not in the BOM: test
-pads, `JP1` (solder jumper), the mounting holes and `FL1`.
+Not checked: nothing electrical beyond the netlist (the schematic has not changed since the checks of 21 to 23
+December), no enclosure, no part in hand.
+
+Not fitted (DNP): the headers `J7`, `J8`, `J12`, `J13`, `J14`. Not in the BOM: test pads, net ties, the mounting
+holes and `FL1`.
 
 ## Sourcing (JLCPCB stock, looked up 12 December 2026)
 
@@ -434,15 +524,16 @@ was not looked up.
 
 ## Check before ordering
 
-1. **Routed by a machine and not reviewed.** Look at least at: the charger's switching loop (`Q1`, `Q2`,
-   `C1`–`C4`, `L1`) and its ground return, both TPS63001 stages, the USB pairs, the B1−/B2− paths from the
-   holders through the FETs, and the weak points listed under "Routing".
+1. **Not routed, and the placement is not reviewed by a person.** Placed on 24 December by rule (short paths,
+   capacitors at their pins); see "Placement of 24 December" and "Routing". When routing, look at least at: the
+   charger's switching loop (`Q1`, `Q2`, `C1`–`C4`, `L1`) and its ground return, both TPS63001 stages, the USB
+   pairs, and the B1−/B2− paths from the holders through the FETs.
 2. **Enclosure dimensions are from the drawing, not from an enclosure.** Before ordering boards, check on a real
    HQ011EMS: the ten boss positions, that all bosses are equally high, the cavity at boss height (the board
    leaves 2 mm), and the height of the corner posts.
 3. **Filter**: thread depth for the M3 screws; the temperature rating (−10 to +50 °C).
 4. **`J1` wire side**: the terminal block is placed on the assumption that the wire enters at the footprint's
-   +y side (KiCad's convention). Check with a part that the opening faces left.
+   +y side (KiCad's convention). Check with a part that the opening faces down, towards the cells.
 5. **SIM card side**: the holder is placed on the assumption that the card enters at the end away from the
    contact pads (as on rev B). `J11`'s card-detect contact is taken from SHOU HAN's drawing (closed to GND with no
    card, open with a card in), not measured: check it with a meter on a part.
@@ -450,7 +541,7 @@ was not looked up.
    50 Ω only with JLCPCB's 7628 4-layer stack-up (0.21 mm prepreg). Check with their impedance calculator.
 7. **GM02S land pattern** is JLCPCB's own (EasyEDA C9900161376), entered by hand in `tools/mklib.py`. Compare with
    Sequans' current drawing.
-8. **ESP32 antenna** lies along the top edge, 2 mm from the enclosure wall. The Walter firmware never starts
+8. **ESP32 antenna** lies along the right edge, 2 mm from the enclosure wall. The Walter firmware never starts
    Wi-Fi or Bluetooth (`sdkconfig.defaults` in the firmware repository), so this does not matter today; it would
    if that changes.
 9. **Holders `BT1`, `BT2`, assembled by JLCPCB** (C19184086; DNP until 20 December). Three things:
@@ -470,13 +561,12 @@ was not looked up.
 10. **Reset filter**: 2k2 + 220 nF needs a reset pulse of 2–3 ms or longer from the Walter firmware.
 11. **1.8 V modem outputs into 3.3 V ESP32 inputs**: as on the Walter, thin margin on paper.
 12. **Rotation offsets**: `FT Rotation Offset` is set for `U1` and the USBLC6/LM66100 parts; check
-    every polarised part in JLCPCB's placement preview. Many parts changed their rotation in rev C.
+    every polarised part in JLCPCB's placement preview. Every part changed its rotation on 24 December.
 13. **Vertical USB-C `J5`/`J9`**: the land pattern is drawn from HRO's drawing; the row spacing of the round pins
     (1.65 mm) is measured off the drawing, not printed on it. Check against a part before ordering. JLCPCB lists the
     part under "SMD" but all its pins are through-hole: it is soldered like `J1` and `SW4` (through-hole assembly).
-14. **`p2-repeater/production/` must be exported again** with Fabrication Toolkit ("Exclude DNP" ticked) after
-    the changes of 20 December (holders fitted, one value per part, `SW4` in for `J2`/`J3`, `R1`/`R2` not fitted,
-    three support holes) and after `SW4` is routed. An export made before that does not match this board.
+14. **`p2-repeater/production/` must be exported again** with Fabrication Toolkit ("Exclude DNP" ticked) once the
+    board is routed. The export in the repository is of 20 December: another outline, other places, other parts.
 15. **Master switch `SW4`**: which lever position is ON (see "Master switch"), the land pattern against a part
     (slots 1.1 × 2.5 mm for 0.7 × 2.0 mm pins, from CAX's drawing), and that 28.4 mm to the lever's tip fits under
     the lid.
@@ -487,9 +577,6 @@ neighbouring pins on the same net are joined by a short wire — and supplies ar
 `VBAT`, `3V3_LORA` …). Global labels remain only where a net leaves its block or sheet. The net names are exactly
 those of `tools/p2_design.py`. The schematic shows the circuit, not the board: `FL1` and the mounting holes are
 on the board only.
-
-Known cosmetic point: designators of resistors, capacitors and test pads are on the fabrication layer,
-not on the silkscreen.
 
 ## Files
 
@@ -505,11 +592,11 @@ docs/          schematic and layout PDFs, front and back views, placement with t
 tools/         the generator (see tools/README.md)
 ```
 
-**The board file is rebuilt from `tools/boards.py` and `p2-repeater.routes.json` every time the generator runs.
-Tracks drawn or moved in KiCad are not kept by it:** once the routing is touched up in KiCad, change the board in
-KiCad from then on, not in the generator. For a change that starts in `tools/p2_design.py` or in the library
-after that point there are three scripts that work on the saved files and leave everything else in them as it
-is: `tools/updatefp.py` (named footprints of the board brought up to the library and the design),
+**Do not run the generator on this board any more.** `tools/boards.py`, `p2-repeater.pads.json` and
+`p2-repeater.routes.json` describe the layout of 20 December; since 24 December the board file is arranged in
+KiCad and by hand, and the generator would put the old layout back. For a change that starts in
+`tools/p2_design.py` or in the library there are three scripts that work on the saved files and leave everything
+else in them as it is: `tools/updatefp.py` (named footprints of the board brought up to the library and the design),
 `tools/fitted.py` (the fitted flag of named symbols in a saved sheet) and `tools/chkrepo.py` (saved sheets and
 board checked against the design: netlist, fitted flags, ERC, DRC with parity). The holder change of 20 December
 was made with them.
