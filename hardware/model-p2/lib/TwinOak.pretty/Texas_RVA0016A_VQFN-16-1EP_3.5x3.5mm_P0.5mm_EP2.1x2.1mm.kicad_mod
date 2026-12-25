@@ -342,4 +342,15 @@
 		(uuid "6dcc5b8e-7e8a-474b-b60a-97ebd1ed9691")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

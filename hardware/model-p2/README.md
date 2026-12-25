@@ -1,10 +1,11 @@
 # Model P2 — single board (rev C, for the Gainta HQ011EMS)
 
-Status 24 December 2026: **placed, not routed.** The board stands upright now (147 × 248 mm, the way it sits
-in the enclosure), every part has a place, the pours are drawn, and there is not one track on it: Thomas routes it
-by hand in KiCad. Schematic and board are in `p2-repeater/`. KiCad's DRC with schematic parity reports no parity
-difference and no error other than the 325 open connections of a board without tracks. Nothing is reviewed by a
-person, nothing ordered. Read "Check before ordering" before spending money.
+Status 25 December 2026: **placed, being routed by hand.** The board stands upright (147 × 248 mm, the way it
+sits in the enclosure), every part has a place and, since 25 December, a 3D model ("3D models" below), the pours
+are drawn, and Thomas is routing it in KiCad: as saved on 25 December at 00:01 it has 873 track segments and 95
+vias, and KiCad's DRC with schematic parity reports no parity difference and no error other than 81 open
+connections. Schematic and board are in `p2-repeater/`. Nothing is reviewed by a person, nothing ordered. Read
+"Check before ordering" before spending money.
 
 **On the board since 24 December** (until then in the schematic only): the status LEDs, the STATUS button with its
 rail LEDs, the amber CHG LED and card detect (23 December; "Status LEDs, STATUS button and card detect" below), and
@@ -13,10 +14,11 @@ rail LEDs, the amber CHG LED and card detect (23 December; "Status LEDs, STATUS 
 **What in this file is current.** Revised on 24 December, with the rail names of 21 December (`VPANEL_RAW`,
 `VPANEL`, `VCHG_IN`, `VMAIN`, `VBAT`, `VCELL`, `VLOAD`, `VSYS`, `3V3_LORA`, `3V3_MGMT`, `3V3_AON`): "Placement of
 24 December", "What is on the board", "Enclosure and mounting", "Cavity filter", "Batteries", "Master switch",
-"Mechanics", "Layers, planes and pours", "Routing", "What has been checked". Everything dated 20 December below,
-and the whole of "Changes from rev B", is the history of the layout that lay on its side and was routed by
-machine; its coordinates are that layout's. The clean-up of 21 December (parts that went: `J6`, `JP1`, `R1`, `R2`,
-`R6`, `C8`, the service pads `TP18`–`TP24`; headers `J12`–`J14` that came) is in the tables here, not described.
+"Mechanics", "3D models" (25 December), "Layers, planes and pours", "Routing", "What has been checked".
+Everything dated 20 December below, and the whole of "Changes from rev B", is the history of the layout that lay
+on its side and was routed by machine; its coordinates are that layout's. The clean-up of 21 December (parts
+that went: `J6`, `JP1`, `R1`, `R2`, `R6`, `C8`, the service pads `TP18`–`TP24`; headers `J12`–`J14` that came) is
+in the tables here, not described.
 
 Changed on the saved files in the evening of 20 December (without re-routing; `tools/README.md`, "Working on the
 saved files"):
@@ -385,6 +387,64 @@ present". No transistor is needed.
 - Nothing is on the back. Empty on the front: the middle of the band above the filter, the strip under the
   filter, the lower left corner and the right half of the top band.
 
+## 3D models
+
+Since 25 December every part on the board has a 3D model: KiCad's 3D view and the board's STEP export show the
+whole assembly, with the cells, the filter and the screws. Until then 28 parts were missing in the view: the 13 of
+the TwinOak library that had no model, the RAK4630 (its footprint named a file that was never in the repository),
+and 14 parts on KiCad's own footprints whose model KiCad's library does not have (the footprint exists, the model
+was never drawn: checked against the `3dmodels` folder of KiCad 10.0 on Thomas's PC).
+
+| Parts | Model | From |
+|---|---|---|
+| `BT1`, `BT2` | holder with its solder tabs and its peg; the three cells as a second model of the same footprint, so that they can be hidden | drawn here |
+| `FL1` | cavity filter, black as the part is: lid and tuning screws, gold SMA sockets, type label, and the four M3 screws under the board | drawn here, looks after the photo in sysmocom's data sheet |
+| `SW4` | toggle switch, lever in the position marked ON | drawn here |
+| `U7` | RAK4630 with shield, castellated pads and its two U.FL sockets (Bluetooth beside pin 15, LoRa beside pin 37) | drawn here |
+| `U15` | GM02S, 2.2 mm high | drawn here |
+| `J11` | nano-SIM holder, open at the end the card goes in | drawn here |
+| `J5`, `J9` | vertical USB-C, 10.0 mm | drawn here |
+| `SW1`, `SW2`, `SW3`, `SW5` | tactile switch 6 × 6 × 5 mm | drawn here |
+| `U1` | VQFN-16 3.5 × 3.5 mm | drawn here |
+| `J1` | screw terminal, wire side towards the cells | drawn here |
+| `F1`–`F7` | PTC 1812 | drawn here |
+| `L2`, `L3` | LPS4018 | drawn here |
+| `U9` | SHT4x | drawn here |
+| `U6`, `U11` | VSON-10 3 × 3 mm | KiCad's `VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm` in place of the missing `Texas_DRC0010J` |
+| `U4` | QFN-16 4 × 4 mm | KiCad's `QFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm` in place of the missing `Texas_RGV0016A_…` |
+| `H1`–`H10` | M3.5 × 6 screw into the enclosure's boss | drawn here |
+| `H11`–`H13` | 8 mm M3 standoff under the board with its screw from the front | drawn here |
+
+All other parts use the models of KiCad's library, as before. Test pads and net ties have no part and no model.
+The headers that are not fitted (`J7`, `J8`, `J12`, `J13`, `J14`) have KiCad's models; whether they are shown is
+the 3D viewer's switch for parts marked "do not populate".
+
+- **Where they are.** The models drawn here are STEP files in `lib/TwinOak.3dshapes/`; the footprints name them
+  as `${KIPRJMOD}/../lib/TwinOak.3dshapes/…`, the way the library tables name the library. KiCad's own are named
+  through `${KICAD10_3DMODEL_DIR}`, which needs KiCad's 3D models installed.
+- **What they are good for.** They are drawn from the outline dimensions in the parts' data sheets and from the
+  footprints, not from the makers' CAD data: length, width, height and the places of pins, sockets and openings
+  are right to a few tenths; the detail inside that envelope is schematic. Enough for the view, for the STEP
+  export and for checking heights in the enclosure. Drawn without a drawing to go by: the lower bracket and legs
+  of the USB-C socket, the lid of the SIM holder, the PTC's height (1.2 mm, the usual figure for its size). The
+  filter's screws are placed after the photo and the top view in sysmocom's data sheet (v14); that drawing is not
+  to scale (it draws the SMA sockets 27 mm apart and 13.5 mm from the edges and dimensions them 32 and 11 mm), so
+  their places are approximate, and the 32 / 11 mm that the footprint and this model use for the sockets want
+  measuring on a filter. The GM02S is 2.2 mm high, the
+  typical figure of Sequans' product brief of 2025; the footprint's description still says 1.85 mm, from data
+  sheet rev 12. A maker's model saved under the same file name replaces ours without any other change.
+- **How they are made and assigned.** `tools/mk3d.py` builds the STEP files (CadQuery). `tools/set3d.py` is the
+  one place where it is written down which footprint gets which model; it sets the `(model …)` entries in the
+  board and in the library and touches nothing else in those files. KiCad's "Update footprints from library" puts
+  a footprint's own model entry back, which for the six kinds of KiCad's footprints above is the missing one: run
+  `tools/set3d.py` again afterwards, with the board closed in KiCad.
+- **Checked** on a copy of the board as saved on 25 December at 00:01: the board file differs from the saved one
+  in its model entries only and KiCad writes it back unchanged; DRC is the same before and after; all 192 model
+  entries of the board name a file that exists; 18 footprints have none (10 test pads, 8 net ties). In KiCad's
+  renderer: the cells' + ends at the fuses, the holders' pegs in their holes, the SMA sockets towards the cells,
+  `J1`'s wire side and `J11`'s card side downwards, the RAK4630's LoRa socket at its lower end, the lever towards
+  ON; heights as in "Mechanics" (filter 45 mm, lever 28.4 mm, cells 20 mm, `J1` and USB-C 10 mm).
+
 ## Firmware consequences
 
 From 23 December (status LEDs and card detect):
@@ -423,6 +483,25 @@ zone if tracks are preferred.
 
 Rules, as on rev B: clearance 0.2 mm, tracks from 0.2 mm, vias 0.6/0.3 mm, copper 0.5 mm from the board edge.
 
+**Finish and stackup** (25 December; in the board file, Board Setup → Board Stackup). Thomas orders the board
+with **matt black solder mask, white silkscreen and ENIG**. The board file had no stackup; it has one now, so
+that the 3D view shows the board as it will be and the finish is written down where KiCad keeps it:
+
+| | |
+|---|---|
+| Solder mask, both sides | black, entered as the colour `#121212F2`: KiCad's own "Black" is translucent and renders dark brown over the board's body |
+| Silkscreen, both sides | white |
+| Copper finish | ENIG |
+| Copper | 0.035 mm outside, 0.0152 mm inside |
+| Prepreg front–inner 1 and inner 2–back | 0.2104 mm, 7628, εr 4.4 |
+| Core | 1.065 mm (εr left at KiCad's FR4 figure, 4.5) |
+
+The thicknesses are those of JLCPCB's 7628 4-layer build (JLC04161H-7628), the one the antenna feed's width
+assumes; with 0.01 mm of mask each side they add up to 1.6062 mm, which is what the board file now gives as
+its thickness (nominal 1.6 mm). KiCad's 3D viewer follows these colours while "Use board stackup colors" is on
+in its appearance panel (it is by default); `kicad-cli pcb render` needs `--use-board-stackup-colors`. Matt or
+glossy is a choice on the order, not something the board file knows.
+
 **Net classes** (24 December; in `p2-repeater.kicad_pro`, Board Setup → Net Classes), so that a track started on a
 net has that net's width:
 
@@ -445,9 +524,9 @@ are in the board setup (W and Shift+W step through them while routing).
 
 ## Routing
 
-**None.** The machine's routing of 20 December (`tools/router.py`, in git history with its weak points) was taken
-off before the board was arranged again; Thomas routes this board by hand. What the placement of 24 December
-expects of the routing:
+**By hand, in progress** (25 December: 873 track segments, 95 vias, 81 connections open). The machine's routing
+of 20 December (`tools/router.py`, in git history with its weak points) was taken off before the board was
+arranged again; Thomas routes this board by hand. What the placement of 24 December expects of the routing:
 
 - **Charger**: the switch node under the bodies of `Q1` and `Q2`; ground vias to inner 1 at `C1`–`C3` and at
   `Q2`'s source; `U1`'s three gate lines straight across, under `D4`. The charge-sense pair (`NT3`/`NT4` at `RS2`
@@ -484,6 +563,12 @@ On 24 December, on the board as saved:
 | Courtyards overlapping, parts off the board or in a cut corner, through-hole pins over a boss tab, anything in the SIM card's way | none |
 | Tracks, vias | none, none |
 | Footprints / nets | 208 (194 from the schematic, 13 holes, `FL1`) / 143 |
+
+On 25 December, on the board as saved at 00:01 while it is being routed: no parity difference, no error other
+than 81 open connections, the two "isolated copper" warnings as above and 13 silkscreen warnings; 873 track
+segments, 95 vias. The 3D model entries added that night change nothing in these results ("3D models"), nor does
+the stackup added at midday (875 segments by then; the file differs from the saved one in the stackup block and
+the thickness figure only, and KiCad writes it back unchanged).
 
 Not checked: nothing electrical beyond the netlist (the schematic has not changed since the checks of 21 to 23
 December), no enclosure, no part in hand.
@@ -587,9 +672,10 @@ p2-repeater/   p2-repeater.kicad_pro/.kicad_sch/.kicad_pcb, sheets power, lora, 
                into the board;
                production/ is the Fabrication Toolkit export: make it again after any change
 lib/           TwinOak.kicad_sym, TwinOak.pretty (P1's parts plus GM02S, nano-SIM, ESP32 variant, holder,
-               vertical USB-C, the filter's mounting pattern)
+               vertical USB-C, the filter's mounting pattern);
+               TwinOak.3dshapes: the 3D models drawn here (STEP), built by tools/mk3d.py
 docs/          schematic and layout PDFs, front and back views, placement with the nets as straight lines
-tools/         the generator (see tools/README.md)
+tools/         the generator (see tools/README.md); mk3d.py and set3d.py for the 3D models
 ```
 
 **Do not run the generator on this board any more.** `tools/boards.py`, `p2-repeater.pads.json` and

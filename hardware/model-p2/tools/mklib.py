@@ -249,3 +249,8 @@ t+=('\t(zone (layers "F.Cu") (uuid "%s") (hatch full 0.508) (connect_pads (clear
     '\t\t(polygon (pts (xy -28.5 -28.5) (xy 28.5 -28.5) (xy 28.5 28.5) (xy -28.5 28.5)))\n\t)\n')%U(N+'keepout')
 t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
+# ---------------- 3D models (25 Dec 2026)
+# Every footprint of the library gets its model entry from tools/set3d.py, the one place where it is written down
+# which model belongs to which footprint (the board gets its entries from there too). The models themselves are in
+# lib/TwinOak.3dshapes and are built by tools/mk3d.py.
+import set3d; print('3D models set in',set3d.library(P2+'/lib/TwinOak.pretty'))

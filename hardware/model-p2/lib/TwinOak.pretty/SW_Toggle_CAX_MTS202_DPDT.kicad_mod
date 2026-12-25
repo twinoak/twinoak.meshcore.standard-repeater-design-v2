@@ -23,4 +23,15 @@
 	(fp_rect (start -6.520 -5.870) (end 6.520 5.870) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "e458f8aa-2aa2-57c9-9104-9ce07f40813b"))
 	(fp_circle (center -7.200 -2.400) (end -6.950 -2.400) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "5cfcfb9e-9cde-5773-a89d-aa9634bfb80e"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/SW_Toggle_CAX_MTS202_DPDT.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

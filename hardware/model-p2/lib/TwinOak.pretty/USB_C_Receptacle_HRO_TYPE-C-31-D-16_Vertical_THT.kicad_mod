@@ -41,4 +41,15 @@
 	(fp_line (start 6.120 2.620) (end 6.120 2.000) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e39f2856-fb6d-5d29-a0e4-2c818f312037"))
 	(fp_circle (center -4.300 -0.200) (end -4.150 -0.200) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "f74468da-a24f-5dc1-86f5-8a1ecb9a72cd"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-D-16_Vertical_THT.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

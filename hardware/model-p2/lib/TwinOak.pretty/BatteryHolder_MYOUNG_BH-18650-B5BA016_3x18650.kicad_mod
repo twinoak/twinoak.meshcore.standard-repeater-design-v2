@@ -301,4 +301,26 @@
 		(uuid "6cbe3493-7daf-5289-8945-16e92119ea5d")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/BatteryHolder_MYOUNG_BH-18650-B5BA016_3x18650.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/Cells_3x18650_in_BH-18650-B5BA016.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

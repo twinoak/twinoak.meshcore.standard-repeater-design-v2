@@ -36,4 +36,15 @@
 		(polygon (pts (xy -28.5 -28.5) (xy 28.5 -28.5) (xy 28.5 28.5) (xy -28.5 28.5)))
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/Sysmocom_cf866.5-kt30.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

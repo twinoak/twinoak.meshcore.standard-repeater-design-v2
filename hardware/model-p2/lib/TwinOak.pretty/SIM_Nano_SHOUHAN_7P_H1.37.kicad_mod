@@ -29,4 +29,15 @@
 	(fp_line (start 6.150 -3.800) (end 6.150 5.300) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b1cca8ed-bc57-54e3-976c-0a10f2923311"))
 	(fp_line (start -5.600 7.600) (end 5.600 7.600) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "3eb98443-a047-51d9-8a1b-956e5825ca2b"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/SIM_Nano_SHOUHAN_7P_H1.37.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

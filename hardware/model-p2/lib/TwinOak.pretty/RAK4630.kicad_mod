@@ -485,7 +485,7 @@
 		(uuid "36ad7432-eacd-49a3-bcfb-68138c0cd6b1")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3dmodels/3D_RAK4630.stp"
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/RAK4630.step"
 		(offset
 			(xyz 0 0 0)
 		)

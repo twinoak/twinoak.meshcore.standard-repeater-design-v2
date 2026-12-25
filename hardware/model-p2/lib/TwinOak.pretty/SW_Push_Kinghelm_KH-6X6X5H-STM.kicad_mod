@@ -163,4 +163,15 @@
 		(uuid "b619665b-94b2-4a53-a0ad-558823c83869")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/SW_Push_Kinghelm_KH-6X6X5H-STM.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

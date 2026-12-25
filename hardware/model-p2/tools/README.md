@@ -89,6 +89,20 @@ and `sheetedit.py remove … J3` on `power.kicad_sch`, `fitted.py … R1=no R2=n
 DRC no error but the four open connections to `SW4`, no parity difference. The generator (`p2.sh rep nr`) is no
 longer in step with the board: its stored routes run where `SW4` now stands.
 
+### 3D models (25 December 2026)
+
+| Script | What it does |
+|---|---|
+| `mk3d.py [folder]` | Builds `lib/TwinOak.3dshapes`: the STEP models of the parts that have none in KiCad's library (holder and cells, filter, toggle switch, RAK4630, GM02S, SIM holder, vertical USB-C, tactile switch, VQFN-16 3.5 mm, screw terminal, PTC 1812, LPS4018, SHT4x, the screws and standoffs of the mounting holes). Needs CadQuery (`pip install cadquery`); runs anywhere, no paths to change. Each model is drawn in its footprint's frame; the helpers take footprint coordinates and turn y over, because KiCad's 3D y points up. |
+| `set3d.py [--check]` | The one list of which footprint gets which model. Sets the `(model …)` entries of `p2-repeater/p2-repeater.kicad_pcb` and of `lib/TwinOak.pretty` to that list and changes nothing else in those files (line ends kept); `--check` only reports. Refuses while the board is open in KiCad. `mklib.py` calls it for the library at its end. |
+
+Why `set3d.py` and not the library alone: six kinds of KiCad's own footprints on this board (`Fuse_1812_4532Metric`,
+`L_Coilcraft_LPS4018`, the SHT4x, the MX126 terminal, `Texas_DRC0010J`, `Texas_RGV0016A_…`) name a model that
+KiCad's library does not contain, and the mounting holes get their screws; those entries exist in the board file
+only. After "Update footprints from library" in KiCad on such a footprint, run `set3d.py` again. Checked on
+25 December: the board after `set3d.py` differs from the board before in model entries only, KiCad's own
+`SaveBoard` writes it back byte for byte, and DRC gives the same result; all 192 entries name an existing file.
+
 ### Rev C's routing (20 December 2026)
 
 `router.py rep` with via cost 60 (`RVAR='{"via_cost":60}'`, the setting in `p2.sh`): everything routed in two

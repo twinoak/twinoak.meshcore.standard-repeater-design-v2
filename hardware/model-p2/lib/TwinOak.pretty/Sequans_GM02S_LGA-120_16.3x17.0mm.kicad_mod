@@ -143,4 +143,15 @@
 	(fp_circle (center -8.850 -8.600) (end -8.650 -8.600) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "a82db324-2b94-5002-82cf-ce7e5ae527ed"))
 	(fp_circle (center -7.350 -7.700) (end -7.050 -7.700) (stroke (width 0.10) (type solid)) (fill no) (layer "F.Fab") (uuid "e25f706a-dcb3-56ad-a3de-89828ef6b4b8"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/TwinOak.3dshapes/Sequans_GM02S_LGA-120_16.3x17.0mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
