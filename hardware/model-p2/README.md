@@ -7,6 +7,13 @@ vias, and KiCad's DRC with schematic parity reports no parity difference and no 
 connections. Schematic and board are in `p2-repeater/`. Nothing is reviewed by a person, nothing ordered. Read
 "Check before ordering" before spending money.
 
+**Rev E, modular (25 December 2026, a trial beside rev C):** the same circuit as a mainboard with two identical
+expansion ports and two plug-in modules, LoRa and LTE/management, one either side of the cavity filter. Sheets and
+placed boards are in `p2-mainboard/`, `p2-module-lora/` and `p2-module-lte/`; the port is described in
+[`XP-PORT.md`](XP-PORT.md), the rest in "Rev E: mainboard and two modules" below. Rev C in `p2-repeater/` is what
+rev E was made from and is unchanged. Everything else in this file is about rev C. (The letter D is taken: rev D is the test with a Walter on a
+socket, on the branch `Test-of-using-Walter-in-P2`.)
+
 **On the board since 24 December** (until then in the schematic only): the status LEDs, the STATUS button with its
 rail LEDs, the amber CHG LED and card detect (23 December; "Status LEDs, STATUS button and card detect" below), and
 `U10`'s CE on the USB input so that USB never feeds the battery (22 December; `R52`).
@@ -44,6 +51,61 @@ module. P2 rev A (28 November, in git history) was the same repeater as a basebo
 LTE card. Rev B (12 December, in git history, routed) put everything on one 120 × 100 mm board with the battery
 holders on the back. **Rev C is the same circuit on a 248 × 147 mm board that screws straight onto the floor of
 a Gainta HQ011EMS**, with the holders on the front and the cavity filter on the board.
+
+## Rev E: mainboard and two modules (25 December 2026)
+
+Status: **sheets drawn and checked against rev C, boards placed, routing carried over from rev C where it still
+fits, the rest open. Nothing built.** Which of rev C and rev E goes on is not decided.
+
+Why: the two radios become parts that can be changed in the field without a soldering iron, and the mainboard
+no longer depends on which radio or modem is used. A module is located by two guide pins before its connector
+touches (on V1 the card had to be lowered onto its pins by eye) and held by two captive screws that are turned by
+hand. The port, its rules and its mechanics are in [`XP-PORT.md`](XP-PORT.md).
+
+![Mainboard with both modules](docs/p2-rev-e-assembly.png)
+
+**What is where**
+
+| Board | Size | On it | Parts in the schematic |
+|---|---|---|---|
+| `p2-mainboard/` | 147 × 248 mm, rev C's outline and holes | panel input, charger, protection, cells, master switch, shunts, INA3221, `3V3_AON`, SHT40 and the I2C header, the cavity filter, the STATUS button, two ports `J21`/`J22` with eight standoffs `H14`–`H21` | 93 |
+| `p2-module-lora/` | 43 × 88 mm | RAK4630, its 3.3 V converter `U6` with the kill input, USB-C, reset button, SWD header, LEDs | 46 |
+| `p2-module-lte/` | 43 × 112 mm | ESP32-S3, GM02S, SIM holder, U.FL, USB-C with the power path `U10`/`D9`, 3.3 V converter `U11`, 1.8 V, buttons, the recovery and modem headers, LEDs | 74 |
+
+**What is different from rev C's circuit.** Everything else is rev C pin for pin (`tools/p2m_check.py` compares it):
+
+1. The port between the boards, 24 pins, cross-wired on the mainboard so that either module works in either port.
+2. Seven series resistors `R64`–`R70` (470R) on the LTE module's port lines. Rev C had them at the RAK4630's end
+   only; now each module protects its own pins.
+3. The I2C bus with the INA3221 and the SHT40 stays on the mainboard, pulled up there with 4k7 to `3V3_AON`
+   (`R21`, `R22`; they were 2k2 to `3V3_LORA`). Each module joins it through two BSS138 (`Q8`/`Q9` with
+   `R62`/`R63` on the LoRa module, `Q10`/`Q11` with `R38`/`R39` on the LTE module), so that a module that is off
+   does not hold the bus down. The series resistors `R32`/`R33` are gone, and the ESP32's IO11 (`I2C_PU`) is not
+   connected: the ESP32's pull-ups are on `3V3_MGMT`.
+4. The SHT40 and the I2C header `J7` run from `3V3_AON`, not from `3V3_LORA`: the sensor answers with the LoRa
+   module off or out.
+5. Rail LEDs: each module has its own (`D15` on the LoRa module; `D14`, `D16` on the LTE module), their cathodes
+   come back through the port to the STATUS button, which stays on the mainboard with two LEDs of its own (`D17`
+   `VLOAD`, `D18` `3V3_AON`). Still hardware only: no firmware involved.
+
+**The boards** were made by script from rev C's board as saved on 25 December (`tools/README.md`, "Rev E"), so
+that what was routed there is not lost. A group of parts is moved as it stands, with every track that lies
+wholly inside it; a track that led out of the group is taken back to the last pad or branch.
+
+| Board | Carried over from rev C | Open connections (KiCad) |
+|---|---|---|
+| LoRa module | the whole LoRa block as one piece: 162 of its 210 track pieces, 15 of 18 vias | 23 |
+| LTE module | six groups (USB input and power path; 3.3 V converter; modem with its headers, turned half a turn so that its UART side faces the ESP32; SIM holder, slot at the module's end; ESP32, turned a quarter, antenna at the module's end; LED rows): 243 of 302 track pieces, 21 of 31 vias | 85 |
+| Mainboard | rev C's board less the two blocks: 275 track pieces and 44 vias, the power area as it was | 73 (rev C: 81) |
+
+New on the modules: the header, the bus switches, the rail LEDs, and on the LTE module a column right of the
+modem with the port resistors, the buttons and the recovery header. New on the mainboard: the sockets and
+standoffs, the sensor, the bus pull-ups and `J7` in the open middle (they were where the left module now stands),
+and inner layer 2: the `VLOAD` plane reaches both sockets, the `VSYS` plane is gone with `VSYS`.
+**Nothing was routed by the script.** DRC with schematic parity: no error and no parity difference on any of the
+three; the open connections above are what is left to draw.
+
+To do before an order, besides the routing: `XP-PORT.md`, "Open before ordering".
 
 ## Placement of 24 December
 
@@ -671,11 +733,17 @@ p2-repeater/   p2-repeater.kicad_pro/.kicad_sch/.kicad_pcb, sheets power, lora, 
                p2-repeater.routes.json is the router's result (tracks and vias) that the generator puts
                into the board;
                production/ is the Fabrication Toolkit export: make it again after any change
+p2-mainboard/, p2-module-lora/, p2-module-lte/
+               rev E (25 December): the mainboard and the two modules, each a KiCad project of its own
+               with the same library; XP-PORT.md describes the port between them
 lib/           TwinOak.kicad_sym, TwinOak.pretty (P1's parts plus GM02S, nano-SIM, ESP32 variant, holder,
-               vertical USB-C, the filter's mounting pattern);
+               vertical USB-C, the filter's mounting pattern; for rev E the expansion port XP_Port with
+               its socket, header, guide hole, captive screw and standoffs);
                TwinOak.3dshapes: the 3D models drawn here (STEP), built by tools/mk3d.py
-docs/          schematic and layout PDFs, front and back views, placement with the nets as straight lines
-tools/         the generator (see tools/README.md); mk3d.py and set3d.py for the 3D models
+docs/          rev C: schematic and layout PDFs, front and back views, placement with the nets as straight
+               lines (of 20 December); rev E: p2-rev-e-assembly.png, xp-module.svg, xp-mainboard.svg
+tools/         the generator (see tools/README.md); mk3d.py and set3d.py for the 3D models; p2m.py and
+               what it runs for rev E
 ```
 
 **Do not run the generator on this board any more.** `tools/boards.py`, `p2-repeater.pads.json` and

@@ -360,9 +360,71 @@ def standoff_m3x8():
         (hexz(0, 0, 5.5, -BOARD - 8.0, -BOARD), 'brass')])
 
 
+# ---------------------------------------------------------------- expansion port XP (rev E: mainboard + modules)
+XP_COLS = 12
+XP_LIFT = 10.0       # a module's underside above the mainboard's front: the standoffs' length
+
+
+def _xp_pins():
+    """Pad positions of the 2 x 12 pattern, as tools/mkport.py: origin in the middle, 2.54 mm."""
+    return [(-13.97 + 2.54 * c, y) for c in range(XP_COLS) for y in (-1.27, 1.27)]
+
+
+def xp_header():
+    """Module side: body on the front, posts 8.5 mm down through the board (6.9 mm below it), 3 mm tails up."""
+    parts = [(rbox(-15.24, 15.24, -2.54, 2.54, 0.0, 2.54, 0.2), 'black')]
+    for x, y in _xp_pins():
+        parts.append((box(x - 0.32, x + 0.32, y - 0.32, y + 0.32, -8.5, 2.54 + 3.0), 'gold'))
+    save('XP_Header_2x12_Through_Board', parts)
+
+
+def xp_socket():
+    """Mainboard side: 2 x 12 socket, 8.5 mm high, tails 3 mm through the board."""
+    body = rbox(-15.24, 15.24, -2.54, 2.54, 0.0, 8.5, 0.2)
+    for x, y in _xp_pins():
+        body = body.cut(box(x - 0.5, x + 0.5, y - 0.5, y + 0.5, 2.5, 8.6))
+    parts = [(body, 'black')]
+    for x, y in _xp_pins():
+        parts.append((box(x - 0.32, x + 0.32, y - 0.32, y + 0.32, -3.0, 0.0), 'gold'))
+        parts.append((box(x - 0.45, x + 0.45, y - 0.2, y + 0.2, 2.5, 7.9), 'gold'))
+    save('XP_Socket_2x12_H8.5', parts)
+
+
+def pem_pfk():
+    """PEM PFK-M3-40 captive panel screw, drawn screwed in: retainer pressed into the 6.73 mm hole, knurled head
+    7.92 mm, its top 9.1 mm above the board; M3 thread 6.4 mm below the board, into the standoff of the mainboard."""
+    knurl = cq.Workplane('XY').polygon(24, 7.92).extrude(4.4).translate((0, 0, 4.7)).val()
+    slot = box(-0.6, 0.6, -3.0, 3.0, 8.3, 9.2)
+    save('PEM_PFK-M3-40', [(cylz(0, 0, 6.7, -BOARD, 0.6), 'steel'), (cylz(0, 0, 7.3, 0.0, 0.9), 'steel'), (cylz(0, 0, 4.6, 0.9, 4.7), 'steel'),
+                           (cut(knurl, slot), 'steel'), (cylz(0, 0, 2.9, -BOARD - 6.4, -BOARD), 'steel')])
+
+
+def _pan_under(parts, length):
+    """An M3 pan head screw from the back of the mainboard, length under the head."""
+    head = cq.Workplane('XY').circle(2.8).extrude(2.2).faces('<Z').edges().fillet(0.7).val().translate(cq.Vector(0, 0, -BOARD - 2.2))
+    parts += [(head, 'steel'), (cylz(0, 0, 2.9, -BOARD, -BOARD + length), 'steel')]
+
+
+def xp_standoff_guide():
+    """Mainboard: M3 x 10 hexagonal standoff with an M3 x 25 screw from the back; 13.4 mm of thread stand out of it
+    as the guide pin a module is threaded onto before its header reaches the socket."""
+    parts = [(cut(hexz(0, 0, 5.5, 0.0, XP_LIFT), cylz(0, 0, 2.5, -0.1, XP_LIFT + 0.1)), 'brass')]
+    _pan_under(parts, 25.0)
+    save('XP_Standoff_M3x10_Guide', parts)
+
+
+def xp_standoff_screw():
+    """Mainboard: M3 x 10 hexagonal standoff held by an M3 x 4 screw from the back; the module's captive screw goes in
+    from above and takes up to 6.8 mm of the thread."""
+    parts = [(cut(hexz(0, 0, 5.5, 0.0, XP_LIFT), cylz(0, 0, 2.5, 3.0, XP_LIFT + 0.1)), 'brass')]
+    _pan_under(parts, 4.0)
+    save('XP_Standoff_M3x10_Screw', parts)
+
+
 MODELS = [fuse_1812, inductor_lps4018, sht4x, tact_6x6x5, terminal_mx126, usbc_vertical, sim_nano, rak4630, gm02s,
           holder_3x18650, cells_3x18650, toggle_mts202, filter_cf866, screw_boss, standoff_m3x8,
-          lambda: qfn('Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm', 3.5, 0.9, 4, 0.5, 0.25, 0.4)]
+          lambda: qfn('Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm', 3.5, 0.9, 4, 0.5, 0.25, 0.4),
+          xp_header, xp_socket, pem_pfk, xp_standoff_guide, xp_standoff_screw]
 
 if __name__ == '__main__':
     for m in MODELS:

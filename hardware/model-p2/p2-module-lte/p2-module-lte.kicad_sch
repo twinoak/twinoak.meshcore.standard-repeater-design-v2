@@ -1,0 +1,172 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b1c55af4-d6ab-5612-a936-d1bc7533f3a1")
+	(paper "A4")
+	(title_block
+		(title "TwinOak P2 module: LTE and management (ESP32-S3, GM02S)")
+		(date "2026-12-25")
+		(rev "P2-E")
+		(company "TwinOak")
+		(comment 1 "XP module: plugs into either expansion port of the P2 mainboard")
+		(comment 2 "ESP32-S3 + GM02S with their own 3.3 V buck-boost, USB power path, 1.8 V")
+		(comment 3 "Port and mechanics: ../XP-PORT.md")
+		(comment 4 "Made from the one-board P2 (rev C) by tools/p2m_sch.py: the same circuit, the port instead of tracks to the RAK4630.")
+	)
+	(lib_symbols)
+	(text "TwinOak P2 module: LTE and management (ESP32-S3, GM02S)"
+		(exclude_from_sim no)
+		(at 25.4 30.48 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "070da898-94b0-5add-a946-5fed6f8d758c")
+	)
+	(text "XP module: plugs into either expansion port of the P2 mainboard"
+		(exclude_from_sim no)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "0a938585-88dd-5aa7-823e-a6b6b36c8f02")
+	)
+	(text "ESP32-S3 + GM02S with their own 3.3 V buck-boost, USB power path, 1.8 V"
+		(exclude_from_sim no)
+		(at 25.4 43.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c6bbd91-250e-571d-9048-f3e582de010b")
+	)
+	(text "Port and mechanics: ../XP-PORT.md"
+		(exclude_from_sim no)
+		(at 25.4 48.26 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f75e431-df40-5ef9-aa0e-11f2c978b46f")
+	)
+	(text "Made from the one-board P2 (rev C) by tools/p2m_sch.py: the same circuit, the port instead of tracks to the RAK4630."
+		(exclude_from_sim no)
+		(at 25.4 53.34 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4a0bbeb-95e8-5d87-8cdd-54d05b9b010d")
+	)
+	(sheet
+		(at 25.4 86.36)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "aa0c69a1-363d-5274-837b-e9e4e723c587")
+		(property "Sheetname" "Management MCU ESP32-S3, expansion port"
+			(at 25.4 85.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 25.4 112.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "p2-module-lte"
+				(path "/b1c55af4-d6ab-5612-a936-d1bc7533f3a1"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 86.36)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "67d75680-bace-5868-a616-6ac6a2fb9a7c")
+		(property "Sheetname" "Modem GM02S and SIM"
+			(at 106.68 85.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "modem.kicad_sch"
+			(at 106.68 112.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "p2-module-lte"
+				(path "/b1c55af4-d6ab-5612-a936-d1bc7533f3a1"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

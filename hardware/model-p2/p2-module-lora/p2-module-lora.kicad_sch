@@ -1,0 +1,126 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "062d0fd4-a3ad-5004-b168-f99bf9a1375e")
+	(paper "A4")
+	(title_block
+		(title "TwinOak P2 module: LoRa (RAK4630)")
+		(date "2026-12-25")
+		(rev "P2-E")
+		(company "TwinOak")
+		(comment 1 "XP module: plugs into either expansion port of the P2 mainboard")
+		(comment 2 "RAK4630 with its own 3.3 V buck-boost (kill input), USB-C, status LEDs")
+		(comment 3 "Port and mechanics: ../XP-PORT.md")
+		(comment 4 "Made from the one-board P2 (rev C) by tools/p2m_sch.py: the same circuit, the port instead of tracks to the ESP32.")
+	)
+	(lib_symbols)
+	(text "TwinOak P2 module: LoRa (RAK4630)"
+		(exclude_from_sim no)
+		(at 25.4 30.48 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "570c27d8-20d4-5102-a6fb-060ebbb48050")
+	)
+	(text "XP module: plugs into either expansion port of the P2 mainboard"
+		(exclude_from_sim no)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "80e4a58c-9d34-57d9-a55f-3193936f95d3")
+	)
+	(text "RAK4630 with its own 3.3 V buck-boost (kill input), USB-C, status LEDs"
+		(exclude_from_sim no)
+		(at 25.4 43.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "be5b86b4-6a74-51ce-b58d-22f0b565d54f")
+	)
+	(text "Port and mechanics: ../XP-PORT.md"
+		(exclude_from_sim no)
+		(at 25.4 48.26 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "271ac0ca-c36a-552b-bb3a-beedf77a2f42")
+	)
+	(text "Made from the one-board P2 (rev C) by tools/p2m_sch.py: the same circuit, the port instead of tracks to the ESP32."
+		(exclude_from_sim no)
+		(at 25.4 53.34 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "7479675f-ab11-5c0e-bb9e-43fa76c31869")
+	)
+	(sheet
+		(at 25.4 86.36)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "063bc80e-d534-5fd0-a2be-f918da984191")
+		(property "Sheetname" "LoRa module: RAK4630, its rail, expansion port"
+			(at 25.4 85.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lora.kicad_sch"
+			(at 25.4 112.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "p2-module-lora"
+				(path "/062d0fd4-a3ad-5004-b168-f99bf9a1375e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

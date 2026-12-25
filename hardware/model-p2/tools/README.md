@@ -32,6 +32,36 @@ they connect to; `fpsize.py` prints each part's courtyard size; `plotroute.py x0
 routed tracks and the connections the router could not make in a window of the board. `rcore.c` is compiled with
 `gcc -O2 -shared -fPIC -o rcore.so rcore.c`.
 
+## Rev E: mainboard and two modules (25 December 2026)
+
+Rev E is not generated from `p2_design.py`. It is **made from rev C's saved files**, so that what was drawn and
+routed there by hand is kept; `p2-repeater/` is only read. `python3 tools/p2m.py` runs all steps, `p2m.py sch`,
+`p2m.py pcb` … one of them. Like the rest of this folder it ran on Linux with KiCad 10.0.6 in a separate root
+(`KICAD_ROOT`, default `/opt/kc/root`; set it to nothing where KiCad is installed in the system itself). Work
+files go to a temporary folder, nothing is written beside the projects.
+
+| Step | Script | What it does |
+|---|---|---|
+| `lib` | `mkport.py` | The symbol `XP_Port` and the footprints `XP_Port_Module_2x12`, `XP_Port_Mainboard_2x12`, `XP_Guide_Hole_M3`, `PEM_PFK-M3-40`, `XP_Standoff_M3x10_Guide`, `XP_Standoff_M3x10_Screw` in `lib/`. The pin table and the pad pattern in this file are the port's definition (`../XP-PORT.md` puts it in words). `mklib.py` calls it at its end, because it writes the symbol library anew. |
+| `sch` | `p2m_sch.py` (`sheetkit.py`, `rails.py`) | The sheets of the three projects from rev C's sheets. A symbol that stays keeps its identifier, so rev C's footprint still belongs to it; a part that went to another board is taken out with the wires that then lead nowhere; the port, the bus switches, the LTE module's series resistors and the rail LEDs are drawn in. `sheetkit.py` is the editing kit (take out, copy a part, wire, label, power symbol), working on the text of a saved sheet. The output is the same on every run. |
+| `pcb` | `p2m_dump.py`, `p2m_plan.py`, `p2m_pcb.py` | The three boards from rev C's board. **`p2m_plan.py` is where the placement is written down**: the module standard (`MOD_W`, `PORT`, `GUIDE`, `SCREW`, `PORT_A`, `PORT_B`) and, per board, the *groups* (an area of rev C's board with a rigid move: the parts in it go along, and every track piece and via wholly inside it), the parts placed singly and the parts added. It decides which of rev C's copper stays (the rules are in its head comment: loose ends are taken back as KiCad's own check counts them, a piece of copper takes the net of the pads it stood on, anything too near a new part, another group or the edge goes) and writes a plan and a picture of it. `p2m_pcb.py`, inside KiCad, carries the plan out on a copy of rev C's board, compares every pad's place with the plan, sets every pad's net and every part's symbol link from the new netlist, draws outline, planes and texts. **No tracks are drawn.** |
+| `silk` | `silkrefs.py` | Designators: on the mainboard only those of the parts that are new or were placed singly, on the modules every one that is no longer clear (`place()` has a parameter for that now). |
+| `check` | `p2m_check.py`, `p2m_mech.py`, KiCad's DRC | `p2m_check.py`: the three netlists are rev C's with exactly the changes written out in the script, pin by pin; ERC; then every pin of the ESP32 and the RAK4630 followed through signal nets, series resistors, bus switches and both ports, with the modules in either port, against what it reaches on rev C. `p2m_mech.py`: header pins over socket pads, guide holes and captive screws over their standoffs, outline on the board and off the tall parts, for both modules in both ports. DRC with schematic parity on the three boards. |
+
+Also new: `p2m_drawing.py` (the two dimension drawings in `docs/`, from the numbers in `p2m_plan.py`). `mk3d.py`
+draws the port's header, socket, captive screw and the two kinds of standoff; `set3d.py` covers all four boards.
+
+**`p2m.py pcb` writes the three boards anew from rev C's board.** That is its use as long as rev E is a trial:
+route on in `p2-repeater`, run it again, and the modules have the new tracks. Once a rev E board has been worked
+on in KiCad, do not run it for that board any more; from then on rev E is changed on its saved files, as rev C
+is.
+
+Result on 25 December 2026, from rev C's board with 875 track pieces and 95 vias: mainboard 275 and 44 kept, LoRa
+module 162 and 15 (of the 210 and 18 in its group), LTE module 243 and 21 (of 302 and 31 in its groups). Checks:
+netlists as expected (93 parts / 307 pins, 46 / 189, 74 / 384), ERC clean, 84 MCU pins the same through the
+ports in both arrangements, both modules fit both ports, DRC without error or parity difference; open
+connections 73, 23 and 85. KiCad reads and writes each of the three boards back byte for byte.
+
 ## Rev C (20 December 2026)
 
 `boards.py` holds the enclosure's dimensions (Gainta HQ011EMS: cavity, bosses, corner posts), the cavity filter's
@@ -93,8 +123,8 @@ longer in step with the board: its stored routes run where `SW4` now stands.
 
 | Script | What it does |
 |---|---|
-| `mk3d.py [folder]` | Builds `lib/TwinOak.3dshapes`: the STEP models of the parts that have none in KiCad's library (holder and cells, filter, toggle switch, RAK4630, GM02S, SIM holder, vertical USB-C, tactile switch, VQFN-16 3.5 mm, screw terminal, PTC 1812, LPS4018, SHT4x, the screws and standoffs of the mounting holes). Needs CadQuery (`pip install cadquery`); runs anywhere, no paths to change. Each model is drawn in its footprint's frame; the helpers take footprint coordinates and turn y over, because KiCad's 3D y points up. |
-| `set3d.py [--check]` | The one list of which footprint gets which model. Sets the `(model …)` entries of `p2-repeater/p2-repeater.kicad_pcb` and of `lib/TwinOak.pretty` to that list and changes nothing else in those files (line ends kept); `--check` only reports. Refuses while the board is open in KiCad. `mklib.py` calls it for the library at its end. |
+| `mk3d.py [folder]` | Builds `lib/TwinOak.3dshapes`: the STEP models of the parts that have none in KiCad's library (holder and cells, filter, toggle switch, RAK4630, GM02S, SIM holder, vertical USB-C, tactile switch, VQFN-16 3.5 mm, screw terminal, PTC 1812, LPS4018, SHT4x, the screws and standoffs of the mounting holes; for rev E the expansion port's header, socket, captive screw and standoffs). Needs CadQuery (`pip install cadquery`); runs anywhere, no paths to change. Each model is drawn in its footprint's frame; the helpers take footprint coordinates and turn y over, because KiCad's 3D y points up. |
+| `set3d.py [--check]` | The one list of which footprint gets which model. Sets the `(model …)` entries of the boards (`p2-repeater` and, where they exist, rev E's three) and of `lib/TwinOak.pretty` to that list and changes nothing else in those files (line ends kept); `--check` only reports. Refuses while the board is open in KiCad. `mklib.py` calls it for the library at its end. |
 
 Why `set3d.py` and not the library alone: six kinds of KiCad's own footprints on this board (`Fuse_1812_4532Metric`,
 `L_Coilcraft_LPS4018`, the SHT4x, the MX126 terminal, `Texas_DRC0010J`, `Texas_RGV0016A_…`) name a model that

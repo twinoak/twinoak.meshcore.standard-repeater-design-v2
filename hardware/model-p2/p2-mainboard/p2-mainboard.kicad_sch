@@ -1,0 +1,172 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "7510ba18-281b-5647-b532-207934edb665")
+	(paper "A4")
+	(title_block
+		(title "TwinOak Repeater P2 mainboard")
+		(date "2026-12-25")
+		(rev "P2-E")
+		(company "TwinOak")
+		(comment 1 "Mainboard: panel input, charger, 1S6P 18650 cells, telemetry, cavity filter")
+		(comment 2 "Two expansion ports (XP), cross-wired: any module in either port")
+		(comment 3 "Port and mechanics: ../XP-PORT.md")
+		(comment 4 "Made from the one-board P2 (rev C) by tools/p2m_sch.py: the radio and the ESP32 with the modem are modules now.")
+	)
+	(lib_symbols)
+	(text "TwinOak Repeater P2 mainboard"
+		(exclude_from_sim no)
+		(at 25.4 30.48 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f6265e5c-16c4-5a10-ac86-782daef0eddb")
+	)
+	(text "Mainboard: panel input, charger, 1S6P 18650 cells, telemetry, cavity filter"
+		(exclude_from_sim no)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "de9c2bbb-eac9-5082-af2d-6f91a99832d4")
+	)
+	(text "Two expansion ports (XP), cross-wired: any module in either port"
+		(exclude_from_sim no)
+		(at 25.4 43.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "09112eb1-c36e-5d7d-a3a4-616eaed24a8d")
+	)
+	(text "Port and mechanics: ../XP-PORT.md"
+		(exclude_from_sim no)
+		(at 25.4 48.26 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "8375d8e1-c5bd-592e-b78b-bc1e2e9aeb17")
+	)
+	(text "Made from the one-board P2 (rev C) by tools/p2m_sch.py: the radio and the ESP32 with the modem are modules now."
+		(exclude_from_sim no)
+		(at 25.4 53.34 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "3cde4ae2-e6af-57ec-bfca-4dd018b0fdb5")
+	)
+	(sheet
+		(at 25.4 86.36)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "74534f0b-8404-5757-b00d-33f5d4622dc0")
+		(property "Sheetname" "Power: panel, charger, battery"
+			(at 25.4 85.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 112.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "p2-mainboard"
+				(path "/7510ba18-281b-5647-b532-207934edb665"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 86.36)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "063bc80e-d534-5fd0-a2be-f918da984191")
+		(property "Sheetname" "Telemetry, sensor and expansion ports"
+			(at 106.68 85.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ports.kicad_sch"
+			(at 106.68 112.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "p2-mainboard"
+				(path "/7510ba18-281b-5647-b532-207934edb665"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

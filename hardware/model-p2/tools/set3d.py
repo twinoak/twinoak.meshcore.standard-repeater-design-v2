@@ -1,6 +1,7 @@
 """Give the footprints of the P2 board and of the TwinOak library their 3D models.
 
-    python tools/set3d.py            set them in p2-repeater/p2-repeater.kicad_pcb and in lib/TwinOak.pretty
+    python tools/set3d.py            set them in the boards (p2-repeater and, where they exist, the three boards of the
+                                     modular rev E) and in lib/TwinOak.pretty
     python tools/set3d.py --check    say what would change, write nothing (exit status 1 if anything would)
 
 The one place where it is written down which model belongs to which footprint. It is needed because
@@ -21,6 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 P2 = os.path.normpath(os.path.join(HERE, '..'))
 BOARD = os.path.join(P2, 'p2-repeater', 'p2-repeater.kicad_pcb')
+BOARDS = [os.path.join(P2, n, n + '.kicad_pcb') for n in ('p2-repeater', 'p2-mainboard', 'p2-module-lora', 'p2-module-lte')]
 LIB = os.path.join(P2, 'lib', 'TwinOak.pretty')
 
 OURS = '${KIPRJMOD}/../lib/TwinOak.3dshapes/'      # as the library tables: beside the project folder
@@ -40,6 +42,12 @@ MODELS = {
     'TwinOak:Sysmocom_cf866.5-kt30_Mount': [OURS + 'Sysmocom_cf866.5-kt30.step'],
     'TwinOak:Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm': [OURS + 'Texas_RVA0016A_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.1x2.1mm.step'],
     'TwinOak:USB_C_Receptacle_HRO_TYPE-C-31-D-16_Vertical_THT': [OURS + 'USB_C_Receptacle_HRO_TYPE-C-31-D-16_Vertical_THT.step'],
+    # the expansion port of rev E (tools/mkport.py writes the same entries into the footprints it makes)
+    'TwinOak:XP_Port_Module_2x12': [OURS + 'XP_Header_2x12_Through_Board.step'],
+    'TwinOak:XP_Port_Mainboard_2x12': [OURS + 'XP_Socket_2x12_H8.5.step'],
+    'TwinOak:PEM_PFK-M3-40': [OURS + 'PEM_PFK-M3-40.step'],
+    'TwinOak:XP_Standoff_M3x10_Guide': [OURS + 'XP_Standoff_M3x10_Guide.step'],
+    'TwinOak:XP_Standoff_M3x10_Screw': [OURS + 'XP_Standoff_M3x10_Screw.step'],
     # KiCad's footprints whose own model does not exist in KiCad 10's library
     'Fuse:Fuse_1812_4532Metric': [OURS + 'Fuse_1812_4532Metric.step'],
     'Inductor_SMD:L_Coilcraft_LPS4018': [OURS + 'L_Coilcraft_LPS4018.step'],
@@ -113,13 +121,19 @@ def library(folder=LIB, check=False):
 
 if __name__ == '__main__':
     check = '--check' in sys.argv
-    lock = os.path.join(os.path.dirname(BOARD), '~' + os.path.basename(BOARD) + '.lck')
-    if os.path.exists(lock) and not check:
-        sys.exit('the board is open in KiCad (%s): close it first' % os.path.basename(lock))
-    b, l = board(check=check), library(check=check)
-    for ref, fp in sorted(b):
-        print('board    %-5s %s' % (ref, fp))
+    boards = [p for p in BOARDS if os.path.exists(p)]
+    for p in boards:
+        lock = os.path.join(os.path.dirname(p), '~' + os.path.basename(p) + '.lck')
+        if os.path.exists(lock) and not check:
+            sys.exit('the board is open in KiCad (%s): close it first' % os.path.basename(lock))
+    n = 0
+    for p in boards:
+        b = board(p, check=check)
+        n += len(b)
+        for ref, fp in sorted(b):
+            print('%-16s %-5s %s' % (os.path.basename(os.path.dirname(p)), ref, fp))
+    l = library(check=check)
     for f in l:
         print('library  %s' % f)
-    print('%s: %d footprints of the board, %d of the library' % ('would change' if check else 'changed', len(b), len(l)))
-    sys.exit(1 if check and (b or l) else 0)
+    print('%s: %d footprints of %d boards, %d of the library' % ('would change' if check else 'changed', n, len(boards), len(l)))
+    sys.exit(1 if check and (n or l) else 0)

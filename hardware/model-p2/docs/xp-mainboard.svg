@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 840" font-family="Helvetica, Arial, sans-serif">
+<title>P2-E mainboard ports</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="435" y="35" font-size="15" fill="#1c2530" text-anchor="middle" font-weight="600">Mainboard P2-E, lower half: the two ports (mm from the board's top-left corner)</text>
+<polygon points="70,70 805,70 805,700 755,700 755,750 120,750 120,700 70,700" fill="#eef2f6" stroke="#1c2530" stroke-width="2"/>
+<rect x="302.5" y="360" width="270" height="270" rx="0" fill="#dfe4ea" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="437.5" y="495" font-size="12" fill="#8a94a0" text-anchor="middle">cavity filter</text>
+<text x="437.5" y="512.5" font-size="10" fill="#8a94a0" text-anchor="middle">54 x 54, 45 high</text>
+<rect x="94" y="70" width="287" height="55" rx="0" fill="#dfe4ea" stroke="#8a94a0" stroke-width="1.5"/>
+<rect x="494" y="70" width="287" height="55" rx="0" fill="#dfe4ea" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="237.5" y="105" font-size="10" fill="#8a94a0" text-anchor="middle">cell holder</text>
+<text x="637.5" y="105" font-size="10" fill="#8a94a0" text-anchor="middle">cell holder</text>
+<rect x="77.5" y="140" width="215" height="560" rx="7.5" fill="none" stroke="#8a94a0" stroke-width="1.25" stroke-dasharray="5 4"/>
+<rect x="77.5" y="140" width="215" height="440" rx="7.5" fill="none" stroke="#1565a8" stroke-width="1.5"/>
+<rect x="108.8" y="187.3" width="152.4" height="25.4" rx="0" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<rect x="110.9" y="202.1" width="8.5" height="8.5" rx="0" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="115.15" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="127.85" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="127.85" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="140.55" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="140.55" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="153.25" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="153.25" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="165.95" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="165.95" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="178.65" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="178.65" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="191.35" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="191.35" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="204.05" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="204.05" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="216.75" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="216.75" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="229.45" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="229.45" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="242.15" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="242.15" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="254.85" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="254.85" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="112.5" cy="162.5" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="112.5" cy="162.5" r="7.5" fill="#1c2530" stroke="#1c2530" stroke-width="1"/>
+<circle cx="257.5" cy="162.5" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="257.5" cy="162.5" r="7.5" fill="#1c2530" stroke="#1c2530" stroke-width="1"/>
+<circle cx="112.5" cy="540" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="112.5" cy="540" r="8" fill="none" stroke="#1c2530" stroke-width="1"/>
+<circle cx="257.5" cy="540" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="257.5" cy="540" r="8" fill="none" stroke="#1c2530" stroke-width="1"/>
+<text x="185" y="270" font-size="15" fill="#1565a8" text-anchor="middle" font-weight="600">PORT A</text>
+<text x="185" y="295" font-size="10" fill="#1c2530" text-anchor="middle">socket middle (23, 138)</text>
+<text x="185" y="330" font-size="10" fill="#1c2530" text-anchor="middle">guide standoffs</text>
+<text x="185" y="345" font-size="10" fill="#1c2530" text-anchor="middle">(8.5, 130.5) and (37.5, 130.5)</text>
+<text x="185" y="480" font-size="10" fill="#1c2530" text-anchor="middle">screw standoffs</text>
+<text x="185" y="495" font-size="10" fill="#1c2530" text-anchor="middle">(8.5, 206) and (37.5, 206)</text>
+<text x="185" y="570" font-size="10" fill="#1565a8" text-anchor="middle">module 43 x 88</text>
+<text x="185" y="690" font-size="10" fill="#8a94a0" text-anchor="middle">longest module: 112</text>
+<rect x="582.5" y="140" width="215" height="560" rx="7.5" fill="none" stroke="#8a94a0" stroke-width="1.25" stroke-dasharray="5 4"/>
+<rect x="582.5" y="140" width="215" height="440" rx="7.5" fill="none" stroke="#1565a8" stroke-width="1.5"/>
+<rect x="613.8" y="187.3" width="152.4" height="25.4" rx="0" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<rect x="615.9" y="202.1" width="8.5" height="8.5" rx="0" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="620.15" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="632.85" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="632.85" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="645.55" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="645.55" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="658.25" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="658.25" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="670.95" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="670.95" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="683.65" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="683.65" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="696.35" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="696.35" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="709.05" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="709.05" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="721.75" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="721.75" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="734.45" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="734.45" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="747.15" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="747.15" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="759.85" cy="206.35" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="759.85" cy="193.65" r="4.25" fill="#f6e7b0" stroke="#b58900" stroke-width="1"/>
+<circle cx="617.5" cy="162.5" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="617.5" cy="162.5" r="7.5" fill="#1c2530" stroke="#1c2530" stroke-width="1"/>
+<circle cx="762.5" cy="162.5" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="762.5" cy="162.5" r="7.5" fill="#1c2530" stroke="#1c2530" stroke-width="1"/>
+<circle cx="617.5" cy="540" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="617.5" cy="540" r="8" fill="none" stroke="#1c2530" stroke-width="1"/>
+<circle cx="762.5" cy="540" r="16" fill="#ffffff" stroke="#1c2530" stroke-width="1.5"/>
+<circle cx="762.5" cy="540" r="8" fill="none" stroke="#1c2530" stroke-width="1"/>
+<text x="690" y="270" font-size="15" fill="#1565a8" text-anchor="middle" font-weight="600">PORT B</text>
+<text x="690" y="295" font-size="10" fill="#1c2530" text-anchor="middle">socket middle (124, 138)</text>
+<text x="690" y="330" font-size="10" fill="#1c2530" text-anchor="middle">guide standoffs</text>
+<text x="690" y="345" font-size="10" fill="#1c2530" text-anchor="middle">(109.5, 130.5) and (138.5, 130.5)</text>
+<text x="690" y="480" font-size="10" fill="#1c2530" text-anchor="middle">screw standoffs</text>
+<text x="690" y="495" font-size="10" fill="#1c2530" text-anchor="middle">(109.5, 206) and (138.5, 206)</text>
+<text x="690" y="570" font-size="10" fill="#1565a8" text-anchor="middle">module 43 x 88</text>
+<text x="690" y="690" font-size="10" fill="#8a94a0" text-anchor="middle">longest module: 112</text>
+<text x="437.5" y="160" font-size="10" fill="#1565a8" text-anchor="middle">a module's top edge: y = 126</text>
+<text x="437.5" y="177.5" font-size="10" fill="#1565a8" text-anchor="middle">3 below the cell holders</text>
+<text x="437.5" y="670" font-size="10" fill="#1565a8" text-anchor="middle">longest module ends at y = 238</text>
+<text x="70" y="785" font-size="11" fill="#1c2530" text-anchor="start">A module stands 1.5 from the board's side edge and 2 from the filter's body; its underside is 10 above this board.</text>
+<text x="70" y="805" font-size="11" fill="#1c2530" text-anchor="start">Under a module: the enclosure screws H1 / H3 (and H5 / H7 under one of 112). Take the modules off before the mainboard.</text>
+</svg>

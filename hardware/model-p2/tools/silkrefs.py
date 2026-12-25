@@ -74,7 +74,8 @@ def dump(path,out):
         D['fps'].append(dict(ref=f.GetReference(),crt=crt,pads=pads,holes=holes,silk=silk,cur=cur,tw=bb.GetWidth()/1e6,th=bb.GetHeight()/1e6,
                              x=f.GetPosition().x/1e6,y=f.GetPosition().y/1e6))
     json.dump(D,open(out,'w'))
-def place(D):
+def place(D,only=None):
+    """only: if given, the designators that may be moved; every other one stays where it is, clear or not"""
     from shapely.geometry import Polygon,Point,box
     from shapely.ops import unary_union
     from shapely.strtree import STRtree
@@ -110,11 +111,13 @@ def place(D):
         if not c: continue
         rect=box(*c['box'])
         bad,other=check(f['ref'],rect)
-        if bad<1e-6 and other<1e-6 and c['h']>=H-1e-6:
+        if (bad<1e-6 and other<1e-6 and c['h']>=H-1e-6) or (only is not None and f['ref'] not in only):
             keep.add(f['ref']); placed.append(rect.buffer(CL_SILK)); res[f['ref']]=dict(x=c['x'],y=c['y'],ang=c['ang'],keep=True)
     for f in order:
         ref=f['ref']
         if ref in keep: continue
+        if only is not None and ref not in only:                  # not on the silkscreen (hidden, or on F.Fab) and not to be touched
+            res[ref]=dict(x=0,y=0,ang=0,keep=True); continue
         cb=crt[ref].bounds; cx=(cb[0]+cb[2])/2; cy=(cb[1]+cb[3])/2
         best=None
         for ang in (0,90):

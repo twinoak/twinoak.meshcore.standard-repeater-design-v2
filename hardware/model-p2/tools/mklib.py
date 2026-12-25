@@ -249,6 +249,9 @@ t+=('\t(zone (layers "F.Cu") (uuid "%s") (hatch full 0.508) (connect_pads (clear
     '\t\t(polygon (pts (xy -28.5 -28.5) (xy 28.5 -28.5) (xy 28.5 28.5) (xy -28.5 28.5)))\n\t)\n')%U(N+'keepout')
 t+='\t(embedded_fonts no)\n)\n'
 open(P2+'/lib/TwinOak.pretty/%s.kicad_mod'%N,'w').write(t)
+# ---------------- expansion port of the modular rev E (25 Dec 2026): the symbol XP_Port and its six footprints.
+# This script writes TwinOak.kicad_sym anew, so they are put back here (tools/mkport.py holds their definition).
+import mkport; print('expansion port:',mkport.library(P2+'/lib'))
 # ---------------- 3D models (25 Dec 2026)
 # Every footprint of the library gets its model entry from tools/set3d.py, the one place where it is written down
 # which model belongs to which footprint (the board gets its entries from there too). The models themselves are in
